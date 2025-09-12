@@ -31,7 +31,7 @@ const mockPosts = [
         post_type: { id: 2, name: "Guide" },
         category: { id: 2, name: "Advanced Topics" },
         vendor_id: 1,
-        image_url: "https://placehold.co/400x300?text=Advanced+Search+Techniques+Guide"
+        image_url: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a2e9b415-7e6c-40f1-87f3-836bb680865e.png"
     },
     {
         id: 3,
@@ -56,7 +56,7 @@ const mockPosts = [
         post_type: { id: 3, name: "Development" },
         category: { id: 4, name: "Web Development" },
         vendor_id: 2,
-        image_url: "https://placehold.co/400x300?text=Responsive+Search+Interface+Design"
+        image_url: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/51e6b63e-245f-4d78-bdc4-cd405d1e0fab.png"
     },
     {
         id: 5,
