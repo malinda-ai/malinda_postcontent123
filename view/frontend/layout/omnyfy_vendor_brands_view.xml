@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="vendor.navigation.menu">
+            <block name="vendor.navigation.post.type" class="Omnyfy\ContentPosts\Block\Vendor\View\PostTypeLink">
+                <arguments>
+                    <argument name="css_class" xsi:type="string">vendor-nav-item</argument>
+                </arguments>
+            </block>
+
+        </referenceBlock>
+        <referenceContainer name="vendor.sections">
+            <block class="Omnyfy\ContentPosts\Block\Vendor\View\PostType" name="vendor_post_type" template="Omnyfy_ContentPosts::vendor/view/posttype.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

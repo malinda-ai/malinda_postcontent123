@@ -1,0 +1,231 @@
+<?php
+/** @var $block \Omnyfy\ContentPosts\Block\Vendor\View\PostType */
+$displayPostTypes = $block->displayPostTypes();
+$_helper = $this->helper('Omnyfy\ContentPosts\Helper\Data');
+?>
+<?php foreach ($displayPostTypes as $displayPostType): ?>
+    <?php
+    $typeId = $displayPostType['type_id'];
+    $postType = $block->getPostTypeById($typeId);
+    $postCollection = $block->getPostCollection($displayPostType['type_id']);
+    $mode = $postType->getData('post_collection_style');
+    $postTypeUrl = $postType->getData('page_url');
+    ?>
+    <?php if($postCollection->getSize() > 0) : ?>
+    <section class="section-post-type section-vendor" id="<?= __($postType->getData('page_url')) ?>">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="vendor-heading"><?=$block->escapeHtml(__($postType->getData('type_name')))?></h2>
+            </div>
+            <?php if($mode == 'table') : ?>
+                <div class="list-related-posts">
+                    <div class="related-posts-content">
+                        <div class="post-thead">
+                            <span><?= __('Post Title'); ?></span>
+                            <span><?= __('Author'); ?></span>
+                            <span></span>
+                        </div>
+                        <div id="post-content" class="post-content">
+                            <?php foreach ($postCollection as $post): ?>
+                                <div class="post-detail">
+                                    <div class="post-item-title">
+                                        <div class="post-image">
+                                            <a class="image" href="<?= $block->getPostUrl($typeId, $post)?>">
+                                                <img src="<?= $_helper->getImageUrl($post->getData('feature_image')) ?>">
+                                            </a>
+                                        </div>
+                                        <div class="post-item-details">
+                                            <h4 class="post-item-name">
+                                                <a class="post-item-link" href="<?= $block->getPostUrl($typeId, $post)?>"><?=$block->escapeHtml(__($post->getTitle())) ?></a>
+                                            </h4>
+                                            <div class="p-author">
+                                                <a href="#"><?= $block->escapeHtml(__('Author')) ?></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="post-item-author">
+                                        <div class="post-author">
+                                            <?= $block->escapeHtml($post->getAuthor()) ?>
+                                        </div>
+                                    </div>
+                                    <div class="post-item-actions">
+                                        <a href="<?= $block->getPostUrl($typeId, $post)?>" class="view-post action primary">
+                                            <span><?= __('View') ?></span>
+                                        </a>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+
+                </div>
+                <script type="text/javascript">
+                    require([
+                        'jquery',
+                        'owl.carousel/owl.carousel.min'
+                    ], function ($) {
+                        function owlInitialize() {
+                            if ($(window).width() < 767) {
+                                $('#post-content').addClass("owl-carousel");
+                                $('#post-content').owlCarousel({
+                                    loop: true,
+                                    margin: 0,
+                                    nav: false,
+                                    dots: true,
+                                    responsive:{
+                                        0:{
+                                            items:1,
+                                        },
+                                        480:{
+                                            items:1,
+                                        },
+                                        640:{
+                                            items:1,
+                                        }
+                                    }
+                                });
+                            }else{
+                                $('#post-content').owlCarousel('destroy');
+                                $('#post-content').removeClass("owl-carousel");
+                            }
+                        }
+                        $(document).ready(function(e) {
+                            owlInitialize();
+                        });
+                        $(window).resize(function() {
+                            owlInitialize();
+                        });
+                    });
+                </script>
+            <?php else: ?>
+                <div class="owl-carousel list-related-posts" data-mode="<?= __($mode); ?>">
+                    <?php foreach ($postCollection as $post): ?>
+                        <div class="item post-item <?= $postType->getData('page_url'); ?>">
+                            <div class="post-image">
+                                <a class="image" href="<?= $block->getPostUrl($typeId, $post)?>">
+                                    <img src="<?= $_helper->getImageUrl($post->getData('feature_image')) ?>">
+                                </a>
+                            </div>
+                            <div class="post-item-details">
+                                <h4 class="post-item-name">
+                                    <a class="post-item-link" href="<?= $block->getPostUrl($typeId, $post)?>"><?=$block->escapeHtml(__($post->getTitle())) ?></a>
+                                </h4>
+                                <div class="post-short-description">
+                                    <p><?= $block->escapeHtml($post->getData('post_type_excerpt'))?></p>
+                                </div>
+                                <div class="post-author">
+                                    <a href="#"><?= $block->escapeHtml(__('By ')) . $post->getAuthor() ?></a>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+            <div class="text-center">
+                <a href="<?= $block->getUrl().$postType->getData('page_url') ?>" class="view-more action primary">
+                    <span><?= __('View More') ?></span>
+                </a>
+            </div>
+        </div>
+    </section>
+    <?php endif; ?>
+<?php endforeach; ?>
+<script type="text/javascript">
+    require([
+        'jquery',
+        'owl.carousel/owl.carousel.min'
+    ], function ($) {
+        $('.owl-carousel').each(function() {
+            var mode = $(this).attr('data-mode');
+            if (mode == 'grid') {
+                $(this).owlCarousel({
+                    autoplay: false,
+                    autoplayTimeout: 5000,
+                    autoplayHoverPause: true,
+                    loop: false,
+                    navRewind: true,
+                    lazyLoad:true,
+                    margin: 24,
+                    nav: false,
+                    dots: true,
+                    responsive: {
+                        0: {
+                            items:1,
+                            margin: 0
+                        },
+                        640: {
+                            items:2,
+                            margin: 0
+                        },
+                        768: {
+                            items:3
+                        },
+                        1200: {
+                            items:4
+                        }
+                    }
+                });
+            } else if (mode == 'list') {
+                $(this).owlCarousel({
+                    autoplay: false,
+                    autoplayTimeout: 5000,
+                    autoplayHoverPause: true,
+                    loop: false,
+                    navRewind: true,
+                    lazyLoad:true,
+                    margin: 24,
+                    nav: false,
+                    dots: true,
+                    responsive: {
+                        0: {
+                            items:1,
+                            margin: 0
+                        },
+                        640: {
+                            items:1,
+                            margin: 0
+                        },
+                        768: {
+                            items:1
+                        },
+                        1200: {
+                            items:1
+                        }
+                    }
+                });
+            }
+        });
+
+        function owlInitialize() {
+            if ($(window).width() < 767) {
+                $('#post-content').addClass("owl-carousel");
+                $('#post-content').owlCarousel({
+                    loop: true,
+                    margin: 0,
+                    nav: false,
+                    dots: true,
+                    responsive:{
+                        0:{
+                            items:1,
+                        },
+                        480:{
+                            items:1,
+                        },
+                        640:{
+                            items:1,
+                        }
+                    }
+                });
+            }else{
+                $('#post-content').owlCarousel('destroy');
+                $('#post-content').removeClass("owl-carousel");
+            }
+        }
+        $(document).ready(function(e) {
+            owlInitialize();
+        });
+        $(window).resize(function() {
+            owlInitialize();
+        });
+    });
+</script>

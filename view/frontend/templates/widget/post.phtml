@@ -1,0 +1,118 @@
+<?php
+/* @var \Omnyfy\ContentPosts\Block\Widget\Post $block */
+$postTypes = $block->getPostTypeShowHomepage();
+?>
+<?php foreach ($postTypes as $postType): ?>
+<?php $mode = $block->getMode($postType);?>
+<?php $postCollection = $block->getPostByPostType($postType) ?>
+<?php if($postCollection && $postCollection->count()): ?>
+        <?php $attributes = $block->getAttribute($postType,$postCollection->getFirstItem());?>
+        <div class="posts-list">
+            <div class="posts wrapper <?php echo $mode; ?>">
+                <ol class="post-items">
+                    <?php if ($mode == 'table') : ?>
+                        <li class="item table-head">
+                            <div class="post-image">
+                            </div>
+                            <div class="post-title">
+                                <?= $block->escapeHtml(__('Post Title')) ?>
+                            </div>
+                            <div class="post-author">
+                                <?= $block->escapeHtml(__('Author')) ?>
+                            </div>
+                            <div class="post-attribute publish_date">
+                                <?= $block->escapeHtml(__('Publish Date')) ?>
+                            </div>
+                            <div class="post-attribute excerpt">
+                                <?= $block->escapeHtml(__('Excerpt')) ?>
+                            </div>
+                            <?php foreach ($attributes as $attribute): ?>
+                                <div class="post-attribute">
+                                    <?= $attribute->getFrontendLabel()?>
+                                </div>
+                            <?php endforeach; ?>
+                            <div class="post-action">
+                            </div>
+                        </li>
+                    <?php endif;?>
+                    <?php
+                    foreach ($postCollection as $post):
+                        ?>
+                        <?php /** @var $post \Omnyfy\ContentPosts\Model\Post */ ?>
+                        <?php if ($mode == 'table') : ?>
+                        <li class="item post-item">
+                            <div class="post-image">
+                                <a class="image" href="<?= $block->getUrlPost($postType, $post); ?>">
+                                    <img src="<?= $block->getImageUrl($post->getData('feature_image')); ?>">
+                                </a>
+                            </div>
+                            <div class="post-title">
+                                <div class="value">
+                                    <strong class="post-item-name">
+                                        <a class="post-item-link" href="<?= $block->getUrlPost($postType,$post) ?>">
+                                            <?= $block->escapeHtml(__($post->getData('title'))) ?></a>
+                                    </strong>
+                                    <p class="author"><?= $block->escapeHtml(__($post->getData('author'))) ?></p>
+                                </div>
+                            </div>
+                            <div class="post-author">
+                                <div class="label"><?= $block->escapeHtml(__('Author')) ?></div><div class="value"><?= $block->escapeHtml(__($post->getData('author'))) ?></div>
+                            </div>
+                            <div class="post-attribute publish_date">
+                                <div class="label"><?= $block->escapeHtml(__('Publish Date')) ?></div><div class="value"><?= $block->escapeHtml(__($block->formatDateTime($post->getData('publish_date'), 'j M Y'))) ?></div>
+                            </div>
+                            <div class="post-attribute excerpt">
+                                <div class="label"><?= $block->escapeHtml(__('Excerpt')) ?></div>
+                                <div class="value">
+                                    <?= strlen($post->getData('post_type_excerpt')) < 25
+                                        ? $block->escapeHtml($post->getData('post_type_excerpt'))
+                                        : $block->escapeHtml(__(substr($post->getData('post_type_excerpt'), 0, 25) .  '...'))?>
+                                </div>
+                            </div>
+                            <?php foreach ($attributes as $attribute): ?>
+                                <?php $attrCode = $attribute->getAttributeCode(); ?>
+                                <div class="value">
+                                    <?= $block->getAttributeValue($post, $attrCode); ?>
+                                </div>
+                            <?php endforeach; ?>
+                            <div class="post-action">
+                                <a class="action button primary" href="<?= $block->getUrlPost($postType,$post); ?>"><?= __('View')?></a>
+                            </div>
+                        </li>
+                    <?php else :?>
+                        <li class="item post-item">
+                            <div class="post-image">
+                                <a class="image" href="<?= $block->getUrlPost($postType, $post); ?>">
+                                    <img src="<?= $block->getImageUrl($post->getData('feature_image')); ?>">
+                                </a>
+                            </div>
+                            <div class="post-item-details">
+                                <strong class="post-item-name">
+                                    <a class="post-item-link" href="<?= $block->getUrlPost($postType,$post) ?>"><?= $block->escapeHtml(__($post->getData('title'))) ?></a>
+                                </strong>
+                                <div class="post-short-description">
+                                    <p><?= $block->escapeHtml(__($post->getData('post_type_excerpt'))) ?></p>
+                                </div>
+                                <?php foreach ($attributes as $attribute): ?>
+                                    <?php $attrCode = $attribute->getAttributeCode(); ?>
+                                    <?php if($block->getAttributeValue($post, $attrCode)): ?>
+                                        <div class="post-attribute">
+                                            <?= $attribute->getFrontendLabel() . ': ';?>
+                                            <?= $block->getAttributeValue($post, $attrCode)?>
+                                        </div>
+                                    <?php endif; ?>
+                                <?php endforeach; ?>
+                                <?php if ($postType->getData('is_author_display_enable')): ?>
+                                    <div class="post-author">
+                                        <a href="#"><?= __('By ')?><?= $block->escapeHtml(__($post->getData('author'))) ?></a>
+                                    </div>
+                                <?php endif ?>
+                            </div>
+                        </li>
+                    <?php endif;?>
+                    <?php endforeach; ?>
+                </ol>
+            </div>
+        </div>
+<?php endif; ?>
+<?php endforeach; ?>

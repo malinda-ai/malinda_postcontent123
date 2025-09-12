@@ -1,0 +1,130 @@
+<?php
+// @codingStandardsIgnoreFile
+
+/**
+ * @var $block Omnyfy\ContentPosts\Block\Adminhtml\Post\Edit\Js
+ */
+$productIdList = $block->getSelectedProducts();
+$vendorIdList = $block->getSelectedVendors();
+
+?>
+<script>
+    var productSelected = [];
+    <?php if(!empty($productIdList)): ?>
+    <?php foreach ($productIdList as $id): ?>
+    productSelected.push("<?= $id ?>");
+    <?php endforeach; ?>
+    <?php endif; ?>
+
+    var vendorSelected = [];
+    <?php if(!empty($vendorIdList)): ?>
+    <?php foreach ($vendorIdList as $id): ?>
+    vendorSelected.push("<?= $id ?>");
+    <?php endforeach; ?>
+    <?php endif; ?>
+</script>
+
+<script>
+    require([
+        'jquery'
+    ], function ($) {
+        'use strict';
+        var firstLoad = true;
+        $(document).ajaxStart(function () {
+            if (firstLoad){
+                activeAllInput();
+                firstLoad = false;
+            }
+            checkProductCheckbox();
+            checkVendorCheckbox();
+            checkRequirementTabNotOpen();
+        });
+        $(document).ajaxComplete(function () {
+            var i, v;
+            for (i = 0; i < productSelected.length; i++) {
+                $('#postProductGrid_table').find('#id_' + productSelected[i]).prop('checked', true);
+            }
+            for (v = 0; v < vendorSelected.length; v++) {
+                $('#postVendorGrid_table').find('#id_' + vendorSelected[v]).prop('checked', true);
+            }
+        });
+        $(function () {
+            $('#save-and-continue').click(function () {
+                checkProductCheckbox();
+                checkVendorCheckbox();
+                $(':input[name="post[related_product_ids]"]').val(JSON.stringify(productSelected)).change();
+                $(':input[name="post[related_vendor_ids]"]').val(JSON.stringify(vendorSelected)).change();
+            });
+            $('#save').click(function () {
+                checkProductCheckbox();
+                checkVendorCheckbox();
+                $(':input[name="post[related_product_ids]"]').val(JSON.stringify(productSelected)).change();
+                $(':input[name="post[related_vendor_ids]"]').val(JSON.stringify(vendorSelected)).change();
+
+            });
+
+        });
+
+        function checkProductCheckbox() {
+            var id, status, index;
+            $('#postProductGrid_table').find('tbody').find('input[type="checkbox"]').each(function () {
+                id = $(this).attr('id');
+                id = id.replace('id_', "");
+                status = $(this).is(":checked");
+                if (status) {
+                    if (productSelected.indexOf(id) < 0) {
+                        productSelected.push(id);
+                    }
+                } else {
+                    if ((index = productSelected.indexOf(id)) > -1) {
+                        delete productSelected[index];
+                    }
+                }
+            });
+        }
+
+        function checkVendorCheckbox() {
+            var id, status, index;
+            $('#postVendorGrid_table').find('tbody').find('input[type="checkbox"]').each(function () {
+                id = $(this).attr('id');
+                id = id.replace('id_', "");
+                status = $(this).is(":checked");
+                if (status) {
+                    if (vendorSelected.indexOf(id) < 0) {
+                        vendorSelected.push(id);
+                    }
+                } else {
+                    if ((index = vendorSelected.indexOf(id)) > -1) {
+                        delete vendorSelected[index];
+                    }
+                }
+            });
+        }
+
+        function activeAllInput() {
+            $(".admin__page-nav .admin__page-nav-items .admin__page-nav-item").each(function (index) {
+                $(this).trigger('click');
+            });
+            $(".admin__page-nav .admin__page-nav-items .admin__page-nav-item:first-child").trigger('click');
+        }
+
+        function checkRequirementTabNotOpen() {
+            $(document).on('click', 'button#save', function () {
+                var sefl;
+                $(".main-col  > div:first-of-type > div:first-of-type > div:first-of-type + .entry-edit.form-inline > div > div").each(function (index) {
+                    if ($(this).find('.mage-error').length > 0) {
+                        sefl = $(this);
+                    }
+                });
+                var nameTab = sefl.find('.fieldset-wrapper-title strong span').length > 0 ? sefl.find('.fieldset-wrapper-title strong span').text() : sefl.find('fieldset.fieldset.admin__fieldset legend.legend span').text();
+
+                $(".admin__page-nav .admin__page-nav-items .admin__page-nav-item").each(function (index) {
+                    if ($(this).find('.admin__page-nav-link > span:first-child').text() == nameTab) {
+                        $(this).trigger('click');
+                    }
+                });
+            })
+        }
+    });
+</script>
+

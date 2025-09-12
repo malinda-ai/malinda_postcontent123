@@ -1,0 +1,24 @@
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<!--@subject {{trans "%vendor_name has updated new post under %post_type" vendor_name=$vendor.name post_type=$post.post_type}} @-->
+{{template config_path="design/email/header_template"}}
+
+<div>
+    <p>
+        {{trans "%vendor_name has updated a new post under %post_type." vendor_name=$vendor.name post_type=$post.post_type}}
+    </p>
+    <p>
+        Please login and review the post. If you wish to edit the post or if the post does not meet the policies of the marketplace,
+        you can simply "Disable" the post and it will be removed from the marketplace.
+    </p>
+    <p>{{trans "Post Name: %post_name." post_name=$post.post_name}}</p>
+    <p>{{trans "Post Type: %post_type." post_type=$post.post_type}}</p>
+    <p>{{trans "Vendor: %vendor_name." vendor_name=$vendor.name}}</p>
+    <p>{{trans '<a href="%backend_url">Click here</a> to login marketplace portal.' backend_url=$post.url |raw}}</p>
+</div>
+
+{{template config_path="design/email/footer_template"}}

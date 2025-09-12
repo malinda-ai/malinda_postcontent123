@@ -1,0 +1,698 @@
+<?php
+/**
+ * @var $block \Omnyfy\ContentPosts\Block\Post\View
+ * @var $post \Omnyfy\ContentPosts\Model\Post
+ * @var $postType \Omnyfy\ContentPosts\Model\PostType
+ * */
+$post = $block->getPost();
+$nextPost = $post->getNextPost();
+$prePost = $post->getPrePost();
+$relatedProduct = $block->getRelatedProduct();
+$relatedPost = $block->getRelatedPost();
+$relatedVendor = $block->getRelatedVendor();
+$postType = $block->getPostType();
+$postAttributesShownPostHeader = $block->getAttributesShownPostHeader();
+$postAttributesShownPostSummary = $block->getAttributeShowPostSummary();
+$postAttributesShownPostContent = $block->getAttributeShownPostContent();
+$externalDisplay = $post->getData('external_link_button_display');
+/*
+Example for getting styling configuration: $rowRelatedContentBgColor = $postType->getData('row_related_content_bg_color');
+*/
+
+/* row header config*/
+$row_header_style = '';
+$row_header_class = '';
+if ($postType->getData('row_header_top_display') == 2){
+	$row_header_class = 'layout-2-two-columns';
+}
+if ($postType->getData('row_header_bg_color')){
+    $row_header_style = 'style="background-color: '.$postType->getData('row_header_bg_color').'"';
+}
+
+$cl_feature_image_style = '';
+if ($postType->getData('cl_feature_image_bg_color')){
+    $cl_feature_image_style = 'style="background-color: '.$postType->getData('cl_feature_image_bg_color').'"';
+}
+
+$cl_feature_image_padding = $postType->getData('cl_feature_image_padding');
+if ($cl_feature_image_padding == 1){
+    $cl_feature_image_padding_class = 'padding-standard';
+} else if ($cl_feature_image_padding == 2){
+    $cl_feature_image_padding_class = 'padding-no-left-right';
+} else {
+    $cl_feature_image_padding_class = 'padding-none';
+}
+
+$cl_feature_image_width = $postType->getData('cl_feature_image_width');
+if ($cl_feature_image_width == 1){
+    $cl_feature_image_width_class = 'width-small';
+} else if ($cl_feature_image_width == 2){
+    $cl_feature_image_width_class = 'width-medium';
+} else {
+    $cl_feature_image_width_class = 'width-full';
+}
+
+$cl_feature_image_class = $cl_feature_image_padding_class.' '.$cl_feature_image_width_class;
+
+$cl_header_info_style = '';
+if ($postType->getData('cl_header_info_bg_color')){
+    $cl_header_info_style = 'style="background-color: '.$postType->getData('cl_header_info_bg_color').'"';
+}
+
+$cl_header_info_padding = $postType->getData('cl_header_info_padding');
+if ($cl_header_info_padding == 1){
+    $cl_header_info_padding_class = 'padding-standard';
+} else if ($cl_header_info_padding == 2){
+    $cl_header_info_padding_class = 'padding-no-left-right';
+} else {
+    $cl_header_info_padding_class = 'padding-none';
+}
+
+$cl_header_info_width = $postType->getData('cl_header_info_width');
+if ($cl_header_info_width == 1){
+    $cl_header_info_width_class = 'width-small';
+} else if ($cl_header_info_width == 2){
+    $cl_header_info_width_class = 'width-medium';
+} else {
+    $cl_header_info_width_class = 'width-full';
+}
+
+$cl_header_info_class = $cl_header_info_padding_class.' '.$cl_header_info_width_class;
+
+/* row main content config*/
+$row_main_content_style = '';
+if ($postType->getData('row_main_content_bg_color')){
+    $row_main_content_style = 'style="background-color: '.$postType->getData('row_main_content_bg_color').'"';
+}
+
+$cl_main_content_style = '';
+if ($postType->getData('cl_main_content_bg_color')){
+    $cl_main_content_style = 'style="background-color: '.$postType->getData('cl_main_content_bg_color').'"';
+}
+
+$cl_main_content_padding = $postType->getData('cl_main_content_padding');
+if ($cl_main_content_padding == 1){
+    $cl_main_content_padding_class = 'padding-standard';
+} else if ($cl_main_content_padding == 2){
+    $cl_main_content_padding_class = 'padding-no-left-right';
+} else {
+    $cl_main_content_padding_class = 'padding-none';
+}
+
+$cl_main_content_width = $postType->getData('cl_main_content_width');
+if ($cl_main_content_width == 1){
+    $cl_main_content_width_class = 'width-small';
+} else if ($cl_main_content_width == 2){
+    $cl_main_content_width_class = 'width-medium';
+} else {
+    $cl_main_content_width_class = 'width-full';
+}
+
+$cl_main_content_class = $cl_main_content_padding_class.' '.$cl_main_content_width_class;
+
+/* row map config*/
+$row_map_style = '';
+if ($postType->getData('row_map_bg_color')){
+    $row_map_style = 'style="background-color: '.$postType->getData('row_map_bg_color').'"';
+}
+
+$cl_map_style = '';
+if ($postType->getData('cl_map_bg_color')){
+    $cl_map_style = 'style="background-color: '.$postType->getData('cl_map_bg_color').'"';
+}
+
+$cl_map_padding = $postType->getData('cl_map_padding');
+if ($cl_map_padding == 1){
+    $cl_map_padding_class = 'padding-standard';
+} else if ($cl_map_padding == 2){
+    $cl_map_padding_class = 'padding-no-left-right';
+} else {
+    $cl_map_padding_class = 'padding-none';
+}
+
+$cl_map_width = $postType->getData('cl_map_width');
+if ($cl_map_width == 1){
+    $cl_map_width_class = 'width-small';
+} else if ($cl_map_width == 2){
+    $cl_map_width_class = 'width-medium';
+} else {
+    $cl_map_width_class = 'width-full';
+}
+
+$cl_map_class = $cl_map_padding_class.' '.$cl_map_width_class;
+
+/* row form config*/
+$row_form_style = '';
+if ($postType->getData('row_form_bg_color')){
+    $row_form_style = 'style="background-color: '.$postType->getData('row_form_bg_color').'"';
+}
+
+$cl_form_style = '';
+if ($postType->getData('cl_form_bg_color')){
+    $cl_form_style = 'style="background-color: '.$postType->getData('cl_form_bg_color').'"';
+}
+
+$cl_form_padding = $postType->getData('cl_form_padding');
+if ($cl_form_padding == 1){
+    $cl_form_padding_class = 'padding-standard';
+} else if ($cl_form_padding == 2){
+    $cl_form_padding_class = 'padding-no-left-right';
+} else {
+    $cl_form_padding_class = 'padding-none';
+}
+
+$cl_form_width = $postType->getData('cl_form_width');
+if ($cl_form_width == 1){
+    $cl_form_width_class = 'width-small';
+} else if ($cl_form_width == 2){
+    $cl_form_width_class = 'width-medium';
+} else {
+	$cl_form_width_class = 'width-full';
+}
+
+$cl_form_class = $cl_form_padding_class.' '.$cl_form_width_class;
+
+/* row vendor config*/
+$row_vendor_style = '';
+if ($postType->getData('row_vendor_bg_color')){
+	$row_vendor_style = 'style="background-color: '.$postType->getData('row_vendor_bg_color').'"';
+}
+
+$cl_vendor_style = '';
+if ($postType->getData('cl_vendor_bg_color')){
+	$cl_vendor_style = 'style="background-color: '.$postType->getData('cl_vendor_bg_color').'"';
+}
+
+$cl_vendor_padding = $postType->getData('cl_vendor_padding');
+if ($cl_vendor_padding == 1){
+	$cl_vendor_padding_class = 'padding-standard';
+} else if ($cl_vendor_padding == 2){
+	$cl_vendor_padding_class = 'padding-no-left-right';
+} else {
+	$cl_vendor_padding_class = 'padding-none';
+}
+
+$cl_vendor_width = $postType->getData('cl_vendor_width');
+if ($cl_vendor_width == 1){
+	$cl_vendor_width_class = 'width-small';
+} else if ($cl_vendor_width == 2){
+	$cl_vendor_width_class = 'width-medium';
+} else {
+	$cl_vendor_width_class = 'width-full';
+}
+
+$cl_vendor_class = $cl_vendor_padding_class.' '.$cl_vendor_width_class;
+
+/* row related content config*/
+$row_prev_next_style = '';
+if ($postType->getData('row_prev_next_bg_color')){
+	$row_prev_next_style = 'style="background-color: '.$postType->getData('row_prev_next_bg_color').'"';
+}
+
+$cl_prev_next_style = '';
+if ($postType->getData('cl_prev_next_bg_color')){
+	$cl_prev_next_style = 'style="background-color: '.$postType->getData('cl_prev_next_bg_color').'"';
+}
+
+$cl_prev_next_padding = $postType->getData('cl_prev_next_padding');
+if ($cl_prev_next_padding == 1){
+	$cl_prev_next_padding_class = 'padding-standard';
+} else if ($cl_prev_next_padding == 2){
+	$cl_prev_next_padding_class = 'padding-no-left-right';
+} else {
+	$cl_prev_next_padding_class = 'padding-none';
+}
+
+$cl_prev_next_width = $postType->getData('cl_prev_next_width');
+if ($cl_prev_next_width == 1){
+	$cl_prev_next_width_class = 'width-small';
+} else if ($cl_prev_next_width == 2){
+	$cl_prev_next_width_class = 'width-medium';
+} else {
+	$cl_prev_next_width_class = 'width-full';
+}
+
+$cl_prev_next_class = $cl_prev_next_padding_class.' '.$cl_prev_next_width_class;
+
+/* row related content config*/
+$row_related_content_style = '';
+if ($postType->getData('row_related_content_bg_color')){
+	$row_related_content_style = 'style="background-color: '.$postType->getData('row_related_content_bg_color').'"';
+}
+
+$cl_related_content_style = '';
+if ($postType->getData('cl_related_content_bg_color')){
+    $cl_related_content_style = 'style="background-color: '.$postType->getData('cl_related_content_bg_color').'"';
+}
+
+$cl_related_content_padding = $postType->getData('cl_related_content_padding');
+if ($cl_related_content_padding == 1){
+	$cl_related_content_padding_class = 'padding-standard';
+} else if ($cl_related_content_padding == 2){
+	$cl_related_content_padding_class = 'padding-no-left-right';
+} else {
+	$cl_related_content_padding_class = 'padding-none';
+}
+
+$cl_related_content_width = $postType->getData('cl_related_content_width');
+if ($cl_related_content_width == 1){
+	$cl_related_content_width_class = 'width-small';
+} else if ($cl_related_content_width == 2){
+	$cl_related_content_width_class = 'width-medium';
+} else {
+	$cl_related_content_width_class = 'width-full';
+}
+
+$cl_related_content_class = $cl_related_content_padding_class.' '.$cl_related_content_width_class;
+?>
+<div class="content-post-breadcrumbs breadcrumbs">
+    <ul class="items">
+		<li class="item home">
+			<a href="<?php echo $block->getUrl() ?>" title="<?= __('Go to Home Page') ?>"><?= __('Home') ?></a>
+		</li>
+		<li class="item">
+			<a href="<?php echo $block->getUrl($postType->getData('page_url')) ?>" title="<?php echo $postType->getData('type_name'); ?>"><?php echo $postType->getData('type_name'); ?></a>
+		</li>
+		<li class="item">
+			<strong><?= $block->escapeHtml(__($post->getData('title'))) ?></strong>
+		</li>
+	</ul>
+</div>
+<div class="post-content-detail">
+	<div class="pc-row row-header <?php echo $row_header_class; ?>" <?php echo $row_header_style ?>>
+		<div class="pc-col column-featured-image <?php echo $cl_feature_image_class; ?>" <?php echo $cl_feature_image_style ?>>
+			<img src="<?= $block->getImageUrl($post->getData('feature_image')) ?>"/>
+		</div>
+		<div class="pc-col column-header-info <?php echo $cl_header_info_class; ?>" <?php echo $cl_header_info_style; ?>>
+			<section class="post-info">
+				<div class="date-author">
+					<div class="post-date"><?= $block->escapeHtml(__($block->formatDateTime($post->getPublishDate(), 'j F Y'))) ?></div>
+					<?php if ($postType->getData('is_author_display_enable')): ?>
+						<div class="post-author"><?= $block->escapeHtml(__($post->getData('author'))) ?></div>
+					<?php endif ?>
+				</div>
+				<div class="post-title"><?= $block->escapeHtml(__($post->getData('title'))) ?></div>
+				<div class="post-excerpt"><?= $block->escapeHtml(__($post->getData('post_type_excerpt'))) ?></div>
+			</section>
+            <?php if ($postType->getData('is_location_based_product_enable') && $post->getData('address_full')): ?>
+			<section class="post-location">
+				<div class="location-address">
+					<p class="location_address"><?= __('Location Address: ') ?><?= __($block->getLocationData('address')) ?></p>
+                    <p class="city"><?= __('City: ') ?><?= __($block->getLocationData('suburb')) ?></p>
+                    <p class="city"><?= __('State: ') ?><?= __($block->getLocationData('region')) ?></p>
+                    <p class="city"><?= __('Postcode: ') ?><?= __($block->getLocationData('postcode')) ?></p>
+				</div>
+				<div class="location-link">
+					<a class="view-map" href="#post_map"><?= __('View On Map') ?></a>
+				</div>
+			</section>
+            <?php endif ?>
+			<section class="post-attributes">
+                <?php foreach ($postAttributesShownPostHeader as $postAttribute) : ?>
+                    <?php $attrCode = $postAttribute->getAttributeCode(); ?>
+                    <?php if($block->isShowAttribute($post, $attrCode)) : ?>
+                        <div class="attribute">
+                            <div class="attr-label">
+                                <?= $postAttribute->getFrontendLabel()?>
+                            </div>
+                            <div class="attr-value">
+                        <span class="label">
+                            <?= $block->getAttributeValue($post, $attrCode); ?>
+                        </span>
+                            </div>
+                        </div>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+			</section>
+			<?php if ($post->getData('is_external_link_enable') && in_array($externalDisplay, [1, 3, 5])): ?>
+			<section class="post-action">
+				<a class="action button primary" href="<?=$post->getData('external_link_button_url')?>"><?=$block->escapeHtml(__($post->getData('external_link_button_label')))?></a>
+			</section>
+			<?php endif ?>
+		</div>
+	</div>
+	<div class="pc-row row-main-content" <?php echo $row_main_content_style; ?>>
+		<div class="pc-col column-main-content <?php echo $cl_main_content_class; ?>" <?php echo $cl_main_content_style; ?>>
+            <?php if (!empty($postAttributesShownPostSummary) && $block->isShownSummary()): ?>
+			<section class="attributes-block-top">
+				<div class="section-title">
+					<h3><?= __('Summary') ?></h3>
+				</div>
+				<div class="attribute-container">
+                    <?php foreach ($postAttributesShownPostSummary as $postAttribute) : ?>
+                        <?php $attrCode = $postAttribute->getAttributeCode(); ?>
+                        <?php if($block->isShowAttribute($post, $attrCode)) : ?>
+                        <div class="attribute">
+                            <div class="attr-label">
+                                <?= $postAttribute->getFrontendLabel()?>
+                            </div>
+                            <div class="attr-value">
+                                <span class="label">
+                                    <?= $block->getAttributeValue($post, $attrCode); ?>
+                                </span>
+                            </div>
+                        </div>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+				</div>
+                <?php if ($post->getData('is_external_link_enable') && in_array($externalDisplay, [4, 5])): ?>
+                    <section class="post-action">
+                        <a class="action button primary" href="<?=$post->getData('external_link_button_url')?>"><?=$block->escapeHtml(__($post->getData('external_link_button_label')))?></a>
+                    </section>
+                <?php endif ?>
+			</section>
+            <?php endif ?>
+			<section class="post-main-content">
+				<?= __($block->getPostContent()); ?>
+			</section>
+			<section class="attributes-block-post">
+                <?php foreach ($postAttributesShownPostContent as $postAttribute) : ?>
+                    <?php $attrCode = $postAttribute->getAttributeCode(); ?>
+                <?php if($block->isShowAttribute($post, $attrCode)) : ?>
+                    <div class="attribute">
+                        <div class="attr-label">
+                            <?= $postAttribute->getFrontendLabel()?>
+                        </div>
+                        <div class="attr-value">
+                        <span class="label">
+                            <?= $block->getAttributeValue($post, $attrCode); ?>
+                        </span>
+                        </div>
+                    </div>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            </section>
+            <?php if ($post->getData('is_external_link_enable') && in_array($externalDisplay, [2, 3, 5])): ?>
+                <section class="post-action">
+                    <a class="action button primary" href="<?=$post->getData('external_link_button_url')?>"><?=$post->getData('external_link_button_label')?></a>
+                </section>
+            <?php endif ?>
+            <?php if ($postType->getData('is_sharing_enable')): ?>
+                <section class="post-share">
+                    <div class="addthis_inline_share_toolbox"></div>
+                </section>
+            <?php endif ?>
+        </div>
+    </div>
+    <?php if ($postType->getData('is_location_based_product_enable') && $post->getData('address_full')): ?>
+    <div class="pc-row row-map" <?php echo $row_map_style ?>>
+        <div class="pc-col column-main-content <?php echo $cl_map_class; ?>" <?php echo $cl_map_style; ?>>
+            <section class="post-map" id="post_map">
+                <iframe
+                    width="100%"
+                    height="410"
+                    style="border:0"
+                    loading="lazy"
+                    allowfullscreen=""
+                    src="https://www.google.com/maps/embed/v1/place?key=<?= $block->getGoogleMapApiKey(); ?>&q=<?= $block->getLocation(); ?>">
+                </iframe>
+            </section>
+        </div>
+    </div>
+    <?php endif ?>
+    <?php if($postType->getData('is_enquiry_enabled') && !empty($post->getData('vendor_id'))) : ?>
+    <div class="pc-row row-form" <?php echo $row_form_style ?>>
+        <div class="pc-col column-form <?php echo $cl_form_class; ?>" <?php echo $cl_form_style; ?>>
+            <section class="post-form">
+                <?php echo $block->getChildHtml('post.enquiry.form'); ?>
+            </section>
+        </div>
+    </div>
+    <?php if (!empty($post->getData('vendor_id'))): ?>
+    <div class="pc-row row-vendor" <?php echo $row_vendor_style ?>>
+        <div class="pc-col column-vendor <?php echo $cl_vendor_class; ?>" <?php echo $cl_vendor_style; ?>>
+            <section class="product-vendor vendor horizontal">
+                <img class="vendor-logo" src="<?= $block->getVendorImage($post->getData('vendor_id')) ?>" alt="">
+                <div class="vendor-details">
+                    <div class="vendor-name"><?= $block->escapeHtml(__($block->getVendorName($post->getData('vendor_id')))) ?></div>
+                    <a href="<?=$block->getUrl("shop/brands/view/id/" . $post->getData('vendor_id'))?>" title="Vendor Name" class="vendor-link"><?= __('View Profile') ?></a>
+                </div>
+            </section>
+        </div>
+    </div>
+    <?php endif ?>
+    <?php endif; ?>
+    <div class="pc-row row-post-nav" <?php echo $row_prev_next_style ?>>
+        <div class="pc-col column-post-nav <?php echo $cl_prev_next_class; ?>" <?php echo $cl_prev_next_style; ?>>
+            <section class="post-nav">
+                <?php if($prePost): ?>
+                <div class="post-prev">
+                    <a href="<?= $block->getPostUrl($prePost)?>">
+                        <div class="nav-post-image">
+                            <img class="post-img" src="<?= $block->getImageUrl($prePost->getData('feature_image')) ?>" alt="">
+                        </div>
+                        <div class="post-prev-detail">
+                            <label><?=$block->escapeHtml(__('Previous'))?></label>
+                            <p><?= strlen($prePost->getData('title')) < 50
+                            ? $block->escapeHtml($prePost->getData('title'))
+                            : $block->escapeHtml(__(substr($prePost->getData('title'), 0, 50) .  ' ...'))?></p>
+                        </div>
+                    </a>
+                </div>
+                <?php endif; ?>
+                <?php if($nextPost): ?>
+                <div class="post-next">
+                    <a href="<?= $block->getPostUrl($nextPost)?>">
+                        <div class="post-next-detail">
+                            <label><?=$block->escapeHtml(__('Next'))?></label>
+                            <p><?= strlen($nextPost->getData('title')) < 50
+                            ? $block->escapeHtml($nextPost->getData('title'))
+                            : $block->escapeHtml(__(substr($nextPost->getData('title'), 0, 50) .  ' ...'))?></p>
+                        </div>
+                        <div class="nav-post-image">
+                            <img class="post-img" src="<?= $block->getImageUrl($nextPost->getData('feature_image')) ?>" alt="">
+                        </div>
+                    </a>
+                </div>
+                <?php endif; ?>
+            </section>
+        </div>
+    </div>
+    <div class="pc-row row-related" <?php echo $row_related_content_style ?>>
+        <div class="pc-col column-related <?php echo $cl_related_content_class; ?>" <?php echo $cl_related_content_style; ?>>
+        <?php if (!empty($relatedPost) && $postType->getData('is_related_post_enable')): ?>
+            <section class="related-posts">
+                <div class="section-title">
+                    <h4><?=$block->escapeHtml(__('Related Posts'))?></h4>
+                </div>
+                <ol class="owl-carousel list-related-posts">
+                    <?php foreach ($relatedPost as $post): ?>
+                    <li class="item post-item">
+                        <div class="post-image">
+                            <a class="image" href="<?= $block->getPostUrl($post)?>">
+                                <img src="<?= $block->getImageUrl($post->getData('feature_image')) ?>">
+                            </a>
+                        </div>
+                        <div class="post-item-details">
+                            <strong class="post-item-name">
+                                <a class="post-item-link" href="<?= $block->getPostUrl($post)?>"><?=$block->escapeHtml(__($post->getTitle())) ?></a>
+                            </strong>
+                            <div class="post-short-description">
+                                <p><?= strlen($post->getData('post_type_excerpt')) < 50
+                                ? $block->escapeHtml($post->getData('post_type_excerpt'))
+                                : $block->escapeHtml(__(substr($post->getData('post_type_excerpt'), 0, 50) .  ' ...'))?></p>
+                            </div>
+<!--                            <div class="post-attributes">-->
+<!--                                <div class="post-attr attr-tag">-->
+<!--                                    <div class="attr-content">-->
+<!--                                        <div class="post-tags">-->
+<!--                                            <a class="post-tag" href="#" title="">Tag-title</a>-->
+<!--                                            <a class="post-tag" href="#" title="">Tag-title</a>-->
+<!--                                            <a class="post-tag" href="#" title="">Tag-title</a>-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+                            <div class="post-author">
+                                <a href="#"><?= $block->escapeHtml(__('By ')) . $post->getAuthor() ?></a>
+                            </div>
+                        </div>
+                    </li>
+                    <?php endforeach; ?>
+                </ol>
+            </section>
+            <?php endif ?>
+            <?php if (!empty($relatedVendor)): ?>
+            <section class="related-vendors">
+                <div class="section-title">
+                    <h4><?=$block->escapeHtml(__('Related Vendors'))?></h4>
+                </div>
+                <ol class="owl-carousel list-related-vendors">
+                    <?php foreach ($relatedVendor as $vendor) :?>
+                    <li class="vendor-item vendor item">
+                        <div class="vendor-item-info">
+                            <div class="vendor-item-photo photo">
+                                <a href="<?=$block->getUrl("shop/brands/view/id/" . $vendor->getId())?>">
+									<?php if ($block->getVendorImage($vendor->getId())) : ?>
+										<img src="<?= $block->getVendorImage($vendor->getId())?>" class="photo-image">
+									<?php else : ?>
+										<img src="<?= $block->getViewFileUrl('Omnyfy_ContentPosts::images/vendor-default.jpg')?>" class="photo-image">
+									<?php endif; ?>
+								</a>
+                            </div>
+                            <div class="vendor vendor-item-details details">
+                                <h5 class="vendor-name"><a href="<?=$block->getUrl("shop/brands/view/id/" . $vendor->getId())?>"><?= $block->escapeHtml(__($vendor->getName()))?></a></h5>
+                                    <?php foreach($block->getVendorData($vendor) as $attr): ?>
+
+                                        <?php if ($attr["type"] == "multiselect"):?>
+                                            <?php if (!empty($attr["data"])): ?>
+                                                <?php if (is_array($attr["data"])): ?>
+                                                    <div class="vendor-attributes">
+														<div class="vendor-attribute">
+															<div class="attr-title"><?= $attr["label"] ?></div>
+															<div class="attr-value">
+																<?php foreach($attr["data"] as $data): ?>
+																	<?= $data.'<br>' ?>
+																<?php endforeach;?>
+															</div>
+														</div>
+                                                    </div>
+                                                <?php endif; ?>
+                                            <?php endif; ?>
+										<?php else: ?>
+											<?php if(isset($attr["data"])): ?>
+												<div class="vendor-attributes">
+													<div class="vendor-attribute">
+														<div class="attr-title"><?= $attr["label"] ?></div>
+														<div class="attr-value"><?= $attr["data"] ?></div>
+													</div>
+												</div>
+											<?php endif; ?>
+                                        <?php endif; ?>
+                                    <?php endforeach;?>
+                                <p class="vendor-location"><?= $block->escapeHtml(__($vendor->getAddress()))?></p>
+                            </div>
+                        </div>
+                    </li>
+                    <?php endforeach; ?>
+                </ol>
+            </section>
+            <?php endif ?>
+            <?php if (!empty($relatedProduct) && $postType->getData('is_related_product_enable')): ?>
+            <section class="related-products">
+                <div class="section-title">
+                    <h4><?=$block->escapeHtml(__('Related Products'))?></h4>
+                </div>
+                <ol class="owl-carousel list-related-products">
+                    <?php foreach ($relatedProduct as $product): ?>
+                    <li class="product-item">
+                        <div class="product-item-info">
+                            <div class="product-image-box">
+                                <a href="<?=$product->getProductUrl()?>" class="product photo product-item-photo">
+                                    <img class="product-image-photo" src="<?= $block->getProductImageUrl($product)?>" alt="">
+                                </a>
+                                <div class="profile-trigger">
+                                    <span class="profile-button"></span>
+                                    <div class="close"></div>
+                                </div>
+                            </div>
+                            <div class="product-item-details">
+                                <div class="product-item-actions action-secondary">
+                                    <a href="#" class="action tocompare actions-secondary" data-post="" title="Add to Compare">
+                                        <span><?= $block->escapeHtml(__('Add to Compare')) ?></span>
+                                    </a>
+                                    <a href="#" data-post="" class="action towishlist actions-secondary" data-action="add-to-wishlist" title="Add to Wish List">
+                                        <span><?= $block->escapeHtml(__('Add to Wish List')) ?></span>
+                                    </a>
+                                </div>
+                                <strong class="product-item-name">
+                                    <a title="" href="<?=$product->getProductUrl()?>" class="product-item-link"><?= $block->escapeHtml(__($product->getName()))?></a>
+                                </strong>
+                                <div class="product-reviews-summary short">
+                                    <div class="rating-summary">
+                                        <span class="label"><span><?= $block->escapeHtml(__('Rating:')) ?></span></span>
+                                        <div class="rating-result" title="0%">
+                                            <span style="width:0"><span>0%</span></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <?php if (!$postType->getData('is_related_product_price_hidden')): ?>
+                                <div class="price-box price-final_price" data-role="priceBox" data-product-id="" data-price-box="product-id-">
+									<span class="normal-price">
+										<span class="price-container price-final_price tax weee rewards_earn">
+											<span class="price-label"><?= $block->escapeHtml(__('As low as')) ?></span>
+												<span id="old-price-602-widget-product-grid" data-price-amount="75" data-price-type="finalPrice" class="price-wrapper ">
+													<span class="price"><?=$block->getCurrencySymbol() . '' . number_format($product->getFinalPrice(), 2) ?></span>
+											</span>
+										</span>
+									</span>
+                                </div>
+                                <?php endif ?>
+                                <div class="product-item-actions">
+                                    <div class="actions-primary">
+                                        <button class="action tocart primary" type="button" title="Add to Cart">
+                                            <span><?= $block->escapeHtml(__('Add to Cart')) ?></span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <?php endforeach; ?>
+                </ol>
+            </section>
+            <?php endif ?>
+        </div>
+    </div>
+</div>
+
+<?= $postType->getData('add_this_configuration') ?>
+<script type="text/javascript">
+	require([
+		'jquery',
+		'owl.carousel/owl.carousel.min'
+	], function ($) {
+		var related_post = $(".list-related-posts.owl-carousel").owlCarousel({
+			autoplay: false,
+			autoplayTimeout: 5000,
+			autoplayHoverPause: true,
+			dots: true,
+			loop: true,
+			nav: false,
+			responsive:{
+			0:{
+			   items:1
+			},
+			768:{
+			  items:2
+			}
+		   }
+		});
+		var related_vendor = $(".list-related-vendors.owl-carousel").owlCarousel({
+			autoplay: false,
+			autoplayTimeout: 5000,
+			autoplayHoverPause: true,
+			dots: true,
+			loop: true,
+			nav: false,
+			responsive:{
+			0:{
+			   items:2
+			},
+			768:{
+			  items:3
+			},
+			992:{
+			  items:4
+			}
+		   }
+		});
+		var related_products = $(".list-related-products.owl-carousel").owlCarousel({
+			autoplay: false,
+			autoplayTimeout: 5000,
+			autoplayHoverPause: true,
+			dots: true,
+			loop: true,
+			nav: false,
+			responsive:{
+			0:{
+			   items:2
+			},
+			768:{
+			  items:3
+			}
+		   }
+		});
+
+    });
+</script>

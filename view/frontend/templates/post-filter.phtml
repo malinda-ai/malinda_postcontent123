@@ -1,0 +1,356 @@
+<?php
+/* @var \Omnyfy\ContentPosts\Block\Post\Filter $block */
+$categoryTree = $block->getTreeArray();
+$contentPostAtrributes = $block->getContentPostAttribute();
+$arraySort = $block->getArraySortOrder();
+$defaultSort = $block->getCurrentSortBy();
+$enableFilter = $block->getEnableFilter();
+?>
+<div class="block filter post-filter" id="layered-filter-block" data-mage-init='{"Omnyfy_LayeredNavigation/js/filter":{}}'>
+    <div class="post-filter-title-wrap">
+        <div class="post-filter-block-title">
+            <strong data-role="title"><?php echo __('Filter') ?></strong>
+            <span class="close-filter"></span>
+        </div>
+    </div>
+    <div class="block-content filter-content">
+        <?php if($enableFilter) : ?>
+            <div class="post-filter-current filter-current" data-am-js="shopby-container" data-collapsible="true" role="tablist">
+                <span class="block-subtitle filter-current-subtitle" role="tab" aria-level="2" data-role="title" data-count="2" aria-selected="false" aria-expanded="false" tabindex="0">Current filters</span>
+                <ol class="amshopby-items items">
+                    <?php foreach ($enableFilter as $val) : ?>
+                        <li class="item amshopby-item" data-am-js="shopby-item" data-container="" data-value="">
+                            <a id="link-attribute-code" data-code-attr="<?= $val['code'] ?>" data-value-attr="<?= $val['value'] ?>" data-type-attr="<?= $val['type']?>" class="amshopby-remove" href="#" title="Remove ..."></a>
+                            <span class="current-filter-name"><?= __($val['label'])?></span>
+                            <div class="current-filter-value"><?= __($val['label_value'])?></div>
+                        </li>
+                    <?php endforeach; ?>
+                </ol>
+            </div>
+        <?php endif; ?>
+        <div class="block-actions filter-actions">
+            <a href="<?= $block->getOriginalPathInfo(); ?>" class="action clear filter-clear"><span><?php echo __('Clear All') ?></span></a>
+        </div>
+        <div class="filter-options" id="narrow-by-list" data-role="content" data-mage-init='{"accordion":{"openedState": "active", "collapsible": true, "active": "", "multipleCollapsible": true}}'>
+            <div data-role="collapsible" class="filter-options-item allow active">
+                <div data-role="title" class="filter-options-title"><?= __('Sort') ?></div>
+                <div data-role="content" class="filter-options-content">
+                    <form data-amshopby-filter="attr_category_ids" data-amshopby-filter-request-var="cat">
+                        <ul class="items am-filter-items-attr_category_ids am-labels-folding">
+                            <?php foreach ($arraySort as $sort): ?>
+                                <li class="item -filter-parent" data-label="">
+                                    <input class="am-input" name="sortby" value="" type="radio" <?php if($sort['code'] == $defaultSort) echo 'checked'; ?>>
+                                    <a class=" amshopby-filter-parent am_shopby_link_selected am-a" data-code-attr="sortby" data-value-attr="<?= $sort['code'] ?>" data-type-attr="select"  data-am-js="filter-item-category-amShopbyFilterCategoryLabelsFolding" href="">
+                                        <span class="label"><?= $sort['label']?></span>
+                                    </a>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </form>
+                </div>
+            </div>
+            <?php foreach ($contentPostAtrributes as $contentPost): ?>
+                <?php
+                $active_class = '';
+                if(isset($_GET[$contentPost->getData('attribute_code')])){
+                    $active_class = 'active';
+                }
+                ?>
+                <?php if ($contentPost->getFrontendInput() == "multiselect") :?>
+                    <div data-role="collapsible" class="filter-options-item allow <?php echo $active_class; ?>">
+                        <div data-role="title" data-label="<?= $contentPost->getFrontendLabel()?>" class="filter-options-title"><?= $contentPost->getFrontendLabel()?></div>
+                        <div data-role="content" class="filter-options-content">
+                            <form data-amshopby-filter="attr_category_ids" data-amshopby-filter-request-var="cat">
+                                <ul class="items am-filter-items-attr_category_ids am-labels-folding">
+                                    <?php foreach ($contentPost->getSource()->getAllOptions() as $option) :?>
+                                        <?php if (!empty($option['value'])) : ?>
+                                            <li class="item -filter-parent" data-label="">
+                                                <input class="am-input" name="<?= $contentPost->getAttributeCode() ?>" value="<?= $option['value'] ?>" type="checkbox">
+                                                <a class=" amshopby-filter-parent am_shopby_link_selected am-a"
+                                                   data-code-attr="<?= $contentPost->getAttributeCode() ?>"
+                                                   data-value-attr="<?= $option['value'] ?>"
+                                                   data-type-attr="multiselect"  data-am-js="filter-item-category-amShopbyFilterCategoryLabelsFolding" href="">
+                                                    <span class="label"><?= $option['label'] ?></span>
+                                                </a>
+                                            </li>
+                                        <?php endif; ?>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </form>
+                        </div>
+                    </div>
+                <?php elseif ($contentPost->getFrontendInput() == "select") :?>
+                    <div data-role="collapsible" class="filter-options-item allow <?php echo $active_class; ?>">
+                        <div data-role="title" data-label="<?= $contentPost->getFrontendLabel()?>" class="filter-options-title"><?= $contentPost->getFrontendLabel()?></div>
+                        <div data-role="content" class="filter-options-content">
+                            <form data-amshopby-filter="attr_category_ids" data-amshopby-filter-request-var="cat">
+                                <ul class="items am-filter-items-attr_category_ids am-labels-folding">
+                                    <?php foreach ($contentPost->getSource()->getAllOptions() as $option) :?>
+                                        <?php if (!empty($option['value'])) : ?>
+                                            <li class="item -filter-parent" data-label="">
+                                                <input class="am-input" name="<?= $contentPost->getAttributeCode() ?>" value="<?= $option['value'] ?>" type="radio">
+                                                <a class=" amshopby-filter-parent am_shopby_link_selected am-a" data-value-attr="<?= $option['value'] ?>" data-code-attr="<?= $contentPost->getAttributeCode() ?>" data-type-attr="select"  data-am-js="filter-item-category-amShopbyFilterCategoryLabelsFolding" href="">
+                                                    <span class="label"><?= $option['label'] ?></span>
+                                                </a>
+                                            </li>
+                                        <?php endif; ?>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </form>
+                        </div>
+                    </div>
+                <?php elseif ($contentPost->getFrontendInput() == "price") :?>
+                    <?php
+                    $reqParam = $block->getRequest()->getParam($contentPost->getAttributeCode());
+                    $reqParam = $reqParam ? explode('-', $reqParam) : [];
+                    $attrArray = $block->getPostAttributeArrayByAttributeCode($contentPost->getAttributeCode());
+                    $min = $block->getMinValueInArray($attrArray);
+                    $max = $block->getMaxValueInArray($attrArray);
+                    $min = $min ? floor($min) : 0;
+                    $max = $max ? ceil($max) : 0;
+                    $minParam = array_key_exists(0, $reqParam) ? $reqParam[0] : null;
+                    $maxParam = array_key_exists(1, $reqParam) ? $reqParam[1] : null;
+                    ?>
+                    <?php if ($max > 0) : ?>
+                        <div data-role="collapsible" class="filter-options-item allow <?php echo $active_class; ?>">
+                            <div data-role="title" data-label="<?= $contentPost->getFrontendLabel()?>"
+                                 class="filter-options-title"><?= $contentPost->getFrontendLabel()?></div>
+                            <div data-role="content" class="filter-options-content">
+                                <div id="am-shopby-filter-<?= $block->escapeHtml($contentPost->getAttributeCode()); ?>"
+                                     class="amshopby-slider-container amshopby_currency_rate"
+                                     data-am-js="slider-container"
+                                     data-min="<?= /* @noEscape */ $min; ?>"
+                                     data-max="<?= /* @noEscape */ $max; ?>"
+                                     data-attr-code="<?= $contentPost->getAttributeCode() ?>">
+                                    <div data-amshopby-slider-id="slider"
+                                         class="am-slider" id="am-shopby-filter-<?= $block->escapeHtml($contentPost->getAttributeCode()); ?>"
+                                         data-attr-code="<?= $contentPost->getAttributeCode() ?>">
+                                    </div>
+                                </div>
+                                <form class="price-form" data-attr-code="<?= $contentPost->getAttributeCode() ?>">
+                                    <input
+                                        type="hidden"
+                                        data-amshopby-fromto="value"
+                                        value="<?= $min ?>-<?= $max ?>"
+                                        name="<?= $contentPost->getAttributeCode() ?>"
+                                    />
+                                    <div class="range am-fromto-widget amshopby_currency_rate">
+                                        <input
+                                            class="am-filter-price -from input-text"
+                                            data-amshopby-fromto="from"
+                                            data-validate-data="{'validate-number':true}"
+                                            type="number"
+                                            value="<?= $minParam ? $minParam : $min ?>"
+                                            data-attr-code="<?= $contentPost->getAttributeCode() ?>"
+                                            placeholder="<?= $block->escapeHtml(__('From'))?>"/>
+                                        <span class="delimiter">-</span>
+                                        <input
+                                            class="am-filter-price -to input-text"
+                                            data-amshopby-fromto="to"
+                                            data-validate-data="{'validate-number':true}"
+                                            type="number"
+                                            value="<?= $maxParam ? $maxParam : $max ?>"
+                                            data-attr-code="<?= $contentPost->getAttributeCode() ?>"
+                                            placeholder="<?= $block->escapeHtml(__('To'))?>"
+                                        />
+                                        <button class="am-filter-go"
+                                                title="<?= $block->escapeHtml(__('Apply filter'));?>"
+                                                data-amshopby-fromto="go">
+                                            <?= $block->escapeHtml(__('Go'))?>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        <script>
+                            require([
+                                'jquery',
+                                'priceUtils',
+                                "jquery/ui",
+                                'domReady!'
+                            ], function($){
+                                var minParam = <?= $minParam ? $minParam : $min; ?>;
+                                var maxParam = <?= $maxParam ? $maxParam : $max; ?>;
+                                var attrCode = "<?= $block->escapeHtml($contentPost->getAttributeCode()); ?>";
+                                var slider = 'div#am-shopby-filter-' + attrCode + ' [data-amshopby-slider-id="slider"]';
+                                var form = $('form[data-attr-code="' + attrCode + '"]');
+                                var input = form.find('input[name="' + attrCode + '"]');
+                                $(slider).slider({
+                                    range: true,
+                                    min: <?= $min ?>,
+                                    max: <?= $max ?>,
+                                    values: [minParam, maxParam],
+                                    slide: function(event, ui) {
+                                        onSlide(event, ui);
+                                    },
+                                });
+                                function onSlide(event, ui) {
+                                    var from = ui.values[0];
+                                    var to = ui.values[1];
+
+                                    setValue(from, to, false);
+                                    changeText(from, to);
+
+                                    return true;
+                                }
+                                function setValue (from, to, apply, rate) {
+                                    var newVal = from + '-' + to;
+                                    input.val(newVal);
+                                }
+                                function changeText (from, to) {
+                                    form.find('.am-filter-price.-from').val(from);
+                                    form.find('.am-filter-price.-to').val(to);
+                                }
+                            });
+                        </script>
+                    <?php endif; ?>
+                <?php endif; ?>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    require([
+        'jquery'
+    ], function ($) {
+        $(document).on("submit", '.price-form', function(e){
+            var attrCode = $(this).attr('data-attr-code');
+            var fromPrice = $('.am-filter-price.-from').val();
+            var toPrice = $('.am-filter-price.-to').val();
+            $('input[name="' + attrCode + '"]').val(fromPrice + '-' + toPrice);
+        });
+        $(document).on("click",".post-filter .-is-collapsible > .op-collapse-icon",function() {
+            var parent = $(this).closest('.-is-collapsible');
+            if ($(this).hasClass('_active')){
+                parent.find('> .items-children').slideUp();
+                $(this).removeClass('_active');
+            } else {
+                parent.find('> .items-children').slideDown();
+                $(this).addClass('_active');
+            }
+        });
+        $("input.am-input").click(function () {
+            var href = $(this).closest('li').find('a').attr('href');
+            window.location.href = href;
+        });
+        $(".am-a").each(function () {
+            var url   = window.location.href;
+
+            var UrlBase = url + (url.split('?')[1] ? '&' : '?')
+            if(UrlBase.slice(-1) === '&'){
+                UrlBase = UrlBase.slice(0, -1);
+            }
+            var currUrl = new URL(UrlBase);
+            var val = $(this).attr('data-value-attr');
+            var type = $(this).attr('data-type-attr');
+            var code = $(this).attr('data-code-attr');
+            var paramFilter = currUrl.searchParams.get(code);
+            var split = paramFilter ? paramFilter.split('_') : [];
+            if(type === 'multiselect'){
+                if(split.includes(val)){
+                    $(this).closest('li').find('input').prop('checked',true);
+                }
+            }else {
+                if(val === paramFilter) {
+                    $(this).closest('li').find('input').prop('checked', true);
+                }
+            }
+            if(type ==='multiselect' ) {
+                if (!split.includes(val) && paramFilter){
+                    currUrl.searchParams.set(code, paramFilter + '_' + val);
+                    $(this).attr('href',currUrl.href);
+                    return;
+                }
+                if(split.includes(val)){
+                    if(split.length === 1){
+                        var newUrl = removeParam(code,currUrl.href);
+                        $(this).attr('href', newUrl);
+                        return;
+                    } else {
+                        for (var key in split) {
+                            if (split[key] === val) {
+                                split.splice(key, 1);
+                            }
+                        }
+                        if(split.length === 1){
+                            currUrl.searchParams.set(code, split[0]);
+                            $(this).attr('href',currUrl.href);
+                            return;
+                        } else {
+                            var splitStr = split.join("_");
+                            currUrl.searchParams.set(code, splitStr);
+                            $(this).attr('href',currUrl.href);
+                            return;
+                        }
+                    }
+                }
+            }
+            currUrl.searchParams.set(code, val);
+            $(this).attr('href',currUrl.href);
+        });
+        $(".amshopby-remove").each(function () {
+            $(this).on("click", function(){
+                var url   = window.location.href;
+                var UrlBase = url + (url.split('?')[1] ? '&' : '?')
+                if(UrlBase.slice(-1) === '&'){
+                    UrlBase = UrlBase.slice(0, -1);
+                }
+                var currUrl = new URL(UrlBase);
+                var val = $(this).attr('data-value-attr');
+                var type = $(this).attr('data-type-attr');
+                var code = $(this).attr('data-code-attr');
+                var paramFilter = currUrl.searchParams.get(code);
+                var split = paramFilter ? paramFilter.split('_') : [];
+                var newUrl = removeParam(code,currUrl.href);
+                if(type ==='multiselect' ) {
+                    if(split.includes(val)){
+                        if(split.length != 1){
+                            for (var key in split) {
+                                if (split[key] === val) {
+                                    split.splice(key, 1);
+                                }
+                            }
+                            if(split.length === 1){
+                                currUrl.searchParams.set(code, split[0]);
+                                $(this).attr('href',currUrl.href);
+                                return;
+                            } else {
+                                var splitStr = split.join("_");
+                                currUrl.searchParams.set(code, splitStr);
+                                $(this).attr('href',currUrl.href);
+                                return;
+                            }
+                        }
+                    }
+                }
+                if(type ==='cate') {
+                    newUrl = url.replace(val,'');
+                    $(this).attr('href',newUrl);
+                    return;
+                }
+                $(this).attr('href',newUrl);
+            });
+        });
+        function removeParam(key, sourceURL) {
+            var rtn = sourceURL.split("?")[0],
+                param,
+                params_arr = [],
+                queryString = (sourceURL.indexOf("?") !== -1) ? sourceURL.split("?")[1] : "";
+            if (queryString !== "") {
+                params_arr = queryString.split("&");
+                for (var i = params_arr.length - 1; i >= 0; i -= 1) {
+                    param = params_arr[i].split("=")[0];
+                    if (param === key) {
+                        params_arr.splice(i, 1);
+                    }
+                }
+                if (params_arr.length) rtn = rtn + "?" + params_arr.join("&");
+            }
+            if(rtn.slice(-1) === '&'){
+                rtn = rtn.slice(0, -1);
+            }
+            return rtn;
+        }
+
+    });
+</script>

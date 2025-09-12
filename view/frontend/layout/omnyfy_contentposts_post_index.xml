@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="Omnyfy\ContentPosts\Block\Post\View" name="post.detail" template="Omnyfy_ContentPosts::post-details.phtml">
+                <block class="Omnyfy\ContentPosts\Block\Post\View" name="post.enquiry.form" ifconfig="enquiry/general/enable" template="Omnyfy_ContentPosts::enquiry-form.phtml" />
+            </block>
+        </referenceContainer>
+    </body>
+</page>

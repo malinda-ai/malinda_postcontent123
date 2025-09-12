@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="2columns-left" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <script src="Omnyfy_ContentPosts::js/custom-category.js"/>
+    </head>
+    <body>
+        <referenceContainer name="page.top">            
+            <block class="Omnyfy\ContentPosts\Block\Post\Filter" name="post.category.breadcrumbs" template="Omnyfy_ContentPosts::category-breadcrumbs.phtml" before="-"/>
+			
+			<block class="Omnyfy\ContentPosts\Block\Post\Filter" name="post.category.header" template="Omnyfy_ContentPosts::category-header.phtml" after="-"/>
+        </referenceContainer>
+        <referenceContainer name="content">
+            <block class="Omnyfy\ContentPosts\Block\Post\Type\View" name="post.category" cacheable="false" template="Omnyfy_ContentPosts::post-category.phtml"/>
+        </referenceContainer>
+		<referenceContainer name="sidebar.main">
+			<block class="Omnyfy\ContentPosts\Block\Post\Filter" name="post.category.filter" template="Omnyfy_ContentPosts::post-filter.phtml"/>
+		</referenceContainer>
+		<move element="page.main.title" destination="page.top" after="post.category.breadcrumbs" />
+    </body>
+</page>

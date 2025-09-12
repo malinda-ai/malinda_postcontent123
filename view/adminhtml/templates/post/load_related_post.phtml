@@ -1,0 +1,63 @@
+<?php
+// @codingStandardsIgnoreFile
+
+/**
+ * @var Omnyfy\ContentPosts\Block\Adminhtml\Post\Edit\LoadRelatedPost $block
+ */
+$postIdList = $block->getSelectedPosts();
+
+?>
+<script>
+    var postSelected = [];
+    <?php if(!empty($postIdList)): ?>
+    <?php foreach ($postIdList as $id): ?>
+    postSelected.push("<?php echo $id ?>");
+    <?php endforeach; ?>
+    <?php endif; ?>
+</script>
+<script>
+    require([
+        'jquery'
+    ], function ($) {
+        'use strict';
+        $(document).ajaxStart(function () {
+            checkPostCheckbox();
+        });
+        $(document).ajaxComplete(function () {
+            var i;
+            for (i = 0; i < postSelected.length; i++) {
+                $('#postPostGrid_table').find('#id_' + postSelected[i]).prop('checked', true);
+            }
+        });
+        $(function () {
+            $('#save-and-continue').click(function () {
+                checkPostCheckbox();
+                $(':input[name="post[related_post_ids]"]').val(JSON.stringify(postSelected)).change();
+            });
+            $('#save').click(function () {
+                checkPostCheckbox();
+                $(':input[name="post[related_post_ids]"]').val(JSON.stringify(postSelected)).change();
+            });
+        });
+
+        function checkPostCheckbox() {
+            var id, status, index;
+            $('#postPostGrid_table').find('tbody').find('input[type="checkbox"]').each(function () {
+                id = $(this).attr('id');
+
+                id = id.replace('id_', "");
+                status = $(this).is(":checked");
+                if (status) {
+                    if (postSelected.indexOf(id) < 0) {
+                        postSelected.push(id);
+                    }
+                } else {
+                    if ((index = postSelected.indexOf(id)) > -1) {
+                        delete postSelected[index];
+                    }
+                }
+            });
+        }
+    });
+</script>
+

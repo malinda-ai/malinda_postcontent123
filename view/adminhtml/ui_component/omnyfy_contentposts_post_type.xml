@@ -1,0 +1,1137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">omnyfy_contentposts_post_type.post_type_form_data_source</item>
+            <item name="deps" xsi:type="string">omnyfy_contentposts_post_type.post_type_form_data_source</item>
+            <item name="namespace" xsi:type="string">omnyfy_contentposts_post_type</item>
+        </item>
+        <item name="config" xsi:type="array">
+            <item name="dataScope" xsi:type="string">data</item>
+            <item name="namespace" xsi:type="string">omnyfy_contentposts_post_type</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">Post Type Information</item>
+        <item name="buttons" xsi:type="array">
+            <item name="back" xsi:type="string">Omnyfy\ContentPosts\Block\Adminhtml\Post\Type\Edit\Button\Back</item>
+            <item name="save" xsi:type="string">Omnyfy\ContentPosts\Block\Adminhtml\Post\Type\Edit\Button\Save</item>
+            <!--             <item name="save_and_continue" xsi:type="string">Omnyfy\ContentPosts\Block\Adminhtml\Post\Type\Edit\Button\SaveAndContinue</item> -->
+        </item>
+        <item name="reverseMetadataMerge" xsi:type="boolean">true</item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+    </argument>
+    <dataSource name="post_type_form_data_source">
+        <argument name="dataProvider" xsi:type="configurableObject">
+            <argument name="class" xsi:type="string">Omnyfy\ContentPosts\Model\PostType\DataProvider</argument>
+            <argument name="name" xsi:type="string">post_type_form_data_source</argument>
+            <argument name="primaryFieldName" xsi:type="string">type_id</argument>
+            <argument name="requestFieldName" xsi:type="string">id</argument>
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="submit_url" xsi:type="url" path="omnyfy_contentposts/post_type/save"/>
+                </item>
+            </argument>
+        </argument>
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+    </dataSource>
+    <fieldset name="basic_information" sortOrder="10">
+        <settings>
+            <label translate="true">Basic Information</label>
+        </settings>
+        <field name="status" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Status</label>
+                <dataScope>status</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\Status"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="type_name" formElement="input">
+            <settings>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                    <rule name="max_text_length" xsi:type="number">255</rule>
+                    <rule name="min_text_length" xsi:type="number">3</rule>
+                </validation>
+                <label translate="true">Post Type Name</label>
+                <dataType>text</dataType>
+                <visible>true</visible>
+                <dataScope>type_name</dataScope>
+            </settings>
+        </field>
+        <field name="page_url" formElement="input">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                        <item name="min_text_length" xsi:type="number">3</item>
+                    </item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Post Collection Page URL</label>
+                <dataScope>page_url</dataScope>
+            </settings>
+        </field>
+        <field name="attribute_set_id" formElement="select">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Select Post Attribute Set</label>
+                <dataScope>attribute_set_id</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\AttributeSet"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="root_category" formElement="select">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="component" xsi:type="string">Magento_Ui/js/form/element/ui-select</item>
+                    <item name="elementTmpl" xsi:type="string">ui/grid/filters/elements/ui-select</item>
+                    <item name="formElement" xsi:type="string">select</item>
+                    <item name="componentType" xsi:type="string">field</item>
+                    <item name="filterOptions" xsi:type="boolean">true</item>
+                    <item name="disableLabel" xsi:type="boolean">true</item>
+                    <item name="multiple" xsi:type="boolean">false</item>
+                </item>
+                <item name="options" xsi:type="object">Omnyfy\ContentPosts\Model\Config\Source\CategoryRoot</item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Select Root Category For Posts</label>
+                <dataScope>root_category</dataScope>
+            </settings>
+        </field>
+    </fieldset>
+    <fieldset name="advanced_properties" sortOrder="20">
+        <settings>
+            <label translate="true">Advanced Properties</label>
+        </settings>
+        <field name="is_vendor_assignment_enabled" formElement="checkbox">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="number">1</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Enable Assignment to Vendor</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataScope>is_vendor_assignment_enabled</dataScope>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="number">0</map>
+                            <map name="true" xsi:type="number">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+        <field name="enable_related_vendors" formElement="checkbox">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="number">1</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Enable Related Vendors</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataScope>enable_related_vendors</dataScope>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="number">0</map>
+                            <map name="true" xsi:type="number">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+        <field name="is_visible_on_vendor_store_front" formElement="checkbox">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="number">1</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Visible On Vendor Front Store</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataScope>is_visible_on_vendor_store_front</dataScope>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="number">0</map>
+                            <map name="true" xsi:type="number">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+        <field name="is_related_post_enable" formElement="checkbox">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="number">1</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Enable Related Posts</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataScope>is_related_post_enable</dataScope>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="number">0</map>
+                            <map name="true" xsi:type="number">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+        <field name="is_related_product_enable" formElement="checkbox">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="number">1</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Enable Related Products</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataScope>is_related_product_enable</dataScope>
+                <switcherConfig>
+                    <rules>
+                        <rule name="0">
+                            <value>0</value>
+                            <actions>
+                                <action name="0">
+                                    <target>omnyfy_contentposts_post_type.omnyfy_contentposts_post_type.advanced_properties.is_related_product_price_hidden</target>
+                                    <callback>hide</callback>
+                                </action>
+                            </actions>
+                        </rule>
+                        <rule name="1">
+                            <value>1</value>
+                            <actions>
+                                <action name="0">
+                                    <target>omnyfy_contentposts_post_type.omnyfy_contentposts_post_type.advanced_properties.is_related_product_price_hidden</target>
+                                    <callback>show</callback>
+                                </action>
+                            </actions>
+                        </rule>
+                    </rules>
+                    <enabled>true</enabled>
+                </switcherConfig>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="number">0</map>
+                            <map name="true" xsi:type="number">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+        <field name="is_related_product_price_hidden" formElement="checkbox">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="number">1</item>
+                    <item name="imports" xsi:type="array">
+                        <item name="disabled" xsi:type="string">${ $.provider }:data.disabled</item>
+                    </item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Is Related Product Price Hidden</label>
+                <dataScope>is_related_product_price_hidden</dataScope>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="number">0</map>
+                            <map name="true" xsi:type="number">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+        <field name="is_location_based_product_enable" formElement="checkbox">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="number">0</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Location Based Post</label>
+                <dataScope>is_location_based_product_enable</dataScope>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="number">0</map>
+                            <map name="true" xsi:type="number">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+        <field name="limit_post_to_customer_groups" formElement="checkbox">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="number">0</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Limit Post to Customer Groups</label>
+                <dataScope>limit_post_to_customer_groups</dataScope>
+                <switcherConfig>
+                    <rules>
+                        <rule name="0">
+                            <value>0</value>
+                            <actions>
+                                <action name="0">
+                                    <target>omnyfy_contentposts_post_type.omnyfy_contentposts_post_type.advanced_properties.visiable_customer_group_id</target>
+                                    <callback>hide</callback>
+                                </action>
+                            </actions>
+                        </rule>
+                        <rule name="1">
+                            <value>1</value>
+                            <actions>
+                                <action name="0">
+                                    <target>omnyfy_contentposts_post_type.omnyfy_contentposts_post_type.advanced_properties.visiable_customer_group_id</target>
+                                    <callback>show</callback>
+                                </action>
+                            </actions>
+                        </rule>
+                    </rules>
+                    <enabled>true</enabled>
+                </switcherConfig>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <prefer>toggle</prefer>
+                        <valueMap>
+                            <map name="false" xsi:type="number">0</map>
+                            <map name="true" xsi:type="number">1</map>
+                        </valueMap>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+        <field name="visiable_customer_group_id" formElement="multiselect">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Visible Customer Group</label>
+                <dataScope>visiable_customer_group_id</dataScope>
+                <notice>Use Ctrl+Click for check several values or uncheck value.</notice>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\Source\Customer\Group"/>
+                    </settings>
+                </multiselect>
+            </formElements>
+        </field>
+        <field name="is_approval_required" formElement="checkbox">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="number">0</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Requires Approval</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataScope>is_approval_required</dataScope>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="number">0</map>
+                            <map name="true" xsi:type="number">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+    </fieldset>
+    <fieldset name="dispaly_properties" sortOrder="30">
+        <settings>
+            <label translate="true">Display Properties</label>
+        </settings>
+        <field name="is_search_enable" formElement="checkbox">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="number">1</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Enable Search</label>
+                <dataScope>is_search_enable</dataScope>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="number">0</map>
+                            <map name="true" xsi:type="number">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+        <field name="sort_order" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Sort</label>
+                <dataScope>sort_order</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\Sort"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="is_homepage_display_enable" formElement="checkbox">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="number">1</item>
+                </item>
+            </argument>
+           <settings>
+                <dataType>text</dataType>
+                <label translate="true">Display on Homepage</label>
+                <dataScope>is_homepage_display_enable</dataScope>
+                <switcherConfig>
+                    <rules>
+                        <rule name="0">
+                            <value>0</value>
+                            <actions>
+                                <action name="0">
+                                    <target>omnyfy_contentposts_post_type.omnyfy_contentposts_post_type.dispaly_properties.home_page_post_number</target>
+                                    <callback>hide</callback>
+                                </action>
+                                <action name="1">
+                                    <target>omnyfy_contentposts_post_type.omnyfy_contentposts_post_type.dispaly_properties.is_homepage_display_featured_post</target>
+                                    <callback>hide</callback>
+                                </action>
+                            </actions>
+                        </rule>
+                        <rule name="1">
+                            <value>1</value>
+                            <actions>
+                                <action name="0">
+                                    <target>omnyfy_contentposts_post_type.omnyfy_contentposts_post_type.dispaly_properties.home_page_post_number</target>
+                                    <callback>show</callback>
+                                </action>
+                                <action name="1">
+                                    <target>omnyfy_contentposts_post_type.omnyfy_contentposts_post_type.dispaly_properties.is_homepage_display_featured_post</target>
+                                    <callback>show</callback>
+                                </action>
+                            </actions>
+                        </rule>
+                    </rules>
+                    <enabled>true</enabled>
+                </switcherConfig>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="number">0</map>
+                            <map name="true" xsi:type="number">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+        <field name="home_page_post_number" formElement="input">
+            <settings>
+                <dataType>number</dataType>
+                <label translate="true">Number of Posts to show on Homepage</label>
+                <dataScope>home_page_post_number</dataScope>
+            </settings>
+        </field>
+        <field name="is_homepage_display_featured_post" formElement="checkbox">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="number">1</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Show only Featured</label>
+                <dataScope>is_homepage_display_featured_post</dataScope>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="number">0</map>
+                            <map name="true" xsi:type="number">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+        <field name="post_collection_style" formElement="select">
+            <settings>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Post Collection Style</label>
+                <dataScope>post_collection_style</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\PostCollectionStyle"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="category_position" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Category Position</label>
+                <dataScope>category_position</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\CategoryPosition"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="filter_position" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Filter Position</label>
+                <dataScope>filter_position</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\FilterPosition"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="is_author_display_enable" formElement="checkbox">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="number">1</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Display Post Author</label>
+                <dataScope>is_author_display_enable</dataScope>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="number">0</map>
+                            <map name="true" xsi:type="number">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+        <field name="post_item_position" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Position of Additional Post Content</label>
+                <dataScope>post_item_position</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\PostItemPosition"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="is_sharing_enable" formElement="checkbox">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="number">1</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Enable Sharing</label>
+                <dataScope>is_sharing_enable</dataScope>
+                <switcherConfig>
+                    <rules>
+                        <rule name="0">
+                            <value>0</value>
+                            <actions>
+                                <action name="0">
+                                    <target>omnyfy_contentposts_post_type.omnyfy_contentposts_post_type.dispaly_properties.add_this_configuration</target>
+                                    <callback>hide</callback>
+                                </action>
+                            </actions>
+                        </rule>
+                        <rule name="1">
+                            <value>1</value>
+                            <actions>
+                                <action name="0">
+                                    <target>omnyfy_contentposts_post_type.omnyfy_contentposts_post_type.dispaly_properties.add_this_configuration</target>
+                                    <callback>show</callback>
+                                </action>
+                            </actions>
+                        </rule>
+                    </rules>
+                    <enabled>true</enabled>
+                </switcherConfig>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="number">0</map>
+                            <map name="true" xsi:type="number">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+        <field name="add_this_configuration" formElement="textarea">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Add This Configuration</label>
+                <dataScope>add_this_configuration</dataScope>
+                <tooltip>
+                    <description translate="true">Visit https://www.addthis.com/ to setup and then copy the configuration script to this field</description>
+                </tooltip>
+            </settings>
+        </field>
+    </fieldset>
+    <fieldset name="additional_scripts" sortOrder="50">
+        <settings>
+            <label translate="true">Additional Front-end Scripts</label>
+        </settings>
+        <field name="additional_frontend_script" formElement="textarea">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Additional Front-end Script</label>
+                <dataScope>additional_frontend_script</dataScope>
+            </settings>
+        </field>
+    </fieldset>
+    <fieldset name="enquiry_form" sortOrder="60">
+        <settings>
+            <label translate="true">Enquiry Form</label>
+        </settings>
+        <field name="is_enquiry_enabled" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Enable Enquiry Form</label>
+                <dataScope>is_enquiry_enabled</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Magento\Config\Model\Config\Source\Yesno"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+    </fieldset>
+    <fieldset name="post_type_related" sortOrder="70">
+        <settings>
+            <label translate="true">Row Related Content</label>
+        </settings>
+        <colorPicker name="row_related_content_bg_color" class="Magento\Ui\Component\Form\Element\ColorPicker" component="Magento_Ui/js/form/element/color-picker">
+            <settings>
+                <label translate="true">Row Related Content Background Color</label>
+                <elementTmpl>ui/form/element/color-picker</elementTmpl>
+                <colorFormat>hex</colorFormat>
+                <colorPickerMode>full</colorPickerMode>
+                <dataScope>row_related_content_bg_color</dataScope>
+            </settings>
+        </colorPicker>
+        <field name="cl_related_content_padding" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Column Related Content Padding</label>
+                <dataScope>cl_related_content_padding</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\PostStylingPadding"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <colorPicker name="cl_related_content_bg_color" class="Magento\Ui\Component\Form\Element\ColorPicker" component="Magento_Ui/js/form/element/color-picker">
+            <settings>
+                <label translate="true">Column Related Content Background Color</label>
+                <elementTmpl>ui/form/element/color-picker</elementTmpl>
+                <colorFormat>hex</colorFormat>
+                <colorPickerMode>full</colorPickerMode>
+                <dataScope>cl_related_content_bg_color</dataScope>
+            </settings>
+        </colorPicker>
+        <field name="cl_related_content_width" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Column Related Content Width</label>
+                <dataScope>cl_related_content_width</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\PostStylingWidth"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+
+    </fieldset>
+    <fieldset name="post_type_prev_next" sortOrder="80">
+        <settings>
+            <label translate="true">Row Prev Next</label>
+        </settings>
+        <colorPicker name="row_prev_next_bg_color" class="Magento\Ui\Component\Form\Element\ColorPicker" component="Magento_Ui/js/form/element/color-picker">
+            <settings>
+                <label translate="true">Row Prev Next Background Color</label>
+                <elementTmpl>ui/form/element/color-picker</elementTmpl>
+                <colorFormat>hex</colorFormat>
+                <colorPickerMode>full</colorPickerMode>
+                <dataScope>row_prev_next_bg_color</dataScope>
+            </settings>
+        </colorPicker>
+        <field name="cl_prev_next_padding" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Column Prev Next Padding</label>
+                <dataScope>cl_prev_next_padding</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\PostStylingPadding"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <colorPicker name="cl_prev_next_bg_color" class="Magento\Ui\Component\Form\Element\ColorPicker" component="Magento_Ui/js/form/element/color-picker">
+            <settings>
+                <label translate="true">'Column Prev Next Background Color</label>
+                <elementTmpl>ui/form/element/color-picker</elementTmpl>
+                <colorFormat>hex</colorFormat>
+                <colorPickerMode>full</colorPickerMode>
+                <dataScope>cl_prev_next_bg_color</dataScope>
+            </settings>
+        </colorPicker>
+        <field name="cl_prev_next_width" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Column Prev Next Width</label>
+                <dataScope>cl_prev_next_width</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\PostStylingWidth"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+    </fieldset>
+    <fieldset name="post_type_row_vendor" sortOrder="95">
+        <settings>
+            <label translate="true">Row Vendor</label>
+        </settings>
+        <colorPicker name="row_vendor_bg_color" class="Magento\Ui\Component\Form\Element\ColorPicker" component="Magento_Ui/js/form/element/color-picker">
+            <settings>
+                <label translate="true">Row Vendor Background Color</label>
+                <elementTmpl>ui/form/element/color-picker</elementTmpl>
+                <colorFormat>hex</colorFormat>
+                <colorPickerMode>full</colorPickerMode>
+                <dataScope>row_vendor_bg_color</dataScope>
+            </settings>
+        </colorPicker>
+        <field name="cl_vendor_padding" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Column Vendor Padding</label>
+                <dataScope>cl_vendor_padding</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\PostStylingPadding"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <colorPicker name="cl_vendor_bg_color" class="Magento\Ui\Component\Form\Element\ColorPicker" component="Magento_Ui/js/form/element/color-picker">
+            <settings>
+                <label translate="true">Column Vendor Background Color</label>
+                <elementTmpl>ui/form/element/color-picker</elementTmpl>
+                <colorFormat>hex</colorFormat>
+                <colorPickerMode>full</colorPickerMode>
+                <dataScope>cl_vendor_bg_color</dataScope>
+            </settings>
+        </colorPicker>
+        <field name="cl_vendor_width" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Column Vendor Width</label>
+                <dataScope>cl_vendor_width</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\PostStylingWidth"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+    </fieldset>
+    <fieldset name="post_type_row_form" sortOrder="100">
+        <settings>
+            <label translate="true">Row Form</label>
+        </settings>
+        <colorPicker name="row_form_bg_color" class="Magento\Ui\Component\Form\Element\ColorPicker" component="Magento_Ui/js/form/element/color-picker">
+            <settings>
+                <label translate="true">Row Form Background Color</label>
+                <elementTmpl>ui/form/element/color-picker</elementTmpl>
+                <colorFormat>hex</colorFormat>
+                <colorPickerMode>full</colorPickerMode>
+                <dataScope>row_form_bg_color</dataScope>
+            </settings>
+        </colorPicker>
+        <field name="cl_form_padding" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Column Form Padding</label>
+                <dataScope>cl_form_padding</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\PostStylingPadding"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <colorPicker name="cl_form_bg_color" class="Magento\Ui\Component\Form\Element\ColorPicker" component="Magento_Ui/js/form/element/color-picker">
+            <settings>
+                <label translate="true">Column Form Background Color</label>
+                <elementTmpl>ui/form/element/color-picker</elementTmpl>
+                <colorFormat>hex</colorFormat>
+                <colorPickerMode>full</colorPickerMode>
+                <dataScope>cl_form_bg_color</dataScope>
+            </settings>
+        </colorPicker>
+        <field name="cl_form_width" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Column Form Width</label>
+                <dataScope>cl_form_width</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\PostStylingWidth"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+    </fieldset>
+
+    <fieldset name="post_type_row_map" sortOrder="110">
+        <settings>
+            <label translate="true">Row Map</label>
+        </settings>
+        <colorPicker name="row_map_bg_color" class="Magento\Ui\Component\Form\Element\ColorPicker" component="Magento_Ui/js/form/element/color-picker">
+            <settings>
+                <label translate="true">Row Map Background Color</label>
+                <elementTmpl>ui/form/element/color-picker</elementTmpl>
+                <colorFormat>hex</colorFormat>
+                <colorPickerMode>full</colorPickerMode>
+                <dataScope>row_map_bg_color</dataScope>
+            </settings>
+        </colorPicker>
+        <field name="cl_map_padding" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Column Map Padding</label>
+                <dataScope>cl_map_padding</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\PostStylingPadding"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <colorPicker name="cl_map_bg_color" class="Magento\Ui\Component\Form\Element\ColorPicker" component="Magento_Ui/js/form/element/color-picker">
+            <settings>
+                <label translate="true">Column Map Background Color</label>
+                <elementTmpl>ui/form/element/color-picker</elementTmpl>
+                <colorFormat>hex</colorFormat>
+                <colorPickerMode>full</colorPickerMode>
+                <dataScope>cl_map_bg_color</dataScope>
+            </settings>
+        </colorPicker>
+        <field name="cl_map_width" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Column Map Width</label>
+                <dataScope>cl_map_width</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\PostStylingWidth"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+    </fieldset>
+
+    <fieldset name="post_type_main_content" sortOrder="120">
+        <settings>
+            <label translate="true">Row Main Content</label>
+        </settings>
+        <colorPicker name="row_main_content_bg_color" class="Magento\Ui\Component\Form\Element\ColorPicker" component="Magento_Ui/js/form/element/color-picker">
+            <settings>
+                <label translate="true">Row Main Content Background Color</label>
+                <elementTmpl>ui/form/element/color-picker</elementTmpl>
+                <colorFormat>hex</colorFormat>
+                <colorPickerMode>full</colorPickerMode>
+                <dataScope>row_main_content_bg_color</dataScope>
+            </settings>
+        </colorPicker>
+        <field name="cl_main_content_padding" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Column Main Content Padding</label>
+                <dataScope>cl_main_content_padding</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\PostStylingPadding"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <colorPicker name="cl_main_content_bg_color" class="Magento\Ui\Component\Form\Element\ColorPicker" component="Magento_Ui/js/form/element/color-picker">
+            <settings>
+                <label translate="true">Column Main Content Background Color</label>
+                <elementTmpl>ui/form/element/color-picker</elementTmpl>
+                <colorFormat>hex</colorFormat>
+                <colorPickerMode>full</colorPickerMode>
+                <dataScope>cl_main_content_bg_color</dataScope>
+            </settings>
+        </colorPicker>
+        <field name="cl_main_content_width" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Column Main Content Width</label>
+                <dataScope>cl_main_content_width</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\PostStylingWidth"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+    </fieldset>
+
+    <fieldset name="post_type_row_header" sortOrder="135">
+        <settings>
+            <label translate="true">Row Header</label>
+        </settings>
+        <colorPicker name="row_header_bg_color" class="Magento\Ui\Component\Form\Element\ColorPicker" component="Magento_Ui/js/form/element/color-picker">
+            <settings>
+                <label translate="true">Row Header Background Color</label>
+                <elementTmpl>ui/form/element/color-picker</elementTmpl>
+                <colorFormat>hex</colorFormat>
+                <colorPickerMode>full</colorPickerMode>
+                <dataScope>row_header_bg_color</dataScope>
+            </settings>
+        </colorPicker>
+        <field name="row_header_top_display" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Row Header Top Display</label>
+                <dataScope>row_header_top_display</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\PostHeaderTopDisplay"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="cl_header_info_padding" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Column Header Info Padding</label>
+                <dataScope>cl_header_info_padding</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\PostStylingPadding"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <colorPicker name="cl_header_info_bg_color" class="Magento\Ui\Component\Form\Element\ColorPicker" component="Magento_Ui/js/form/element/color-picker">
+            <settings>
+                <label translate="true">Column Header Info Background Color</label>
+                <elementTmpl>ui/form/element/color-picker</elementTmpl>
+                <colorFormat>hex</colorFormat>
+                <colorPickerMode>full</colorPickerMode>
+                <dataScope>cl_header_info_bg_color</dataScope>
+            </settings>
+        </colorPicker>
+        <field name="cl_header_info_width" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Column Header Info Width</label>
+                <dataScope>cl_header_info_width</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\PostStylingWidth"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="cl_feature_image_padding" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Column Feature Image Padding</label>
+                <dataScope>cl_feature_image_padding</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\PostStylingPadding"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <colorPicker name="cl_feature_image_bg_color" class="Magento\Ui\Component\Form\Element\ColorPicker" component="Magento_Ui/js/form/element/color-picker">
+            <settings>
+                <label translate="true">Column Feature Image Background Color</label>
+                <elementTmpl>ui/form/element/color-picker</elementTmpl>
+                <colorFormat>hex</colorFormat>
+                <colorPickerMode>full</colorPickerMode>
+                <dataScope>cl_feature_image_bg_color</dataScope>
+            </settings>
+        </colorPicker>
+        <field name="cl_feature_image_width" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Column Feature Image Width</label>
+                <dataScope>cl_feature_image_width</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Omnyfy\ContentPosts\Model\PostType\Config\PostStylingWidth"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+    </fieldset>
+</form>

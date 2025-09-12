@@ -1,0 +1,66 @@
+<?php
+/** @var $block \Omnyfy\ContentPosts\Block\Post\Filter */
+?>
+
+<?php
+$postType = $block->getPostType();
+$parentCategories = $block->getRootCategory();
+$subCategories = $block->getChildCategory();
+$protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https' : 'http';
+$full_url = $protocol."://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]";
+$no_params_url = strtok($full_url, '?');
+$posttype_url = $block->getUrl().''.$block->getPostType()->getData('page_url').'/';
+$current_cat = str_replace($posttype_url, '', $no_params_url);
+$current_cats = explode('/',$current_cat);
+?>
+<div class="content-post-breadcrumbs breadcrumbs">
+    <ul class="items">
+		<li class="item home">
+			<a href="<?php echo $block->getUrl() ?>" title="<?= __('Go to Home Page') ?>"><?= __('Home') ?></a>
+		</li>
+		<?php 
+		if (count($current_cats) == 2) :			
+			foreach ( $parentCategories as $key => $parentCategory ){
+				if ($parentCategory['identifier_seo'] == $current_cats[0]){					
+					$parentcat_title = $parentCategory['title'];
+					$parentcat_url = $block->getUrl($postType->getData('page_url')).''.$parentCategory['identifier_seo'];
+					$parent_id = $key;		
+				}	
+			}			
+			foreach ( $subCategories[$parent_id] as $key => $subCategory ){
+				if ($subCategory['identifier_seo'] == $current_cat){					
+					$subcat_title = $subCategory['title'];							
+				}	
+			}
+		?>
+			<li class="item root-cat">
+				<a href="<?= $block->getUrl($postType->getData('page_url')) ?>" title="<?php echo $postType->getData('type_name'); ?>"><?php echo $postType->getData('type_name'); ?></a>
+			</li>
+			<li class="item parent-cat">
+				<a href="<?= $block->getUrl($parentcat_url) ?>" title="<?= $block->escapeHtml($parentcat_title) ?>"><?= $block->escapeHtml($parentcat_title) ?></a>
+			</li>		
+			<li class="item ">
+				<strong><?= $block->escapeHtml(__($subcat_title)) ?></strong>
+			</li>
+		<?php elseif (count($current_cats) == 1) : ?>
+			<li class="item root-cat">
+				<a href="<?= $block->getUrl($postType->getData('page_url')) ?>" title="<?php echo $postType->getData('type_name'); ?>"><?php echo $postType->getData('type_name'); ?></a>
+			</li>
+			<?php 
+			foreach ( $parentCategories as $parentCategory ){
+				if ($parentCategory['identifier_seo'] == $current_cats[0]){					
+					$parentcat_title = $parentCategory['title'];					
+				}	
+			}
+			?>
+			<li class="item ">
+				<strong><?= $block->escapeHtml(__($parentcat_title)) ?></strong>
+			</li>
+			
+		<?php else : ?>
+			<li class="item">
+				<strong><?= $block->escapeHtml(__($block->getPostType()->getData('type_name'))) ?></strong>
+			</li>
+		<?php endif; ?>		
+	</ul>
+</div>

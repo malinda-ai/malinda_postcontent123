@@ -1,0 +1,11 @@
+<?php
+/** @var $block \Omnyfy\ContentPosts\Block\Adminhtml\Post\Attribute\Set\Toolbar\Add  */
+?>
+<?php echo $block->getFormHtml() ?>
+<script>
+    require(['jquery', "mage/mage"], function(jQuery){
+
+        jQuery('#<?php /* @escapeNotVerified */ echo $block->getFormId();?>').mage('form').mage('validation');
+
+    });
+</script>

@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd"
+      layout="admin-2columns-left">
+    <body>
+        <referenceContainer name="content">
+            <uiComponent name="omnyfy_contentposts_post_form" />
+            <referenceBlock name="omnyfy_contentposts_post_form">
+                <block class="Omnyfy\ContentPosts\Block\Adminhtml\Post\Edit\Tab\ExternalLink" name="omnyfy_contentposts_post_form_external_link" >
+                    <arguments>
+                        <argument name="tab_label" xsi:type="string" translate="true">External Link</argument>
+                        <argument name="sort_order" xsi:type="number">900</argument>
+                    </arguments>
+                </block>
+                <block class="Omnyfy\ContentPosts\Block\Adminhtml\Post\Edit\Tab\AddLocation" name="omnyfy_contentposts_post_form_add_location" >
+                    <arguments>
+                        <argument name="tab_label" xsi:type="string" translate="true">Location Information</argument>
+                        <argument name="sort_order" xsi:type="number">999</argument>
+                    </arguments>
+                </block>
+                <block class="Omnyfy\ContentPosts\Block\Adminhtml\Post\Edit\Tab\AddProduct" name="omnyfy_contentposts_post_form_add_product" >
+                    <arguments>
+                        <argument name="tab_label" xsi:type="string" translate="true"> Related Products</argument>
+                        <argument name="sort_order" xsi:type="number">999</argument>
+                    </arguments>
+                </block>
+                <block class="Omnyfy\ContentPosts\Block\Adminhtml\Post\Edit\Tab\AddPost" name="omnyfy_contentposts_post_form_add_post" >
+                    <arguments>
+                        <argument name="tab_label" xsi:type="string" translate="true"> Related Posts</argument>
+                        <argument name="sort_order" xsi:type="number">999</argument>
+                    </arguments>
+                </block>
+                <block class="Omnyfy\ContentPosts\Block\Adminhtml\Post\Edit\Tab\AddVendor" name="omnyfy_contentposts_post_form_add_vendor" >
+                    <arguments>
+                        <argument name="tab_label" xsi:type="string" translate="true">Related Vendor</argument>
+                        <argument name="sort_order" xsi:type="number">999</argument>
+                    </arguments>
+                </block>
+            </referenceBlock>
+        </referenceContainer>
+        <referenceContainer name="js">
+            <block class="Omnyfy\ContentPosts\Block\Adminhtml\Post\Edit\Js" template="post/js.phtml"/>
+            <block class="Omnyfy\ContentPosts\Block\Adminhtml\Post\Edit\LoadRelatedPost" template="post/load_related_post.phtml"/>
+            <block class="Omnyfy\Core\Block\Adminhtml\Template" name="googlemaps.api" template="Omnyfy_Core::google_maps_api.phtml"/>
+            <block class="Omnyfy\ContentPosts\Block\Adminhtml\Post\Edit\Js" template="Omnyfy_ContentPosts::location/edit/js.phtml" name="edit_js" cacheable="false"/>
+        </referenceContainer>
+
+    </body>
+</page>
