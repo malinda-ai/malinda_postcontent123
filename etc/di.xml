@@ -1,0 +1,92 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Omnyfy\ContentPosts\Api\PostAttributeRepositoryInterface"
+                type="Omnyfy\ContentPosts\Model\Post\AttributeRepository" />
+    <preference for="Omnyfy\ContentPosts\Model\Entity\Post\Attribute\Group\AttributeMapperInterface"
+                type="Omnyfy\ContentPosts\Model\Entity\Post\Attribute\Group\AttributeMapper" />
+    <preference for="Omnyfy\ContentPosts\Api\Data\PostAttributeInterface" type="Omnyfy\ContentPosts\Model\Resource\Eav\Attribute" />
+    <preference for="Omnyfy\ContentPosts\Api\PostTypeRepositoryInterface" type="Omnyfy\ContentPosts\Model\PostTypeRepository" />
+    <preference for="Omnyfy\ContentPosts\Api\Data\PostSearchResultInterface" type="Magento\Framework\Api\SearchResults" />
+    <preference for="Omnyfy\ContentPosts\Model\Indexer\Post\Flat\TableDataInterface"
+                type="Omnyfy\ContentPosts\Model\Indexer\Post\Flat\Action\Rows\TableData" />
+
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="omnyfy_contentposts_post_type_listing_data_source" xsi:type="string">Omnyfy\ContentPosts\Model\Resource\PostType\Grid\Collection</item>
+                <item name="omnyfy_contentposts_post_listing_data_source" xsi:type="string">Omnyfy\ContentPosts\Model\Resource\Post\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <virtualType name="postRowsFlatTableBuilder" type="Omnyfy\ContentPosts\Model\Indexer\Post\Flat\FlatTableBuilder">
+        <arguments>
+            <argument name="tableData" xsi:type="object">Omnyfy\ContentPosts\Model\Indexer\Post\Flat\Action\Rows\TableData</argument>
+        </arguments>
+    </virtualType>
+    <type name="Omnyfy\ContentPosts\Model\Indexer\Post\Flat\Action\Rows">
+        <arguments>
+            <argument name="flatTableBuilder" xsi:type="object">postRowsFlatTableBuilder</argument>
+        </arguments>
+    </type>
+    <type name="Omnyfy\ContentPosts\Model\Indexer\Post\Flat\FlatTableBuilder">
+        <arguments>
+            <argument name="tableData" xsi:type="object">Omnyfy\ContentPosts\Model\Indexer\Post\Flat\TableData</argument>
+        </arguments>
+    </type>
+
+    <type name="Omnyfy\ContentPosts\Model\Resource\Post\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">omnyfy_post_post_entity</argument>
+            <argument name="eventPrefix" xsi:type="string">omnyfy_post_post_grid_collection</argument>
+            <argument name="eventObject" xsi:type="string">omnyfy_post_post_grid_collection</argument>
+            <argument name="resourceModel" xsi:type="string">Omnyfy\ContentPosts\Model\Resource\Post</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\EntityManager\MetadataPool">
+        <arguments>
+            <argument name="metadata" xsi:type="array">
+                <item name="Omnyfy\ContentPosts\Api\Data\PostsInterface" xsi:type="array">
+                    <item name="entityTableName" xsi:type="string">omnyfy_post_post_entity</item>
+                    <item name="eavEntityType" xsi:type="string">omnyfy_post_post</item>
+                    <item name="identifierField" xsi:type="string">entity_id</item>
+                    <item name="entityContext" xsi:type="array">
+                        <item name="store" xsi:type="string">Magento\Store\Model\StoreScopeProvider</item>
+                    </item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <virtualType name="Omnyfy\ContentPosts\PostImageUpload" type="Omnyfy\ContentPosts\Model\ImageUploader">
+        <arguments>
+            <argument name="baseTmpPath" xsi:type="string">omnyfy/tmp/post</argument>
+            <argument name="basePath" xsi:type="string">omnyfy/post</argument>
+            <argument name="allowedExtensions" xsi:type="array">
+                <item name="jpg" xsi:type="string">jpg</item>
+                <item name="jpeg" xsi:type="string">jpeg</item>
+                <item name="gif" xsi:type="string">gif</item>
+                <item name="png" xsi:type="string">png</item>
+                <item name="pdf" xsi:type="string">pdf</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Omnyfy\ContentPosts\Controller\Adminhtml\Post\Upload\Photo">
+        <arguments>
+            <argument name="imageUploader" xsi:type="object">Omnyfy\ContentPosts\PostImageUpload</argument>
+        </arguments>
+    </type>
+    <type name="Omnyfy\ContentPosts\Controller\Adminhtml\Post\Upload\Media">
+        <arguments>
+            <argument name="imageUploader" xsi:type="object">Omnyfy\ContentPosts\PostImageUpload</argument>
+        </arguments>
+    </type>
+
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="generate_urls" xsi:type="object">Omnyfy\ContentPosts\Console\GenerateUrl</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

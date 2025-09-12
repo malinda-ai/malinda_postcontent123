@@ -1,0 +1,470 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="omnyfy_post_post_type" resource="default" engine="innodb" comment="omnyfy_post_post_type">
+        <column xsi:type="int" name="type_id" padding="10" unsigned="true" nullable="false" identity="true"
+                comment="Entity ID"/>
+        <column xsi:type="boolean" name="status" nullable="false" default="1" comment="Status"/>
+        <column xsi:type="varchar" name="type_name" nullable="false" length="255" comment="Post Type Name"/>
+        <column xsi:type="varchar" name="page_url" nullable="true" length="255" comment="Page Url"/>
+        <column xsi:type="smallint" name="attribute_set_id" padding="5" unsigned="true" nullable="false" comment="Post Attribute Set Id"/>
+        <column xsi:type="varchar" name="root_category" nullable="false" comment="Root category"/>
+        <column xsi:type="boolean" name="is_vendor_assignment_enabled" nullable="false" comment="Is Assignment Enable"/>
+        <column xsi:type="boolean" name="enable_related_vendors" nullable="false" comment="Enable Related Vendors"/>
+        <column xsi:type="boolean" name="is_visible_on_vendor_store_front" nullable="false" comment="Is Visible On Vendor Store Front"/>
+        <column xsi:type="boolean" name="is_related_post_enable" nullable="false" comment="Is Related Post Enable"/>
+        <column xsi:type="boolean" name="is_related_product_enable" nullable="false" comment="Is Related Product Enable"/>
+        <column xsi:type="boolean" name="is_related_product_price_hidden" nullable="false" comment="Is Related Product Price Hidden"/>
+        <column xsi:type="boolean" name="is_location_based_product_enable" nullable="false" comment="Is Location Based Product Enable"/>
+        <column xsi:type="boolean" name="is_search_enable" nullable="false" comment="Is Search Enable"/>
+        <column xsi:type="boolean" name="limit_post_to_customer_groups" nullable="false" comment="Limit Post to Customer Groups"/>
+        <column xsi:type="varchar" name="visiable_customer_group_id" nullable="false" comment="Visiable Customer Group Id"/>
+        <column xsi:type="boolean" name="is_approval_required" nullable="false" comment="Is Approval Required"/>
+        <column xsi:type="smallint" name="sort_order" padding="4" unsigned="false" nullable="false" identity="false" comment="Sort"/>
+        <column xsi:type="boolean" name="is_homepage_display_enable" nullable="false" comment="Is Home Page Display Enable"/>
+        <column xsi:type="int" name="home_page_post_number" padding="11" unsigned="false" nullable="true" identity="false"
+                comment="Home Page Post Number"/>
+        <column xsi:type="boolean" name="is_homepage_display_featured_post" nullable="false" comment="Is Home Page Display Featured Post"/>
+        <column xsi:type="varchar" name="post_collection_style" length="255" nullable="false"
+                comment="Post Collection Style"/>
+        <column xsi:type="smallint" name="category_position" padding="4" unsigned="false" nullable="false" identity="false"
+                comment="Category Position"/>
+        <column xsi:type="smallint" name="filter_position" padding="4" unsigned="false" nullable="false" identity="false"
+                comment="Filter Position"/>
+        <column xsi:type="boolean" name="is_sharing_enable" nullable="false" comment="Is Sharing Enable"/>
+        <column xsi:type="text" name="add_this_configuration" nullable="true" comment="Add This Configuration"/>
+        <column xsi:type="boolean" name="is_author_display_enable" nullable="false" comment="Is Author Display Enable"/>
+        <column xsi:type="smallint" name="post_item_position" padding="4" unsigned="false" nullable="false" identity="false"
+                comment="Post Item Position"/>
+        <column xsi:type="text" name="additional_frontend_script" nullable="true" comment="Additional Frontend Script"/>
+        <column xsi:type="boolean" name="is_enquiry_enabled" nullable="false" comment="Toggle Enquiry Form" default="0"/>
+
+        <column xsi:type="text" name="row_related_content_bg_color" nullable="true" comment="'Row Related Content Background Color"/>
+        <column xsi:type="text" name="row_prev_next_bg_color" nullable="true" comment="Row Prev Next Background Color"/>
+        <column xsi:type="text" name="row_vendor_bg_color" nullable="true" comment="Row Vendor Background Color"/>
+        <column xsi:type="text" name="row_form_bg_color" nullable="true" comment="Row From Background Color"/>
+        <column xsi:type="text" name="row_map_bg_color" nullable="true" comment="Row Map Background Color"/>
+        <column xsi:type="text" name="row_main_content_bg_color" nullable="true" comment="Row Main Content Background Color"/>
+        <column xsi:type="text" name="row_header_bg_color" nullable="true" comment="Row Header Back Ground Color"/>
+        <column xsi:type="smallint" name="cl_related_content_padding" padding="4" nullable="true" comment="Column Related Content Padding"/>
+        <column xsi:type="text" name="cl_related_content_bg_color" nullable="true" comment="Column Related Content Background Color"/>
+        <column xsi:type="text" name="cl_related_content_width" nullable="true" comment="Column Related Content Width"/>
+        <column xsi:type="smallint" name="cl_prev_next_padding" padding="4" nullable="true" comment="Column Prev Next Padding"/>
+        <column xsi:type="text" name="cl_prev_next_bg_color" nullable="true" comment="Column Prev Next Background Color'"/>
+        <column xsi:type="text" name="cl_prev_next_width" nullable="true" comment="Column Prev Next Width"/>
+        <column xsi:type="smallint" name="cl_vendor_padding" padding="4" nullable="true" comment="Column Vendor Padding"/>
+        <column xsi:type="text" name="cl_vendor_bg_color" nullable="true" comment="Column Vendor Background Color"/>
+        <column xsi:type="text" name="cl_vendor_width" nullable="true" comment="Column Vendor Width"/>
+        <column xsi:type="smallint" name="cl_form_padding" padding="4" nullable="true" comment="Column Form Padding"/>
+        <column xsi:type="text" name="cl_form_bg_color" nullable="true" comment="Column Form Background Color"/>
+        <column xsi:type="text" name="cl_form_width" nullable="true" comment="Column Form Width"/>
+        <column xsi:type="smallint" name="cl_map_padding" padding="4" nullable="true" comment="Column Map Padding"/>
+        <column xsi:type="text" name="cl_map_bg_color" nullable="true" comment="Column Map Background Color"/>
+        <column xsi:type="text" name="cl_map_width" nullable="true" comment="Column Map Width"/>
+        <column xsi:type="smallint" name="cl_main_content_padding" padding="4" nullable="true" comment="Column Main Content Padding"/>
+        <column xsi:type="text" name="cl_main_content_bg_color" nullable="true" comment="Column Main Content Background Color"/>
+        <column xsi:type="text" name="cl_main_content_width" nullable="true" comment="Column Main Content Width"/>
+        <column xsi:type="smallint" name="cl_header_info_padding" padding="4" nullable="true" comment="Column Header Info Padding"/>
+        <column xsi:type="text" name="cl_header_info_bg_color" nullable="true" comment="Column Header Info Background Color"/>
+        <column xsi:type="text" name="cl_header_info_width" nullable="true" comment="'Column Header Info Width"/>
+        <column xsi:type="smallint" name="cl_feature_image_padding" padding="4" nullable="true" comment="Column Feature Image Padding"/>
+        <column xsi:type="text" name="cl_feature_image_bg_color" nullable="true" comment="Column Feature Image Background Color"/>
+        <column xsi:type="text" name="cl_feature_image_width" nullable="true" comment="Column Feature Image Width"/>
+        <column xsi:type="text" name="row_header_top_display" nullable="true" comment="'Row Header Top Display"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="type_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_TYPE_ATTRIBUTE_SET_EAV_ATTRIBUTE_SET"
+                    table="omnyfy_post_post_type" column="attribute_set_id" referenceTable="eav_attribute_set"
+                    referenceColumn="attribute_set_id" onDelete="CASCADE"/>
+        <constraint xsi:type="unique" referenceId="OMNYFY_POST_TYPE_UNIQUE_PAGE_URL"><column name="page_url"/></constraint>
+    </table>
+    <table name="omnyfy_post_post_entity" resource="default" engine="innodb"
+           comment="omnyfy_post_post_entity">
+        <column xsi:type="int" name="entity_id" padding="10" unsigned="true" nullable="false" identity="true"
+                comment="Entity ID"/>
+        <column xsi:type="boolean" name="is_enable" nullable="false" comment="Is Enable"/>
+        <column xsi:type="int" name="type_id" padding="10" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Type ID"/>
+        <column xsi:type="varchar" name="title" nullable="true" length="255" comment="Title"/>
+        <column xsi:type="varchar" name="identifier" nullable="true" length="255" comment="Post String Identifier"/>
+        <column xsi:type="text" name="post_type_excerpt" nullable="true" comment="Post Type Excerpt"/>
+        <column xsi:type="varchar" name="category_ids" nullable="false" length="255" comment="Category Ids"/>
+        <column xsi:type="smallint" name="attribute_set_id" padding="5" unsigned="true" nullable="false" comment="Post Attribute Set Id"/>
+        <column xsi:type="text" name="content" nullable="false" comment="Content"/>
+        <column xsi:type="varchar" name="feature_image" nullable="true" length="255" comment="Feature Image"/>
+        <column xsi:type="datetime" name="publish_date" on_update="false" nullable="true" comment="Publish Date"/>
+        <column xsi:type="varchar" name="author" nullable="false" length="255" comment="Author"/>
+        <column xsi:type="varchar" name="related_post_ids" nullable="false" length="255" comment="Related Post Ids"/>
+        <column xsi:type="varchar" name="related_vendor_ids" nullable="false" length="255" comment="Related Vendor Ids"/>
+        <column xsi:type="varchar" name="related_product_ids" nullable="false" length="255" comment="Related Product Ids"/>
+        <column xsi:type="varchar" name="meta_title" nullable="false" length="255" comment="Meta Title"/>
+        <column xsi:type="varchar" name="search_snippet" nullable="false" length="255" comment="Search Snippet"/>
+        <column xsi:type="varchar" name="keywords" nullable="false" length="255" comment="Key Words"/>
+        <column xsi:type="int" name="vendor_id"  padding="10" unsigned="true" nullable="true" comment="Vendor ID" />
+        <column xsi:type="varchar" name="location_name" nullable="true" length="255" comment="Location Name"/>
+        <column xsi:type="varchar" name="address_full" nullable="true" length="255" comment="Address Full"/>
+        <column xsi:type="varchar" name="address" nullable="true" length="255" comment="Address"/>
+        <column xsi:type="varchar" name="suburb" nullable="true" length="255" comment="City"/>
+        <column xsi:type="varchar" name="region_id" nullable="true" length="255" comment="Region Id"/>
+        <column xsi:type="varchar" name="region" nullable="true" length="255" comment="Region"/>
+        <column xsi:type="varchar" name="country" nullable="true" length="255" comment="Country"/>
+        <column xsi:type="varchar" name="custom_address" nullable="true" length="255" comment="Custom Address"/>
+        <column xsi:type="varchar" name="custom_suburb" nullable="true" length="255" comment="custom_suburb"/>
+        <column xsi:type="varchar" name="custom_region_id" nullable="true" length="255" comment="custom_region_id"/>
+        <column xsi:type="varchar" name="custom_region" nullable="true" length="255" comment="custom_region"/>
+        <column xsi:type="varchar" name="custom_country" nullable="true" length="255" comment="custom_country"/>
+        <column xsi:type="boolean" name="address_is_valid" nullable="true" comment="address_is_valid" default="1"/>
+        <column xsi:type="varchar" name="latitude" nullable="true" length="255" comment="Latitude"/>
+        <column xsi:type="varchar" name="longitude" nullable="true" length="255" comment="Longitude"/>
+        <column xsi:type="varchar" name="postcode" nullable="true" length="255" comment="Postcode"/>
+        <column xsi:type="smallint" name="post_status" padding="5" unsigned="true" nullable="false" comment="post_status"/>
+        <column xsi:type="boolean" name="is_external_link_enable" nullable="false" comment="Enable External Link"/>
+        <column xsi:type="varchar" name="external_link_button_url" nullable="true" length="255" comment="External Link Button URL"/>
+        <column xsi:type="varchar" name="external_link_button_label" nullable="true" length="255" comment="External Link Button Label"/>
+        <column xsi:type="varchar" name="external_link_button_display" nullable="true" length="255" comment="External Link Button Display"/>
+        <column xsi:type="smallint" name="is_featured_post" padding="5" unsigned="true" nullable="false" comment="is_featured_post"/>
+        <column xsi:type="text" name="name" nullable="false" comment="Name"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_POST_ENTITY_VENDOR_VENDOR_ENTITY" table="omnyfy_post_post_entity" column="vendor_id" referenceTable="omnyfy_vendor_vendor_entity" referenceColumn="entity_id" />
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_ENTITY_ATTRIBUTE_SET_EAV_ATTRIBUTE_SET"
+                    table="omnyfy_post_post_entity" column="attribute_set_id" referenceTable="eav_attribute_set"
+                    referenceColumn="attribute_set_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_ENTITY_TYPE_ID_OMNYFY_POST_POST_TYPE"
+                    table="omnyfy_post_post_entity" column="type_id"
+                    referenceTable="omnyfy_post_post_type" referenceColumn="type_id" onDelete="CASCADE"/>
+        <constraint xsi:type="unique" referenceId="OMNYFY_POST_ENTITY_UNIQUE_IDENTIFER"><column name="identifier"/></constraint>
+        <index referenceId="OMNYFY_POST_POST_ENTITY" indexType="btree">
+            <column name="feature_image"/>
+        </index>
+    </table>
+    <table name="omnyfy_post_eav_attribute" resource="default" engine="innodb"
+           comment="omnyfy_post_eav_attribute">
+        <column xsi:type="smallint" name="attribute_id" padding="5" unsigned="true" nullable="false" identity="false"
+                comment="Attribute ID"/>
+        <column xsi:type="smallint" name="is_visible" padding="5" nullable="false" default="1" comment="Is Visible" />
+        <column xsi:type="smallint" name="is_searchable" padding="5" unsigned="true" nullable="false" identity="false"
+                comment="Is Searchable"/>
+        <column xsi:type="smallint" name="is_filterable" padding="5" unsigned="true" nullable="false" identity="false"
+                comment="Is Filterable"/>
+        <column xsi:type="smallint" name="used_in_listing" padding="5" unsigned="true" nullable="false" identity="false"
+                comment="Is Used in Listing"/>
+        <column xsi:type="smallint" name="is_used_in_grid" padding="5" unsigned="true" nullable="false" identity="false"
+                comment="Is Used in Grid"/>
+        <column xsi:type="smallint" name="is_visible_in_grid" padding="5" unsigned="true" nullable="false"
+                identity="false" comment="Is Visible in Grid"/>
+        <column xsi:type="smallint" name="is_filterable_in_grid" padding="5" unsigned="true" nullable="false"
+                identity="false" comment="Is Filterable in Grid"/>
+        <column xsi:type="int" name="position" padding="11" unsigned="false" nullable="true" identity="false"
+                comment="Position"/>
+        <column xsi:type="varchar" name="tooltip" nullable="true" length="255" comment="Tooltip"/>
+        <column xsi:type="smallint" name="used_for_sort_by" padding="4" unsigned="true" nullable="false"
+                identity="false" default="0" comment="Is Used For Sorting"/>
+        <column xsi:type="smallint" name="is_global" padding="4" unsigned="true" nullable="false" identity="false"
+                default="1" comment="Is Global"/>
+        <column xsi:type="smallint" name="is_visible_on_front" padding="4" unsigned="true" nullable="false"
+                identity="false" default="0" comment="Is Visible On Front"/>
+        <column xsi:type="smallint" name="is_html_allowed_on_front" padding="4" unsigned="true" nullable="false"
+                identity="false" default="0" comment="Is HTML Allowed On Front"/>
+        <column xsi:type="smallint" name="is_filterable_in_search" padding="4" unsigned="true" nullable="false"
+                identity="false" default="0" comment="Is Filterable In Search"/>
+        <column xsi:type="smallint" name="is_visible_in_advanced_search" padding="4" unsigned="true" nullable="false"
+                identity="false" default="0" comment="Is Visible in Advanced Search"/>
+        <column xsi:type="smallint" name="is_wysiwyg_enabled" padding="4" unsigned="true" nullable="false"
+                identity="false" default="0" comment="Is WYSIWYG Enabled"/>
+        <column xsi:type="smallint" name="used_in_form" padding="4" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Is Used In Form"/>
+        <column xsi:type="boolean" name="display_on_post_table" nullable="false" comment="Display In Post Table"/>
+        <column xsi:type="boolean" name="display_on_post_grid_tile" nullable="false" comment="Display In Post Grid Tile"/>
+        <column xsi:type="boolean" name="display_on_post_list_tile" nullable="false" comment="Display In Post List Tile"/>
+        <column xsi:type="boolean" name="is_shown_in_post_header" nullable="false" comment="Is Shown In Post Header" default="0"/>
+        <column xsi:type="boolean" name="is_shown_in_post_summary" nullable="false" comment="Is Shown In Post Summary" default="0"/>
+        <column xsi:type="boolean" name="is_shown_in_post_content" nullable="false" comment="Is Shown In Post Content" default="0"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="attribute_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_EAV_ATTR_ATTR_ID_EAV_ATTR_ATTR_ID"
+                    table="omnyfy_post_eav_attribute" column="attribute_id" referenceTable="eav_attribute"
+                    referenceColumn="attribute_id" onDelete="CASCADE"/>
+    </table>
+    <table name="omnyfy_post_post_entity_int" resource="default" engine="innodb"
+           comment="Omnyfy Post Integer Attribute Backend Table">
+        <column xsi:type="int" name="value_id" padding="11" unsigned="false" nullable="false" identity="true"
+                comment="Value ID"/>
+        <column xsi:type="smallint" name="attribute_id" padding="5" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Attribute ID"/>
+        <column xsi:type="smallint" name="store_id" padding="5" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Store ID"/>
+        <column xsi:type="int" name="entity_id" padding="10" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Entity ID"/>
+        <column xsi:type="int" name="value" padding="11" unsigned="false" nullable="true" identity="false"
+                comment="Value"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="value_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_ENTT_INT_ATTR_ID_EAV_ATTR_ATTR_ID"
+                    table="omnyfy_post_post_entity_int" column="attribute_id" referenceTable="eav_attribute"
+                    referenceColumn="attribute_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_ENTT_INT_ENTT_INT_OMNYFY_POST_POST_ENTT"
+                    table="omnyfy_post_post_entity_int" column="entity_id"
+                    referenceTable="omnyfy_post_post_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_ENTITY_INT_STORE_ID_STORE_STORE_ID"
+                    table="omnyfy_post_post_entity_int" column="store_id" referenceTable="store"
+                    referenceColumn="store_id" onDelete="CASCADE"/>
+        <constraint xsi:type="unique" referenceId="OMNYFY_POST_ENTT_INT_ENTT_ID_ATTR_ID_STORE_ID">
+            <column name="entity_id"/>
+            <column name="attribute_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <index referenceId="OMNYFY_POST_ENTITY_INT_ATTRIBUTE_ID" indexType="btree">
+            <column name="attribute_id"/>
+        </index>
+        <index referenceId="OMNYFY_POST_ENTITY_INT_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+    <table name="omnyfy_post_post_entity_datetime" resource="default" engine="innodb"
+           comment="Omnyfy Post Datetime Attribute Backend Table">
+        <column xsi:type="int" name="value_id" padding="11" unsigned="false" nullable="false" identity="true"
+                comment="Value ID"/>
+        <column xsi:type="smallint" name="attribute_id" padding="5" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Attribute ID"/>
+        <column xsi:type="smallint" name="store_id" padding="5" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Store ID"/>
+        <column xsi:type="int" name="entity_id" padding="10" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Entity ID"/>
+        <column xsi:type="datetime" name="value" on_update="false" nullable="true" comment="Value"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="value_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_ENTT_DATETIME_ATTR_ID_EAV_ATTR_ATTR_ID"
+                    table="omnyfy_post_post_entity_datetime" column="attribute_id" referenceTable="eav_attribute"
+                    referenceColumn="attribute_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_ENTT_DATETIME_ENTT_INT_OMNYFY_POST_POST_ENTT"
+                    table="omnyfy_post_post_entity_datetime" column="entity_id"
+                    referenceTable="omnyfy_post_post_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_ENTITY_DATETIME_STORE_ID_STORE_STORE_ID"
+                    table="omnyfy_post_post_entity_datetime" column="store_id" referenceTable="store"
+                    referenceColumn="store_id" onDelete="CASCADE"/>
+        <constraint xsi:type="unique" referenceId="OMNYFY_POST_ENTT_DATETIME_ENTT_ID_ATTR_ID_STORE_ID">
+            <column name="entity_id"/>
+            <column name="attribute_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <index referenceId="OMNYFY_POST_ENTITY_DATETIME_ATTRIBUTE_ID" indexType="btree">
+            <column name="attribute_id"/>
+        </index>
+        <index referenceId="OMNYFY_POST_ENTITY_DATETIME_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+    <table name="omnyfy_post_post_entity_decimal" resource="default" engine="innodb"
+           comment="Omnyfy POST Decimal Attribute Backend Table">
+        <column xsi:type="int" name="value_id" padding="11" unsigned="false" nullable="false" identity="true"
+                comment="Value ID"/>
+        <column xsi:type="smallint" name="attribute_id" padding="5" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Attribute ID"/>
+        <column xsi:type="smallint" name="store_id" padding="5" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Store ID"/>
+        <column xsi:type="int" name="entity_id" padding="10" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Entity ID"/>
+        <column xsi:type="decimal" name="value" scale="4" precision="12" unsigned="false" nullable="true"
+                comment="Value"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="value_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_ENTT_DEC_ATTR_ID_EAV_ATTR_ATTR_ID"
+                    table="omnyfy_post_post_entity_decimal" column="attribute_id" referenceTable="eav_attribute"
+                    referenceColumn="attribute_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_ENTT_DECIMAL_ENTT_INT_OMNYFY_POST_POST_ENTT"
+                    table="omnyfy_post_post_entity_decimal" column="entity_id"
+                    referenceTable="omnyfy_post_post_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_ENTITY_DECIMAL_STORE_ID_STORE_STORE_ID"
+                    table="omnyfy_post_post_entity_decimal" column="store_id" referenceTable="store"
+                    referenceColumn="store_id" onDelete="CASCADE"/>
+        <constraint xsi:type="unique" referenceId="OMNYFY_POST_ENTT_DEC_ENTT_ID_ATTR_ID_STORE_ID">
+            <column name="entity_id"/>
+            <column name="attribute_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <index referenceId="OMNYFY_POST_ENTITY_DECIMAL_ATTRIBUTE_ID" indexType="btree">
+            <column name="attribute_id"/>
+        </index>
+        <index referenceId="OMNYFY_POST_ENTITY_DECIMAL_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+    <table name="omnyfy_post_post_entity_varchar" resource="default" engine="innodb"
+           comment="Omnyfy Post Varchar Attribute Backend Table">
+        <column xsi:type="int" name="value_id" padding="11" unsigned="false" nullable="false" identity="true"
+                comment="Value ID"/>
+        <column xsi:type="smallint" name="attribute_id" padding="5" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Attribute ID"/>
+        <column xsi:type="smallint" name="store_id" padding="5" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Store ID"/>
+        <column xsi:type="int" name="entity_id" padding="10" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Entity ID"/>
+        <column xsi:type="varchar" name="value" nullable="true" length="255" comment="Value"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="value_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_ENTT_VARCHR_ATTR_ID_EAV_ATTR_ATTR_ID"
+                    table="omnyfy_post_post_entity_varchar" column="attribute_id" referenceTable="eav_attribute"
+                    referenceColumn="attribute_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_ENTT_VARCHAR_ENTT_INT_OMNYFY_POST_POST_ENTT"
+                    table="omnyfy_post_post_entity_varchar" column="entity_id"
+                    referenceTable="omnyfy_post_post_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_ENTITY_VARCHAR_STORE_ID_STORE_STORE_ID"
+                    table="omnyfy_post_post_entity_varchar" column="store_id" referenceTable="store"
+                    referenceColumn="store_id" onDelete="CASCADE"/>
+        <constraint xsi:type="unique" referenceId="OMNYFY_POST_ENTT_VCHR_ENTT_ID_ATTR_ID_STORE_ID">
+            <column name="entity_id"/>
+            <column name="attribute_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <index referenceId="OMNYFY_POST_ENTITY_VARCHAR_ATTRIBUTE_ID" indexType="btree">
+            <column name="attribute_id"/>
+        </index>
+        <index referenceId="OMNYFY_POST_ENTITY_VARCHAR_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+    <table name="omnyfy_post_post_entity_text" resource="default" engine="innodb"
+           comment="Omnyfy Post Text Attribute Backend Table">
+        <column xsi:type="int" name="value_id" padding="11" unsigned="false" nullable="false" identity="true"
+                comment="Value ID"/>
+        <column xsi:type="smallint" name="attribute_id" padding="5" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Attribute ID"/>
+        <column xsi:type="smallint" name="store_id" padding="5" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Store ID"/>
+        <column xsi:type="int" name="entity_id" padding="10" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Entity ID"/>
+        <column xsi:type="text" name="value" nullable="true" comment="Value"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="value_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_ENTT_TEXT_ATTR_ID_EAV_ATTR_ATTR_ID"
+                    table="omnyfy_post_post_entity_text" column="attribute_id" referenceTable="eav_attribute"
+                    referenceColumn="attribute_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_ENTT_TEXT_ENTT_INT_OMNYFY_POST_POST_ENTT"
+                    table="omnyfy_post_post_entity_text" column="entity_id"
+                    referenceTable="omnyfy_post_post_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_ENTITY_TEXT_STORE_ID_STORE_STORE_ID"
+                    table="omnyfy_post_post_entity_text" column="store_id" referenceTable="store"
+                    referenceColumn="store_id" onDelete="CASCADE"/>
+        <constraint xsi:type="unique" referenceId="OMNYFY_POST_ENTT_TEXT_ENTT_ID_ATTR_ID_STORE_ID">
+            <column name="entity_id"/>
+            <column name="attribute_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <index referenceId="OMNYFY_POST_ENTITY_TEXT_ATTRIBUTE_ID" indexType="btree">
+            <column name="attribute_id"/>
+        </index>
+        <index referenceId="OMNYFY_POST_ENTITY_TEXT_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+    <table name="omnyfy_post_post_category" resource="default" engine="innodb">
+        <column xsi:type="int" name="post_id" padding="10" unsigned="true" nullable="false" comment="Post ID" />
+        <column xsi:type="int" name="category_id" padding="10" unsigned="true" nullable="false" comment="Category ID" />
+        <column xsi:type="int" name="position" padding="11" unsigned="false" nullable="true" identity="false"
+                comment="Position"/>
+        <index referenceId="OMNYFY_POST_POST_CATEGORY_POST_ID_CATEGORY_ID" indexType="btree">
+            <column name="post_id" />
+            <column name="category_id" />
+        </index>
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_POST_CATE_CATE_ID_OMNYFY_POST_CATE" table="omnyfy_post_post_category" column="category_id" referenceTable="omnyfy_post_category" referenceColumn="category_id" onDelete="CASCADE" />
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_POST_CATE_POST_ID_OMNYFY_POST_POST_ENTITY" table="omnyfy_post_post_category" column="post_id" referenceTable="omnyfy_post_post_entity" referenceColumn="entity_id" onDelete="CASCADE" />
+    </table>
+    <table name="omnyfy_post_category" resource="default" engine="innodb"
+           comment="omnyfy_post_category">
+        <column xsi:type="int" name="category_id" padding="10" unsigned="true" nullable="false" identity="true"
+                comment="Category ID"/>
+        <column xsi:type="varchar" name="title" nullable="true" length="255" comment="Title"/>
+        <column xsi:type="varchar" name="identifier" nullable="true" length="255" comment="Post String Identifier"/>
+        <column xsi:type="int" name="parent_id" padding="10" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Parent ID"/>
+        <column xsi:type="varchar" name="path" nullable="false" length="255" comment="Path"/>
+        <column xsi:type="int" name="position" padding="11" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Position"/>
+        <column xsi:type="boolean" name="is_active" nullable="false" comment="Is Active"/>
+        <column xsi:type="int" name="level" padding="10" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Level"/>
+        <column xsi:type="int" name="children_count" padding="10" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Children Count"/>
+        <column xsi:type="varchar" name="thumbnail_image" nullable="false" length="255" comment="Thumnail Image"/>
+        <column xsi:type="varchar" name="header_image" nullable="false" length="255" comment="Header Image"/>
+        <column xsi:type="text" name="category_icon" nullable="true" comment="Categpory Snippet"/>
+        <column xsi:type="text" name="category_snippet" nullable="true" comment="Categpory Snippet"/>
+        <column xsi:type="text" name="category_content" nullable="true" comment="Category Content"/>
+        <column xsi:type="smallint" name="website_id" padding="4" unsigned="false" nullable="false" identity="false"
+                comment="Website Id"/>
+        <column xsi:type="smallint" name="website_url" padding="4" unsigned="false" nullable="false" identity="false"
+                comment="Website Url"/>
+        <column xsi:type="varchar" name="meta_title" nullable="false" length="255" comment="Meta Title"/>
+        <column xsi:type="varchar" name="meta_keywords" nullable="false" length="255" comment="Meta KeyWords"/>
+        <column xsi:type="text" name="meta_description" nullable="true" comment="Meta Description"/>
+        <column xsi:type="varchar" name="identifier_seo" nullable="true" length="255" comment="Post Category String Identifier"/>
+        <column xsi:type="varchar" name="identifier_without_root" nullable="true" length="255" comment="Post Category String Identifier"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="category_id"/>
+        </constraint>
+    </table>
+    <table name="omnyfy_post_category_store" resource="default" engine="innodb">
+        <column xsi:type="int" name="store_id" padding="10" unsigned="true" nullable="false" comment="Store ID" />
+        <column xsi:type="int" name="category_id" padding="10" unsigned="true" nullable="false" comment="Category ID" />
+        <index referenceId="OMNYFY_POST_CATEGORY_STORE_STORE_ID_CATEGORY_ID" indexType="btree">
+            <column name="store_id" />
+        </index>
+    </table>
+    <table name="omnyfy_post_post_store" resource="default" engine="innodb">
+        <column xsi:type="int" name="store_id" padding="10" unsigned="true" nullable="false" comment="Store ID" />
+        <column xsi:type="int" name="post_id" padding="10" unsigned="true" nullable="false" comment="Post ID" />
+        <index referenceId="OMNYFY_POST_POST_STORE_STORE_ID_POST_ID" indexType="btree">
+            <column name="store_id" />
+        </index>
+    </table>
+    <table name="omnyfy_post_product" resource="default" engine="innodb"
+           comment="Post Product">
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="post_id" padding="10" unsigned="true" nullable="false" identity="false"
+                comment="Post ID"/>
+        <column xsi:type="int" name="product_id" padding="10" unsigned="true" nullable="false" comment="Product ID" />
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_PRODUCT_POST_ID"
+                    table="omnyfy_post_product" column="post_id" referenceTable="omnyfy_post_post_entity" referenceColumn="entity_id" onDelete="CASCADE" />
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_PRODUCT_PRODUCT_ID"
+                    table="omnyfy_post_product" column="product_id" referenceTable="catalog_product_entity" referenceColumn="entity_id" onDelete="CASCADE" />
+    </table>
+    <table name="omnyfy_post_related_post" resource="default" engine="innodb"
+           comment="Post Related Post">
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="post_id" padding="10" unsigned="true" nullable="false" identity="false"
+                comment="Post ID"/>
+        <column xsi:type="int" name="related_post_id" padding="10" unsigned="true" nullable="false" comment="Related Post ID" />
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+    </table>
+    <table name="omnyfy_post_vendor" resource="default" engine="innodb"
+           comment="Post Vendor">
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="post_id" padding="10" unsigned="true" nullable="false" identity="false"
+                comment="Post ID"/>
+        <column xsi:type="int" name="vendor_id" padding="10" unsigned="true" nullable="false" comment="Vendor ID" />
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_VENDOR_POST_ID"
+                    table="omnyfy_post_product" column="post_id" referenceTable="omnyfy_post_post_entity" referenceColumn="entity_id" onDelete="CASCADE" />
+        <constraint xsi:type="foreign" referenceId="OMNYFY_POST_VENDOR_VENDOR_ID"
+                    table="omnyfy_post_product" column="vendor_id" referenceTable="omnyfy_vendor_vendor_entity" referenceColumn="entity_id" onDelete="CASCADE" />
+    </table>
+</schema>

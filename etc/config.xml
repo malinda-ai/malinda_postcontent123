@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <content_posts>
+            <post_mail>
+                <enable>1</enable>
+                <add_post>content_posts_post_mail_add_post</add_post>
+                <update_post>content_posts_post_mail_update_post</update_post>
+            </post_mail>
+        </content_posts>
+    </default>
+</config>

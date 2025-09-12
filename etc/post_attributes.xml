@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Omnyfy_ContentPosts:etc/post_attributes.xsd">
+    <group name="unassignable">
+        <attribute name="is_enable"/>
+        <attribute name="type_id"/>
+        <attribute name="content"/>
+        <attribute name="post_type_excerpt"/>
+        <attribute name="category_ids"/>
+        <attribute name="author"/>
+        <attribute name="feature_image"/>
+        <attribute name="publish_date"/>
+        <attribute name="related_post_ids"/>
+        <attribute name="related_vendor_ids"/>
+        <attribute name="related_product_ids"/>
+        <attribute name="identifier"/>
+        <attribute name="meta_title"/>
+        <attribute name="search_snippet"/>
+        <attribute name="keywords"/>
+        <attribute name="vendor_id"/>
+        <attribute name="location_name"/>
+        <attribute name="address_full"/>
+        <attribute name="address"/>
+        <attribute name="suburd"/>
+        <attribute name="region_id"/>
+        <attribute name="region"/>
+        <attribute name="country"/>
+        <attribute name="postcode"/>
+        <attribute name="custom_address"/>
+        <attribute name="custom_suburd"/>
+        <attribute name="custom_region_id"/>
+        <attribute name="custom_region"/>
+        <attribute name="custom_country"/>
+        <attribute name="address_is_valid"/>
+        <attribute name="latitude"/>
+        <attribute name="longitude"/>
+        <attribute name="post_status"/>
+        <attribute name="is_external_link_enable"/>
+        <attribute name="external_link_button_url"/>
+        <attribute name="external_link_button_label"/>
+        <attribute name="external_link_button_display"/>
+        <attribute name="is_featured_post"/>
+        <attribute name="external_target"/>
+    </group>
+</config>

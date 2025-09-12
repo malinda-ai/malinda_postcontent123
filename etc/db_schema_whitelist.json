@@ -1,0 +1,342 @@
+{
+    "omnyfy_post_post_type": {
+        "column": {
+            "type_id": true,
+            "status": true,
+            "type_name": true,
+            "page_url": true,
+            "attribute_set_id": true,
+            "root_category": true,
+            "is_vendor_assignment_enabled": true,
+            "enable_related_vendors": true,
+            "is_related_post_enable": true,
+            "is_related_product_enable": true,
+            "is_location_based_product_enable": true,
+            "is_search_enable": true,
+            "visiable_customer_group_id": true,
+            "is_approval_required": true,
+            "sort_order": true,
+            "is_homepage_display_enable": true,
+            "home_page_post_number": true,
+            "is_homepage_display_featured_post": true,
+            "post_collection_style": true,
+            "category_position": true,
+            "filter_position": true,
+            "is_sharing_enable": true,
+            "add_this_configuration": true,
+            "is_author_display_enable": true,
+            "post_item_position": true,
+            "is_external_link_enable": true,
+            "external_link_button_url": true,
+            "external_link_button_label": true,
+            "external_link_button_display": true,
+            "additional_frontend_script": true,
+            "is_enquiry_enabled": true,
+            "row_related_content_bg_color": true,
+            "row_prev_next_bg_color": true,
+            "row_vendor_bg_color": true,
+            "row_form_bg_color": true,
+            "row_map_bg_color": true,
+            "row_main_content_bg_color": true,
+            "row_header_bg_color": true,
+            "cl_related_content_padding": true,
+            "cl_related_content_bg_color": true,
+            "cl_related_content_width": true,
+            "cl_prev_next_padding": true,
+            "cl_prev_next_bg_color": true,
+            "cl_prev_next_width": true,
+            "cl_vendor_padding": true,
+            "cl_vendor_bg_color": true,
+            "cl_vendor_width": true,
+            "cl_form_padding": true,
+            "cl_form_bg_color": true,
+            "cl_form_width": true,
+            "cl_map_padding": true,
+            "cl_map_bg_color": true,
+            "cl_map_width": true,
+            "cl_main_content_padding": true,
+            "cl_main_content_bg_color": true,
+            "cl_main_content_width": true,
+            "cl_header_info_padding": true,
+            "cl_header_info_bg_color": true,
+            "cl_header_info_width": true,
+            "cl_feature_image_padding": true,
+            "cl_feature_image_bg_color": true,
+            "cl_feature_image_width": true,
+            "row_header_top_display": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "OMNYFY_POST_POST_TYPE_ATTR_SET_ID_EAV_ATTR_SET_ATTR_SET_ID": true,
+            "OMNYFY_POST_POST_TYPE_PAGE_URL": true
+        }
+    },
+    "omnyfy_post_post_entity": {
+        "column": {
+            "entity_id": true,
+            "is_enable": true,
+            "type_id": true,
+            "title": true,
+            "identifier": true,
+            "post_type_excerpt": true,
+            "category_ids": true,
+            "attribute_set_id": true,
+            "content": true,
+            "feature_image": true,
+            "publish_date": true,
+            "author": true,
+            "related_post_ids": true,
+            "related_vendor_ids": true,
+            "related_product_ids": true,
+            "meta_title": true,
+            "search_snippet": true,
+            "keyworks": true,
+            "vendor_id": true,
+            "location_name": true,
+            "address_full": true,
+            "suburb": true,
+            "region_id": true,
+            "region": true,
+            "country": true,
+            "latitude": true,
+            "longitude": true,
+            "postcode": true,
+            "post_status": true
+        },
+        "index": {
+            "OMNYFY_POST_POST_ENTITY_FEATURE_IMAGE": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_D405DBE7C78069B7584468BBED0438C2": true,
+            "OMNYFY_POST_POST_ENTT_ATTR_SET_ID_EAV_ATTR_SET_ATTR_SET_ID": true,
+            "OMNYFY_POST_POST_ENTITY_TYPE_ID_OMNYFY_POST_POST_TYPE_TYPE_ID": true,
+            "OMNYFY_POST_POST_ENTITY_IDENTIFIER": true
+        }
+    },
+    "omnyfy_post_eav_attribute": {
+        "column": {
+            "attribute_id": true,
+            "is_visible": true,
+            "is_searchable": true,
+            "is_filterable": true,
+            "used_in_listing": true,
+            "is_used_in_grid": true,
+            "is_visible_in_grid": true,
+            "is_filterable_in_grid": true,
+            "position": true,
+            "tooltip": true,
+            "used_for_sort_by": true,
+            "is_global": true,
+            "is_visible_on_front": true,
+            "is_html_allowed_on_front": true,
+            "is_filterable_in_search": true,
+            "is_visible_in_advanced_search": true,
+            "is_wysiwyg_enabled": true,
+            "used_in_form": true,
+            "is_display_post_detail": true,
+            "is_display_post_grid_tile": true,
+            "is_display_post_list_tile": true,
+            "is_shown_in_post_header": true,
+            "is_shown_in_post_summary": true,
+            "is_shown_in_post_content": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "OMNYFY_POST_EAV_ATTR_ATTR_ID_EAV_ATTR_ATTR_ID": true
+        }
+    },
+    "omnyfy_post_post_entity_int": {
+        "column": {
+            "value_id": true,
+            "attribute_id": true,
+            "store_id": true,
+            "entity_id": true,
+            "value": true
+        },
+        "index": {
+            "OMNYFY_POST_POST_ENTITY_INT_ATTRIBUTE_ID": true,
+            "OMNYFY_POST_POST_ENTITY_INT_STORE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "OMNYFY_POST_POST_ENTT_INT_ATTR_ID_EAV_ATTR_ATTR_ID": true,
+            "OMNYFY_POST_POST_ENTT_INT_ENTT_ID_OMNYFY_POST_POST_ENTT_ENTT_ID": true,
+            "OMNYFY_POST_POST_ENTITY_INT_STORE_ID_STORE_STORE_ID": true,
+            "OMNYFY_POST_POST_ENTITY_INT_ENTITY_ID_ATTRIBUTE_ID_STORE_ID": true
+        }
+    },
+    "omnyfy_post_post_entity_datetime": {
+        "column": {
+            "value_id": true,
+            "attribute_id": true,
+            "store_id": true,
+            "entity_id": true,
+            "value": true
+        },
+        "index": {
+            "OMNYFY_POST_POST_ENTITY_DATETIME_ATTRIBUTE_ID": true,
+            "OMNYFY_POST_POST_ENTITY_DATETIME_STORE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "OMNYFY_POST_POST_ENTT_DTIME_ATTR_ID_EAV_ATTR_ATTR_ID": true,
+            "FK_39F093A7EF029B17B6C86070D4453794": true,
+            "OMNYFY_POST_POST_ENTITY_DATETIME_STORE_ID_STORE_STORE_ID": true,
+            "OMNYFY_POST_POST_ENTITY_DATETIME_ENTITY_ID_ATTRIBUTE_ID_STORE_ID": true
+        }
+    },
+    "omnyfy_post_post_entity_decimal": {
+        "column": {
+            "value_id": true,
+            "attribute_id": true,
+            "store_id": true,
+            "entity_id": true,
+            "value": true
+        },
+        "index": {
+            "OMNYFY_POST_POST_ENTITY_DECIMAL_ATTRIBUTE_ID": true,
+            "OMNYFY_POST_POST_ENTITY_DECIMAL_STORE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "OMNYFY_POST_POST_ENTT_DEC_ATTR_ID_EAV_ATTR_ATTR_ID": true,
+            "OMNYFY_POST_POST_ENTT_DEC_ENTT_ID_OMNYFY_POST_POST_ENTT_ENTT_ID": true,
+            "OMNYFY_POST_POST_ENTITY_DECIMAL_STORE_ID_STORE_STORE_ID": true,
+            "OMNYFY_POST_POST_ENTITY_DECIMAL_ENTITY_ID_ATTRIBUTE_ID_STORE_ID": true
+        }
+    },
+    "omnyfy_post_post_entity_varchar": {
+        "column": {
+            "value_id": true,
+            "attribute_id": true,
+            "store_id": true,
+            "entity_id": true,
+            "value": true
+        },
+        "index": {
+            "OMNYFY_POST_POST_ENTITY_VARCHAR_ATTRIBUTE_ID": true,
+            "OMNYFY_POST_POST_ENTITY_VARCHAR_STORE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "OMNYFY_POST_POST_ENTT_VCHR_ATTR_ID_EAV_ATTR_ATTR_ID": true,
+            "OMNYFY_POST_POST_ENTT_VCHR_ENTT_ID_OMNYFY_POST_POST_ENTT_ENTT_ID": true,
+            "OMNYFY_POST_POST_ENTITY_VARCHAR_STORE_ID_STORE_STORE_ID": true,
+            "OMNYFY_POST_POST_ENTITY_VARCHAR_ENTITY_ID_ATTRIBUTE_ID_STORE_ID": true
+        }
+    },
+    "omnyfy_post_post_entity_text": {
+        "column": {
+            "value_id": true,
+            "attribute_id": true,
+            "store_id": true,
+            "entity_id": true,
+            "value": true
+        },
+        "index": {
+            "OMNYFY_POST_POST_ENTITY_TEXT_ATTRIBUTE_ID": true,
+            "OMNYFY_POST_POST_ENTITY_TEXT_STORE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "OMNYFY_POST_POST_ENTT_TEXT_ATTR_ID_EAV_ATTR_ATTR_ID": true,
+            "OMNYFY_POST_POST_ENTT_TEXT_ENTT_ID_OMNYFY_POST_POST_ENTT_ENTT_ID": true,
+            "OMNYFY_POST_POST_ENTITY_TEXT_STORE_ID_STORE_STORE_ID": true,
+            "OMNYFY_POST_POST_ENTITY_TEXT_ENTITY_ID_ATTRIBUTE_ID_STORE_ID": true
+        }
+    },
+    "omnyfy_post_post_category": {
+        "column": {
+            "post_id": true,
+            "category_id": true,
+            "position": true
+        },
+        "index": {
+            "OMNYFY_POST_POST_CATEGORY_POST_ID_CATEGORY_ID": true
+        },
+        "constraint": {
+            "OMNYFY_POST_POST_CTGR_CTGR_ID_OMNYFY_POST_CTGR_CTGR_ID": true,
+            "OMNYFY_POST_POST_CTGR_POST_ID_OMNYFY_POST_POST_ENTT_ENTT_ID": true
+        }
+    },
+    "omnyfy_post_category": {
+        "column": {
+            "category_id": true,
+            "title": true,
+            "identifier": true,
+            "parent_id": true,
+            "path": true,
+            "position": true,
+            "is_active": true,
+            "level": true,
+            "children_count": true,
+            "thumbnail_image": true,
+            "header_image": true,
+            "category_icon": true,
+            "category_snippet": true,
+            "category_content": true,
+            "website_id": true,
+            "website_url": true,
+            "meta_title": true,
+            "meta_description": true,
+            "identifier_seo": true,
+            "identifier_without_root": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "omnyfy_post_category_store": {
+        "column": {
+            "store_id": true,
+            "category_id": true
+        },
+        "index": {
+            "OMNYFY_POST_CATEGORY_STORE_STORE_ID": true
+        }
+    },
+    "omnyfy_post_post_store": {
+        "column": {
+            "store_id": true,
+            "post_id": true
+        },
+        "index": {
+            "OMNYFY_POST_POST_STORE_STORE_ID": true
+        }
+    },
+    "omnyfy_post_product": {
+        "column": {
+            "id": true,
+            "post_id": true,
+            "product_id": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "OMNYFY_POST_PRODUCT_POST_ID_OMNYFY_POST_POST_ENTITY_ENTITY_ID": true,
+            "OMNYFY_POST_PRODUCT_PRODUCT_ID_CATALOG_PRODUCT_ENTITY_ENTITY_ID": true
+        }
+    },
+    "omnyfy_post_related_post": {
+        "column": {
+            "id": true,
+            "post_id": true,
+            "related_post_id": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "omnyfy_post_vendor": {
+        "column": {
+            "id": true,
+            "post_id": true,
+            "vendor_id": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "OMNYFY_POST_VENDOR_POST_ID_OMNYFY_POST_POST_ENTITY_ENTITY_ID": true,
+            "OMNYFY_POST_VENDOR_VENDOR_ID_OMNYFY_VENDOR_VENDOR_ENTT_ENTT_ID": true
+        }
+    }
+}

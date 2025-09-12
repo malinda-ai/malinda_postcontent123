@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Omnyfy_ContentPosts::contentposts" title="Post Content Management" translate="title" module="Omnyfy_ContentPosts"
+             parent="Magento_Backend::content" sortOrder="20" dependsOnModule="Omnyfy_Vendor"
+             resource="Omnyfy_ContentPosts::contentposts"/>
+        <add id="Omnyfy_ContentPosts::contentposts_type" title="Post Types" translate="title"
+             module="Omnyfy_ContentPosts" parent="Omnyfy_ContentPosts::contentposts" sortOrder="50"
+             action="omnyfy_contentposts/post_type" resource="Omnyfy_ContentPosts::post_type"/>
+        <add id="Omnyfy_ContentPosts::contentposts_attributes" title="Post Type Attributes" translate="title"
+             module="Omnyfy_ContentPosts" parent="Omnyfy_ContentPosts::contentposts" sortOrder="100"
+             dependsOnModule="Omnyfy_Vendor" action="omnyfy_contentposts/post_attribute"
+             resource="Omnyfy_ContentPosts::contentposts_attributes"/>
+        <add id="Omnyfy_ContentPosts::contentposts_attribute_set" title="Post Type Attribute Sets" translate="title"
+             module="Omnyfy_ContentPosts" parent="Omnyfy_ContentPosts::contentposts" sortOrder="110"
+             dependsOnModule="Omnyfy_Vendor" action="omnyfy_contentposts/post_set"
+             resource="Omnyfy_ContentPosts::contentposts_attribute_set"/>
+        <add id="Omnyfy_ContentPosts::category" title="Post Category" translate="title" module="Omnyfy_ContentPosts"
+             parent="Omnyfy_ContentPosts::contentposts" sortOrder="30" action="omnyfy_contentposts/category/edit"
+             dependsOnModule="Omnyfy_Vendor" resource="Omnyfy_ContentPosts::post_category"/>
+        <add id="Omnyfy_ContentPosts::post" title="Post Content" translate="title" module="Omnyfy_ContentPosts"
+             parent="Magento_Backend::content" sortOrder="21" dependsOnModule="Omnyfy_Vendor"
+             resource="Omnyfy_ContentPosts::post_type"/>
+    </menu>
+</config>

@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Omnyfy\ContentPosts\Controller\Adminhtml\Post\Attribute">
+        <arguments>
+            <argument name="attributeLabelCache" xsi:type="object">Magento\Framework\App\Cache\Type\Translate</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Backend\Model\Menu\Builder">
+        <plugin name="add-dynamic-menu" type="Omnyfy\ContentPosts\Plugin\Model\Menu\BuilderPlugin" />
+    </type>
+<!--    <type name="Magento\Framework\Acl\Builder">-->
+<!--        <plugin name="add-dynamic-acl" type="Omnyfy\ContentPosts\Plugin\Model\Acl\BuilderPlugin" />-->
+<!--    </type>-->
+    <type name="Omnyfy\ContentPosts\Model\Post\DataProvider">
+        <arguments>
+            <argument name="pool" xsi:type="object">Omnyfy\ContentPosts\Ui\DataProvider\Post\Form\Modifier\Pool</argument>
+        </arguments>
+    </type>
+
+    <virtualType name="Omnyfy\ContentPosts\Ui\DataProvider\Post\Form\Modifier\Pool" type="Magento\Ui\DataProvider\Modifier\Pool">
+        <arguments>
+            <argument name="modifiers" xsi:type="array">
+                <item name="eav" xsi:type="array">
+                    <item name="class" xsi:type="string">Omnyfy\ContentPosts\Ui\DataProvider\Post\Form\Modifier\Eav</item>
+                    <item name="sortOrder" xsi:type="number">110</item>
+                </item>
+                <item name="system" xsi:type="array">
+                    <item name="class" xsi:type="string">Omnyfy\ContentPosts\Ui\DataProvider\Post\Form\Modifier\System</item>
+                    <item name="sortOrder" xsi:type="number">120</item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Omnyfy\ContentPosts\Ui\DataProvider\Post\Form\Modifier\Eav">
+        <arguments>
+            <argument name="scopeName" xsi:type="string">omnyfy_contentposts_post_form.omnyfy_contentposts_post_form</argument>
+        </arguments>
+    </type>
+    <type name="Omnyfy\Vendor\Ui\DataProvider\Location\Form\Modifier\System">
+        <arguments>
+            <argument name="scopeName" xsi:type="string">omnyfy_contentposts_post_form.omnyfy_contentposts_post_form</argument>
+        </arguments>
+    </type>
+
+    <preference for="Omnyfy\ContentPosts\Model\Post\PostInterface"
+                type="\Omnyfy\ContentPosts\Model\Post\RegistryProvider" />
+    <preference for="Omnyfy\ContentPosts\Api\PostAttributeGroupRepositoryInterface"
+                type="\Omnyfy\ContentPosts\Model\PostAttributeGroupRepository" />
+    <type name="Magento\Framework\Acl\AclResource\Provider">
+        <plugin name="add-dynamic-acl" type="Omnyfy\ContentPosts\Plugin\Acl\AclResource\Provider" />
+    </type>
+    <preference for="Magento\Backend\Model\Menu\Config"
+                type="Omnyfy\ContentPosts\Model\Menu\Config" />
+    <type name="Omnyfy\ContentPosts\Model\Menu\Config">
+        <arguments>
+            <argument name="session" xsi:type="object">Magento\Backend\Model\Session\Proxy</argument>
+        </arguments>
+    </type>
+</config>

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Omnyfy_ContentPosts::contentposts" title="Post" translate="title" sortOrder="110">
+                    <resource id="Omnyfy_ContentPosts::post_type" title="Post Type" translate="title" sortOrder="130" />
+                    <resource id="Omnyfy_ContentPosts::contentposts_attributes" title="Post Attribute" translate="title" sortOrder="140" />
+                    <resource id="Omnyfy_ContentPosts::contentposts_attribute_set" title="Post Attribute Set" translate="title" sortOrder="150" />
+                    <resource id="Omnyfy_ContentPosts::post_category" title="Post Category" translate="title" sortOrder="160" />
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>
