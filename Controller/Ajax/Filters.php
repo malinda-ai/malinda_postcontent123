@@ -10,11 +10,14 @@ use Magento\Framework\Controller\ResultInterface;
 use Omnyfy\ContentPosts\Helper\Search as SearchHelper;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Phrase;
+use Magento\Framework\App\CsrfAwareActionInterface;
+use Magento\Framework\App\Request\InvalidRequestException;
+use Magento\Framework\App\RequestInterface;
 
 /**
  * Controller for getting filter options
  */
-class Filters extends Action
+class Filters extends Action implements CsrfAwareActionInterface
 {
     /**
      * @var JsonFactory
@@ -79,5 +82,27 @@ class Filters extends Action
         }
 
         return $result->setData($response);
+    }
+
+    /**
+     * Create CSRF validation exception
+     *
+     * @param RequestInterface $request
+     * @return InvalidRequestException|null
+     */
+    public function createCsrfValidationException(RequestInterface $request): ?InvalidRequestException
+    {
+        return null;
+    }
+
+    /**
+     * Validate for CSRF
+     *
+     * @param RequestInterface $request
+     * @return bool|null
+     */
+    public function validateForCsrf(RequestInterface $request): ?bool
+    {
+        return true;
     }
 }

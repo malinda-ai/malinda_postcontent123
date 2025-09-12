@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX Endpoints Test</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+        }
+        button {
+            background: #007cba;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        button:hover {
+            background: #005a87;
+        }
+        button:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .result.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .result.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .result.loading {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+        }
+        input[type="text"] {
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            margin-right: 10px;
+            font-size: 14px;
+            width: 200px;
+        }
+        .endpoint-info {
+            background: #e8f4f8;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-indicator.success { background: #28a745; }
+        .status-indicator.error { background: #dc3545; }
+        .status-indicator.loading { background: #ffc107; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 ContentPosts AJAX Endpoints Test</h1>
+        
+        <div class="endpoint-info">
+            <strong>Testing AJAX endpoints for ContentPosts search functionality</strong><br>
+            This page tests the AJAX endpoints to identify and resolve 404 errors.
+        </div>
+
+        <div class="test-section">
+            <h3><span class="status-indicator" id="test-status"></span>Test Endpoint</h3>
+            <p>First, let's test if the basic AJAX routing is working:</p>
+            <button onclick="testEndpoint()">Test /contentposts/ajax/test</button>
+            <div id="test-result" class="result" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3><span class="status-indicator" id="search-status"></span>Search Endpoint</h3>
+            <p>Test the main search functionality:</p>
+            <input type="text" id="search-query" placeholder="Enter search query..." value="test">
+            <button onclick="testSearch()">Test Search</button>
+            <button onclick="testSearchEmpty()">Test Empty Search</button>
+            <div id="search-result" class="result" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3><span class="status-indicator" id="suggestions-status"></span>Suggestions Endpoint</h3>
+            <p>Test the autocomplete suggestions:</p>
+            <input type="text" id="suggestions-query" placeholder="Enter query..." value="test">
+            <button onclick="testSuggestions()">Test Suggestions</button>
+            <div id="suggestions-result" class="result" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3><span class="status-indicator" id="filters-status"></span>Filters Endpoint</h3>
+            <p>Test the filter options:</p>
+            <button onclick="testFilters()">Test Filters</button>
+            <div id="filters-result" class="result" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>Direct URL Tests</h3>
+            <p>You can also test these URLs directly in your browser:</p>
+            <ul>
+                <li><a href="/contentposts/ajax/test" target="_blank">/contentposts/ajax/test</a></li>
+                <li><a href="/contentposts/ajax/search?q=test" target="_blank">/contentposts/ajax/search?q=test</a></li>
+                <li><a href="/contentposts/ajax/suggestions?q=test" target="_blank">/contentposts/ajax/suggestions?q=test</a></li>
+                <li><a href="/contentposts/ajax/filters" target="_blank">/contentposts/ajax/filters</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function updateStatus(elementId, status) {
+            const indicator = document.getElementById(elementId);
+            indicator.className = 'status-indicator ' + status;
+        }
+
+        function showResult(elementId, content, type) {
+            const resultDiv = document.getElementById(elementId);
+            resultDiv.textContent = content;
+            resultDiv.className = 'result ' + type;
+            resultDiv.style.display = 'block';
+        }
+
+        function testEndpoint() {
+            updateStatus('test-status', 'loading');
+            showResult('test-result', 'Testing endpoint...', 'loading');
+            
+            fetch('/contentposts/ajax/test', {
+                method: 'GET',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    return response.json();
+                } else {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+            })
+            .then(data => {
+                updateStatus('test-status', 'success');
+                showResult('test-result', JSON.stringify(data, null, 2), 'success');
+            })
+            .catch(error => {
+                updateStatus('test-status', 'error');
+                showResult('test-result', 'Error: ' + error.message + '\n\nThis likely means:\n1. Magento is not running on this server\n2. The ContentPosts module is not installed/enabled\n3. The routes are not properly configured\n4. URL rewrite is not working correctly', 'error');
+            });
+        }
+
+        function testSearch() {
+            const query = document.getElementById('search-query').value;
+            updateStatus('search-status', 'loading');
+            showResult('search-result', 'Testing search...', 'loading');
+            
+            fetch(`/contentposts/ajax/search?q=${encodeURIComponent(query)}`, {
+                method: 'GET',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    return response.json();
+                } else {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+            })
+            .then(data => {
+                updateStatus('search-status', 'success');
+                showResult('search-result', JSON.stringify(data, null, 2), 'success');
+            })
+            .catch(error => {
+                updateStatus('search-status', 'error');
+                showResult('search-result', 'Error: ' + error.message, 'error');
+            });
+        }
+
+        function testSearchEmpty() {
+            updateStatus('search-status', 'loading');
+            showResult('search-result', 'Testing empty search...', 'loading');
+            
+            fetch('/contentposts/ajax/search', {
+                method: 'GET',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    return response.json();
+                } else {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+            })
+            .then(data => {
+                updateStatus('search-status', 'success');
+                showResult('search-result', JSON.stringify(data, null, 2), 'success');
+            })
+            .catch(error => {
+                updateStatus('search-status', 'error');
+                showResult('search-result', 'Error: ' + error.message, 'error');
+            });
+        }
+
+        function testSuggestions() {
+            const query = document.getElementById('suggestions-query').value;
+            updateStatus('suggestions-status', 'loading');
+            showResult('suggestions-result', 'Testing suggestions...', 'loading');
+            
+            fetch(`/contentposts/ajax/suggestions?q=${encodeURIComponent(query)}`, {
+                method: 'GET',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    return response.json();
+                } else {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+            })
+            .then(data => {
+                updateStatus('suggestions-status', 'success');
+                showResult('suggestions-result', JSON.stringify(data, null, 2), 'success');
+            })
+            .catch(error => {
+                updateStatus('suggestions-status', 'error');
+                showResult('suggestions-result', 'Error: ' + error.message, 'error');
+            });
+        }
+
+        function testFilters() {
+            updateStatus('filters-status', 'loading');
+            showResult('filters-result', 'Testing filters...', 'loading');
+            
+            fetch('/contentposts/ajax/filters', {
+                method: 'GET',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    return response.json();
+                } else {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+            })
+            .then(data => {
+                updateStatus('filters-status', 'success');
+                showResult('filters-result', JSON.stringify(data, null, 2), 'success');
+            })
+            .catch(error => {
+                updateStatus('filters-status', 'error');
+                showResult('filters-result', 'Error: ' + error.message, 'error');
+            });
+        }
+
+        // Run test endpoint automatically on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(testEndpoint, 500);
+        });
+    </script>
+</body>
+</html>

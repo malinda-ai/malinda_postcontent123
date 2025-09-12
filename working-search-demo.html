@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working AJAX Search Demo</title>
+    <link rel="stylesheet" href="view/frontend/web/css/search.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .demo-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .demo-header {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .demo-header h1 {
+            margin: 0 0 10px 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        .demo-header p {
+            margin: 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .demo-content {
+            padding: 40px;
+        }
+        
+        /* Simulate the post-category-header styling */
+        .post-category-header {
+            background: #f8f9fa;
+            padding: 30px 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .api-status {
+            background: #e8f4f8;
+            border: 2px solid #bee5eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-indicator.success { background: #28a745; }
+        .status-indicator.error { background: #dc3545; }
+        .status-indicator.loading { background: #ffc107; }
+        
+        .demo-note {
+            background: #fff3cd;
+            border: 2px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #856404;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <div class="demo-header">
+            <h1>🔍 Working AJAX Search Demo</h1>
+            <p>Real AJAX search with mock ContentPosts data</p>
+        </div>
+
+        <div class="demo-content">
+            <div class="api-status">
+                <h3><span class="status-indicator" id="api-status-indicator"></span>API Status</h3>
+                <p id="api-status-message">Checking API connection...</p>
+                <button onclick="checkApiStatus()" style="margin-top: 10px; padding: 8px 16px; background: #007cba; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                    Refresh Status
+                </button>
+            </div>
+
+            <div class="demo-note">
+                <h4>🎯 Try the Search</h4>
+                <p>Type "search", "content", "guide", or "optimization" to see real AJAX autocomplete suggestions and results!</p>
+            </div>
+
+            <!-- Working Category Header with Autocomplete -->
+            <div class="post-category-header">
+                <div class="container">
+                    <h3 style="margin-bottom: 20px; color: #2c3e50;">Enhanced Category Header Search</h3>
+                    <div class="post-search contentposts-autocomplete-search">
+                        <form class="autocomplete-search-form" onsubmit="handleFormSubmit(event)">
+                            <div class="search-input-container">
+                                <input type="text" 
+                                       name="search" 
+                                       id="post-search-autocomplete"
+                                       placeholder="Search posts..." 
+                                       value=""
+                                       autocomplete="off"
+                                       aria-label="Search posts"
+                                       class="search-input-autocomplete">
+                                
+                                <button type="submit" 
+                                        title="Search" 
+                                        class="action searchpost primary search-submit-btn">
+                                    <span>Search</span>
+                                </button>
+                                
+                                <button type="button" 
+                                        class="clear-search-autocomplete" 
+                                        id="clear-search-autocomplete"
+                                        aria-label="Clear search"
+                                        style="display: none;">
+                                    <span>✕</span>
+                                </button>
+                            </div>
+                            
+                            <!-- Autocomplete Suggestions -->
+                            <div class="autocomplete-suggestions" id="autocomplete-suggestions" style="display: none;">
+                                <ul class="suggestions-list" id="suggestions-list">
+                                    <!-- Populated via JavaScript -->
+                                </ul>
+                                <div class="suggestions-footer">
+                                    <button type="button" class="view-all-suggestions" id="view-all-suggestions">
+                                        View All Results <span class="arrow">→</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Loading Indicator -->
+                            <div class="autocomplete-loading" id="autocomplete-loading" style="display: none;">
+                                <div class="loading-spinner"></div>
+                                <span class="loading-text">Searching...</span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Results Display -->
+            <div class="search-results-container" id="main-search-results" style="display: none;">
+                <div class="search-results-header">
+                    <h3 class="results-title">Search Results</h3>
+                    <span class="results-count" id="main-results-count"></span>
+                </div>
+                <div class="search-results-content">
+                    <div class="search-results-list" id="main-results-list">
+                        <!-- Results populated via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+         // Mock API base URL - adjust port for mock server
+        const API_BASE = window.location.protocol + '//' + window.location.hostname + ':3001';
+        let searchTimeout = null;
+        let selectedIndex = -1;
+
+        // Initialize demo
+        document.addEventListener('DOMContentLoaded', function() {
+            checkApiStatus();
+            initializeSearch();
+        });
+
+        function checkApiStatus() {
+            const indicator = document.getElementById('api-status-indicator');
+            const message = document.getElementById('api-status-message');
+            
+            indicator.className = 'status-indicator loading';
+            message.textContent = 'Checking API connection...';
+            
+            fetch(`${API_BASE}/contentposts/ajax/test`, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(response => response.json())
+            .then(data => {
+                indicator.className = 'status-indicator success';
+                message.textContent = '✅ API is working! ' + data.message;
+            })
+            .catch(error => {
+                indicator.className = 'status-indicator error';
+                message.textContent = '❌ API connection failed. Using static demo mode.';
+            });
+        }
+
+        function initializeSearch() {
+            const searchInput = document.getElementById('post-search-autocomplete');
+            const clearBtn = document.getElementById('clear-search-autocomplete');
+            const suggestions = document.getElementById('autocomplete-suggestions');
+            const suggestionsList = document.getElementById('suggestions-list');
+            const loading = document.getElementById('autocomplete-loading');
+            const viewAllBtn = document.getElementById('view-all-suggestions');
+            
+            // Input event with debouncing
+            searchInput.addEventListener('input', function() {
+                const query = this.value.trim();
+                
+                // Toggle clear button
+                clearBtn.style.display = query.length > 0 ? 'flex' : 'none';
+                
+                // Clear previous timeout
+                if (searchTimeout) {
+                    clearTimeout(searchTimeout);
+                }
+                
+                // Hide suggestions if query too short
+                if (query.length < 2) {
+                    hideSuggestions();
+                    return;
+                }
+                
+                // Debounced search
+                searchTimeout = setTimeout(() => {
+                    loadSuggestions(query);
+                }, 300);
+            });
+            
+            // Clear button
+            clearBtn.addEventListener('click', function() {
+                searchInput.value = '';
+                clearBtn.style.display = 'none';
+                hideSuggestions();
+                searchInput.focus();
+            });
+            
+            // Keyboard navigation
+            searchInput.addEventListener('keydown', function(e) {
+                const items = suggestionsList.querySelectorAll('.suggestion-item');
+                
+                switch(e.keyCode) {
+                    case 40: // Down
+                        e.preventDefault();
+                        navigateSuggestions(1, items);
+                        break;
+                    case 38: // Up
+                        e.preventDefault();
+                        navigateSuggestions(-1, items);
+                        break;
+                    case 13: // Enter
+                        e.preventDefault();
+                        if (selectedIndex >= 0 && items[selectedIndex]) {
+                            selectSuggestion(items[selectedIndex]);
+                        } else {
+                            performMainSearch();
+                        }
+                        break;
+                    case 27: // Escape
+                        hideSuggestions();
+                        break;
+                }
+            });
+            
+            // View all button
+            viewAllBtn.addEventListener('click', performMainSearch);
+            
+            // Hide suggestions when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.post-search')) {
+                    hideSuggestions();
+                }
+            });
+        }
+
+        function loadSuggestions(query) {
+            const loading = document.getElementById('autocomplete-loading');
+            const suggestions = document.getElementById('autocomplete-suggestions');
+            
+            showLoading();
+            
+            fetch(`${API_BASE}/contentposts/ajax/search?q=${encodeURIComponent(query)}&page_size=5`, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(response => response.json())
+            .then(data => {
+                hideLoading();
+                if (data.success && data.data.items.length > 0) {
+                    renderSuggestions(data.data.items, query);
+                    showSuggestions();
+                } else {
+                    hideSuggestions();
+                }
+            })
+            .catch(error => {
+                hideLoading();
+                console.error('Search error:', error);
+                hideSuggestions();
+            });
+        }
+
+        function renderSuggestions(items, query) {
+            const suggestionsList = document.getElementById('suggestions-list');
+            suggestionsList.innerHTML = '';
+            selectedIndex = -1;
+            
+            items.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.className = 'suggestion-item';
+                li.innerHTML = `
+                    <div class="suggestion-text">${item.title}</div>
+                    <div class="suggestion-meta">${item.post_type.name}</div>
+                    ${item.short_content ? `<div class="suggestion-excerpt">${item.short_content}</div>` : ''}
+                `;
+                
+                li.addEventListener('click', () => selectSuggestion(li));
+                suggestionsList.appendChild(li);
+            });
+        }
+
+        function navigateSuggestions(direction, items) {
+            // Remove previous active
+            items.forEach(item => item.classList.remove('active'));
+            
+            // Calculate new index
+            selectedIndex += direction;
+            if (selectedIndex < 0) selectedIndex = items.length - 1;
+            if (selectedIndex >= items.length) selectedIndex = 0;
+            
+            // Add active class
+            if (items[selectedIndex]) {
+                items[selectedIndex].classList.add('active');
+            }
+        }
+
+        function selectSuggestion(suggestion) {
+            const text = suggestion.querySelector('.suggestion-text').textContent;
+            const searchInput = document.getElementById('post-search-autocomplete');
+            
+            // Remove HTML tags from highlighted text
+            const cleanText = text.replace(/<[^>]*>/g, '');
+            searchInput.value = cleanText;
+            
+            hideSuggestions();
+            performMainSearch();
+        }
+
+        function performMainSearch() {
+            const searchInput = document.getElementById('post-search-autocomplete');
+            const query = searchInput.value.trim();
+            
+            if (query.length === 0) return;
+            
+            hideSuggestions();
+            
+            // Show main results
+            const resultsContainer = document.getElementById('main-search-results');
+            const resultsList = document.getElementById('main-results-list');
+            const resultsCount = document.getElementById('main-results-count');
+            
+            resultsContainer.style.display = 'block';
+            resultsList.innerHTML = '<div class="search-loading"><div class="loading-spinner"></div><span>Loading full results...</span></div>';
+            
+            fetch(`${API_BASE}/contentposts/ajax/search?q=${encodeURIComponent(query)}&page_size=10`, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    renderMainResults(data.data);
+                    resultsCount.textContent = data.message;
+                } else {
+                    resultsList.innerHTML = '<div class="no-results-message"><h4>No Results Found</h4><p>Try different search terms.</p></div>';
+                }
+            })
+            .catch(error => {
+                console.error('Search error:', error);
+                resultsList.innerHTML = '<div class="search-error-message"><p>Search failed. Please try again.</p></div>';
+            });
+        }
+
+        function renderMainResults(data) {
+            const resultsList = document.getElementById('main-results-list');
+            
+            if (data.items.length === 0) {
+                resultsList.innerHTML = '<div class="no-results-message"><h4>No Results Found</h4><p>Try different search terms.</p></div>';
+                return;
+            }
+            
+            let html = '';
+            data.items.forEach(item => {
+                html += `
+                    <div class="search-result-item">
+                        ${item.image_url ? `<img src="${item.image_url}" alt="" class="result-image" onerror="this.style.display='none'">` : ''}
+                        <h3 class="result-title">
+                            <a href="${item.url}">${item.title}</a>
+                        </h3>
+                        <div class="result-meta">
+                            <span class="result-date">${item.formatted_date}</span>
+                            ${item.category ? `<span class="result-category">${item.category.name}</span>` : ''}
+                            <span class="result-type">${item.post_type.name}</span>
+                        </div>
+                        <p class="result-excerpt">${item.short_content}</p>
+                        ${item.content_preview !== item.short_content ? `<p class="result-content-preview">${item.content_preview}</p>` : ''}
+                    </div>
+                `;
+            });
+            
+            resultsList.innerHTML = html;
+        }
+
+        function showSuggestions() {
+            document.getElementById('autocomplete-suggestions').style.display = 'block';
+        }
+
+        function hideSuggestions() {
+            document.getElementById('autocomplete-suggestions').style.display = 'none';
+            selectedIndex = -1;
+        }
+
+        function showLoading() {
+            document.getElementById('autocomplete-loading').style.display = 'flex';
+        }
+
+        function hideLoading() {
+            document.getElementById('autocomplete-loading').style.display = 'none';
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            performMainSearch();
+        }
+    </script>
+</body>
+</html>
