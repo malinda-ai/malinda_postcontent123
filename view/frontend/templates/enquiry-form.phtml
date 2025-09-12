@@ -1,0 +1,148 @@
+<?php
+/**
+ * @var $block \Omnyfy\ContentPosts\Block\Post\View
+ * @var $post \Omnyfy\ContentPosts\Model\Post
+ * @var $postType \Omnyfy\ContentPosts\Model\PostType
+ * */
+$post = $block->getPost();
+$postType = $block->getPostType();
+
+?>
+<?php if($post->getData('vendor_id')) : ?>
+<form class="form enquiry-form" id="enquiry-form-post" data-bind="scope: 'enquiry-post'" method="post" novalidate="novalidate">
+	
+    <?php echo $block->getBlockHtml('formkey'); ?>
+    <input type="hidden" name="vendor_id" value="<?php echo $post->getData('vendor_id');?>" />
+    <div class="fieldset">
+		<legend class="legend"><span><?= __('Make An Enquiry')?></span></legend>
+        <div class="field required">
+            <label for="firstname" class="label"><?= __('First Name')?></label>
+            <div class="control">
+                <input placeholder="First Name" type="text" class="input-text validate-alpha" data-validate="{required:true}" data-msg-required="<?= __('Please enter a valid First Name.')?>" id="firstname" name="firstname"> <!--validate-alpha-->
+            </div>
+        </div>
+        <div class="field required">
+            <label for="lastname" class="label"><?= __('Last Name')?></label>
+            <div class="control">
+                <input placeholder="Last Name" type="text" class="validate-alpha" data-validate="{required:true}" data-msg-required="<?= __('Please enter a valid Last Name.')?>" id="lastname" name="lastname"><!--validate-alpha-->
+            </div>
+        </div>
+        <div class="field required">
+            <label for="emailaddress" class="label"><?= __('Email address')?></label>
+            <div class="control">
+                <input placeholder="Email" type="email" data-validate="{required:true, 'validate-email':true}" data-msg-required="<?= __('Please enter a valid email address.')?>" id="emailaddress" name="emailaddress">
+            </div>
+        </div>
+        <div class="field required">
+            <label for="company" class="label"><?= __('Company')?></label>
+            <div class="control">
+                <input placeholder="Company" type="text" data-validate="{required:true}" data-msg-required="<?= __('Please enter a Company.')?>" data-msg-pattern="<?= __('Please enter a valid Company.')?>" id="company" name="company">
+            </div>
+        </div>
+        <div class="field required">
+            <label for="mobilenumber" class="label"><?= __('Mobile number')?></label>
+            <div class="control">
+                <input placeholder="Mobile Number" type="text" data-validate="{required:true}" data-msg-required="<?= __('Please enter a valid phone number.')?>" data-msg-pattern="<?= __('Please enter a valid phone number. For example 01 2345 6789 or 1234 457 890.')?>" id="mobilenumber" name="mobilenumber"><!--validate-length maximum-length-20 -->
+            </div>
+        </div>
+        <div class="field required">
+            <label for="summary" class="label"><?= __('Subject')?></label>
+            <div class="control">
+                <input placeholder="Subject" type="text" data-validate="{required:true}" data-msg-required="<?= __('Please enter a Subject.')?>" data-msg-pattern="<?= __('Please enter a valid Subject.')?>" id="summary" name="summary">
+            </div>
+        </div>
+        <div class="field required">
+            <label for="message" class="label"><?= __('Message')?></label>
+            <div class="control">
+                <textarea placeholder="Message" id="message" name="message" data-validate="{required:true}" data-msg-required="<?= __('Please enter a valid Message.')?>" rows="3"></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="form-group">
+        <div id="message-complete" class="message-complete" style="display:none"></div>
+    </div>
+    <div class="actions">
+        <button class="action primary" type="submit"><?= __('Submit enquiry')?></button>
+    </div>
+</form>
+    <script type="text/x-magento-init">
+    {
+        "*": {
+            "Magento_Ui/js/core/app": {
+                "components": {
+                    "enquiry-post": {
+                        "component": "Omnyfy_Enquiry/js/customer-loggedin"
+                    }
+                }
+            }
+        }
+    }
+    </script>
+    <script>
+        require(
+            ["jquery"],
+            function($) {
+                $(document).ready(function () {
+                    $('.enquiry-form').submit(function (e) {
+                        e.preventDefault();
+                        var firstName = $("input[name='firstname']").val();
+                        var lastName = $("input[name='lastname']").val();
+                        var emailaddress = $("input[name='emailaddress']").val();
+                        var company = $("input[name='company']").val();
+                        var mobilenumber = $("input[name='mobilenumber']").val();
+                        var summary = $("input[name='summary']").val();
+                        var message = $("textarea[name='message']").val();
+                        var vendorId = $("input[name='vendor_id']").val();
+
+                        if (firstName == "" || lastName == "" || emailaddress == "" || mobilenumber == "" || company == "" || message == "" || summary == "")
+                        {
+                            $("#message-complete").show();
+                            $("#message-complete").addClass("error")
+                            $("#message-complete").html("Please fill all the required fields.");							
+                            $("#message-complete").delay(5000).fadeOut("slow");
+                            return false;
+                        }
+
+                        var url = "<?php echo $this->getUrl('enquiry/enquiry/save', ['_secure' => true]); ?>";
+                        jQuery.ajax({
+                            url: url,
+                            type: "POST",
+                            data: {
+                                firstName: firstName,
+                                lastName: lastName,
+                                email: emailaddress,
+                                mobile: mobilenumber,
+                                company: company,
+                                message: message,
+                                summary:summary,
+                                vendorId:vendorId
+                            },
+                            showLoader: true,
+                            cache: false,
+                            success: function (response) {
+                                if (response.success == "true") {
+                                    $("#message-complete").show();
+									$("#message-complete").removeClass("error");
+                                    $("#message-complete").html("Successfully sent the enquiry");
+									$("input[name='firstname']").val('');
+									$("input[name='lastname']").val('');
+									$("input[name='emailaddress']").val('');
+									$("input[name='company']").val('');
+									$("input[name='mobilenumber']").val('');
+									$("input[name='summary']").val('');
+									$("textarea[name='message']").val('');									
+                                } else {
+                                    $("#message-complete").show();
+                                    $("#message-complete").addClass("error")
+                                    $("#message-complete").html("Some things went wrong while save enquiry");
+                                    $("#message-complete").delay(5000).fadeOut("slow");									
+                                }
+                            }
+                        });
+                        $("#message-complete").delay(5000).fadeOut("slow");
+                    });
+                });
+            }
+        );
+    </script>
+<?php endif; ?>

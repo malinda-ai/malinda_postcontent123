@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="admin-2columns-left" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="styles"/>
+    <update handle="editor"/>
+    <head>
+        <link src="Magento_Catalog::js/edit-tree.js"/>
+    </head>
+    <body>
+        <referenceContainer name="left" htmlTag="div">
+            <block class="Omnyfy\ContentPosts\Block\Adminhtml\Category\Tree" name="contentposts_category_tree" template="category/tree.phtml"/>
+        </referenceContainer>
+        <referenceContainer name="content">
+            <uiComponent name="contentposts_category_form"/>
+        </referenceContainer>
+    </body>
+</page>

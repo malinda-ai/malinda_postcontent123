@@ -1,0 +1,61 @@
+<?php
+/** @var $block \Omnyfy\ContentPosts\Block\Post\Filter */
+$parentCategories = $block->getRootCategory();
+$subCategories = $block->getChildCategory();
+
+$originalPathInfo = $block->getRequest()->getOriginalPathInfo();
+$pathInfo = explode('/', ltrim($originalPathInfo, '/'));
+$identifier = $pathInfo[0] ?? false;
+
+$defaultImage = $block->getViewFileUrl('Omnyfy_ContentPosts::images/vendor-default.jpg');
+?>
+<div class="post-category-header">
+	<div class="container">
+		<?php if($block->getPostType()->getData('is_search_enable')): ?>
+			<div class="post-search">
+				<form data-role="search-post-form" action="<?= $block->getOriginalPathInfo() ?>" method="get">
+					<input type="text" name="search" placeholder="<?= __('Search')?>" value="">
+					<button type="submit" title="Search" class="action searchpost primary">
+						<span><?= __('Search')?></span>
+					</button>
+				</form>
+			</div>
+		<?php endif; ?>
+		<div class="post-categories">
+			<div class="categories-container">
+				<div class="wrapper">
+					<?php foreach ($parentCategories as $key => $parentCategory) : ?>
+						<a href="#" class="category-item" data-id="<?= $key ?>" data-iditifer-seo="<?= $parentCategory['identifier_seo'] ?>">
+							<div class="category-image-wrap">
+								<?php if ($parentCategory['category_icon']) : ?>
+									<img src="<?= __($parentCategory['category_icon']) ?>" width="240" height="180">
+								<?php else: ?>
+									<img src="<?= $block->getViewFileUrl('Omnyfy_ContentPosts::images/vendor-default.jpg') ?>" width="240" height="180">
+								<?php endif; ?>
+							</div>
+							<div class="category-item-title"><?= __($parentCategory['title']) ?></div>
+						</a>
+					<?php endforeach; ?>
+				</div>
+			</div>
+			<div class="sub-children-categories">
+				<div class="wrapper" style="display: none">
+					<?php foreach ($subCategories as $key => $subCategory) : ?>
+						<?php foreach ($subCategory as $subId => $subTitle): ?>
+							<a href="#" class="category-item hidden" data-parent-id="<?= $key ?>" >
+								<div class="category-image-wrap">
+									<?php if ($subTitle['category_icon']): ?>
+										<img src="<?=$subTitle['category_icon']?>" width="200" height="150" class="photo-image">
+									<?php else: ?>
+										<img src="<?=$defaultImage?>" width="200" height="150" class="photo-image">
+									<?php endif ?>
+								</div>
+								<div class="category-item-title" data-iditifer-seo="<?= $subTitle['identifier_seo'] ?>" data-id="<?= $subId ?>"><?= __($subTitle['title']) ?></div>
+							</a>
+						<?php endforeach; ?>
+					<?php endforeach; ?>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
