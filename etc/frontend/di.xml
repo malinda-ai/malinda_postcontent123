@@ -1,6 +1,8 @@
 <?xml version="1.0"?>
 
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    
+    <!-- Existing Router Configuration -->
     <type name="Magento\Framework\App\RouterList">
         <arguments>
             <argument name="routerList" xsi:type="array">
@@ -12,4 +14,39 @@
             </argument>
         </arguments>
     </type>
+    
+    <!-- Search Helper Configuration -->
+    <type name="Omnyfy\ContentPosts\Helper\Search">
+        <arguments>
+            <argument name="searchCriteriaBuilder" xsi:type="object">Magento\Framework\Api\SearchCriteriaBuilder</argument>
+            <argument name="sortOrderBuilder" xsi:type="object">Magento\Framework\Api\SortOrderBuilder</argument>
+        </arguments>
+    </type>
+    
+    <!-- Search Result Interface Implementation -->
+    <preference for="Omnyfy\ContentPosts\Api\Data\SearchResultInterface" 
+                type="Omnyfy\ContentPosts\Model\SearchResult" />
+    
+    <!-- Controller Dependencies -->
+    <type name="Omnyfy\ContentPosts\Controller\Ajax\Search">
+        <arguments>
+            <argument name="jsonFactory" xsi:type="object">Magento\Framework\Controller\Result\JsonFactory</argument>
+            <argument name="searchHelper" xsi:type="object">Omnyfy\ContentPosts\Helper\Search</argument>
+        </arguments>
+    </type>
+    
+    <type name="Omnyfy\ContentPosts\Controller\Ajax\Suggestions">
+        <arguments>
+            <argument name="jsonFactory" xsi:type="object">Magento\Framework\Controller\Result\JsonFactory</argument>
+            <argument name="searchHelper" xsi:type="object">Omnyfy\ContentPosts\Helper\Search</argument>
+        </arguments>
+    </type>
+    
+    <type name="Omnyfy\ContentPosts\Controller\Ajax\Filters">
+        <arguments>
+            <argument name="jsonFactory" xsi:type="object">Magento\Framework\Controller\Result\JsonFactory</argument>
+            <argument name="searchHelper" xsi:type="object">Omnyfy\ContentPosts\Helper\Search</argument>
+        </arguments>
+    </type>
+    
 </config>

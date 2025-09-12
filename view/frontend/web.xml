@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Web configuration for ContentPosts frontend assets
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Config/etc/view.xsd">
+    <media>
+        <images module="Omnyfy_ContentPosts">
+            <image id="contentposts_search_icon" type="thumbnail">
+                <width>24</width>
+                <height>24</height>
+            </image>
+            <image id="contentposts_search_result_image" type="small_image">
+                <width>80</width>
+                <height>80</height>
+            </image>
+        </images>
+    </media>
+    <vars module="Omnyfy_ContentPosts">
+        <var name="contentposts_search_enabled">1</var>
+        <var name="contentposts_search_min_length">2</var>
+        <var name="contentposts_search_max_length">255</var>
+        <var name="contentposts_search_delay">300</var>
+        <var name="contentposts_search_results_limit">10</var>
+    </vars>
+</config>

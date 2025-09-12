@@ -121,11 +121,16 @@ $filtersUrl = $this->getUrl('contentposts/ajax/filters');
 <script type="text/x-magento-init">
 {
     ".contentposts-search-container": {
-        "Omnyfy_ContentPosts/js/search": {
+        "omnyfy-contentposts-search": {
             "searchUrl": "<?= $block->escapeJs($ajaxSearchUrl) ?>",
             "suggestionsUrl": "<?= $block->escapeJs($suggestionsUrl) ?>",
             "filtersUrl": "<?= $block->escapeJs($filtersUrl) ?>",
-            "config": <?= json_encode($searchConfig) ?>
+            "config": <?= json_encode($searchConfig) ?>,
+            "validation": {
+                "searchQueryLength": {"min": 2, "max": 255},
+                "enableXssProtection": true,
+                "enableScriptValidation": true
+            }
         }
     }
 }

@@ -38,16 +38,24 @@ Omnyfy/ContentPosts/
 │   └── SearchResultInterface.php  # Search result data interface
 ├── Model/
 │   └── SearchResult.php     # Search result data model
+├── etc/
+│   ├── module.xml           # Module configuration with dependencies
+│   └── frontend/
+│       ├── di.xml           # Dependency injection configuration
+│       └── routes.xml       # Frontend routing configuration
 └── view/frontend/
+    ├── requirejs-config.js  # RequireJS configuration
+    ├── web.xml              # Frontend asset configuration
     ├── layout/
     │   └── default.xml      # Layout configuration
     ├── templates/search/
     │   └── searchbox.phtml  # Search box template
     └── web/
         ├── css/
-        │   └── search.css   # Search styling
+        │   └── search.css   # Search styling with validation styles
         └── js/
-            └── search.js    # AJAX search functionality
+            ├── search.js    # Main AJAX search widget
+            └── search-validation-mixin.js  # Validation mixin
 ```
 
 ## 🛠 Implementation Details
@@ -76,16 +84,25 @@ Omnyfy/ContentPosts/
 - **Event handling** for keyboard navigation and interactions
 - **AJAX communication** with error handling and retries
 - **DOM manipulation** for dynamic result rendering
+- **Input validation** with XSS protection and security checks
+
+#### RequireJS Configuration (`view/frontend/requirejs-config.js`)
+- **Module mapping** for easy widget initialization
+- **Dependency management** with jQuery and validation
+- **Magento-compliant** RequireJS setup
+- **Validation mixin** integration for enhanced security
 
 #### Template (`view/frontend/templates/search/searchbox.phtml`)
 - **Accessible HTML** with proper ARIA labels
 - **Configuration support** via data attributes
 - **Mobile-optimized** structure
+- **RequireJS initialization** with validation options
 
 #### Styling (`view/frontend/web/css/search.css`)
 - **Modern design** with smooth animations
 - **Responsive layout** with mobile-first approach
 - **Accessibility features** with focus indicators
+- **Validation error styling** with smooth transitions
 
 ## 🔧 Configuration
 
@@ -109,7 +126,52 @@ Add to any layout file to include the search box:
 ```xml
 <block class="Magento\Framework\View\Element\Template" 
        name="contentposts.search.box" 
-       template="Omnyfy_ContentPosts::search/searchbox.phtml" />
+       template="Omnyfy_ContentPosts::search/searchbox.phtml">
+    <arguments>
+        <argument name="search_config" xsi:type="array">
+            <item name="enable_ajax" xsi:type="boolean">true</item>
+            <item name="min_search_length" xsi:type="number">2</item>
+            <item name="search_delay" xsi:type="number">300</item>
+            <item name="results_limit" xsi:type="number">10</item>
+            <item name="enable_suggestions" xsi:type="boolean">true</item>
+            <item name="enable_filters" xsi:type="boolean">true</item>
+        </argument>
+    </arguments>
+</block>
+```
+
+### RequireJS Integration
+The search functionality is loaded via RequireJS with proper dependencies:
+
+```javascript
+// Automatic initialization via template
+{
+    ".contentposts-search-container": {
+        "omnyfy-contentposts-search": {
+            "searchUrl": "/contentposts/ajax/search",
+            "suggestionsUrl": "/contentposts/ajax/suggestions", 
+            "filtersUrl": "/contentposts/ajax/filters",
+            "config": {...},
+            "validation": {
+                "searchQueryLength": {"min": 2, "max": 255},
+                "enableXssProtection": true,
+                "enableScriptValidation": true
+            }
+        }
+    }
+}
+```
+
+### Manual JavaScript Initialization
+If needed, you can manually initialize the widget:
+
+```javascript
+require(['jquery', 'omnyfy-contentposts-search'], function($) {
+    $('.contentposts-search-container').contentPostsSearch({
+        searchUrl: '/contentposts/ajax/search',
+        // ... other options
+    });
+});
 ```
 
 ## 📡 API Endpoints

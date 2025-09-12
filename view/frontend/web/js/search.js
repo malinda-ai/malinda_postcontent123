@@ -1,9 +1,12 @@
 /**
  * ContentPosts AJAX Search Widget
+ * RequireJS module for Magento 2 frontend
  */
 define([
     'jquery',
-    'mage/url'
+    'mage/url',
+    'mage/validation',
+    'jquery/ui'
 ], function ($, urlBuilder) {
     'use strict';
 
@@ -19,8 +22,14 @@ define([
                 results_limit: 10,
                 enable_suggestions: true,
                 enable_filters: true
+            },
+            validation: {
+                searchQueryLength: {min: 2, max: 255},
+                enableXssProtection: true,
+                enableScriptValidation: true
             }
         },
+=======
 
         _create: function () {
             this.searchTimeout = null;
@@ -209,6 +218,16 @@ define([
         _performSearch: function () {
             var query = this.searchInput.val().trim();
             
+            // Clear any previous validation errors
+            this._clearValidationErrors();
+            
+            // Validate the search query
+            var validationResult = this._validateSearchQuery(query);
+            if (validationResult !== true) {
+                this._showValidationError(validationResult);
+                return;
+            }
+            
             if (query.length < this.options.config.min_search_length && query.length > 0) {
                 return;
             }
@@ -223,6 +242,97 @@ define([
 
             var params = this._buildSearchParams();
             this._executeSearch(params, false);
+        },
+
+        /**
+         * Validate search input with enhanced security checks
+         * @param {string} query - Search query to validate
+         * @returns {boolean|string} - true if valid, error message if invalid
+         */
+        _validateSearchQuery: function (query) {
+            if (!query) {
+                return true;
+            }
+
+            // Length validation
+            if (query.length < this.options.validation.searchQueryLength.min) {
+                return 'Search query must be at least ' + this.options.validation.searchQueryLength.min + ' characters long.';
+            }
+
+            if (query.length > this.options.validation.searchQueryLength.max) {
+                return 'Search query is too long (maximum ' + this.options.validation.searchQueryLength.max + ' characters).';
+            }
+
+            // XSS protection
+            if (this.options.validation.enableXssProtection) {
+                var xssPatterns = [
+                    /<[^>]*on\w+\s*=/gi,  // on* event handlers
+                    /javascript:/gi,       // javascript: protocol
+                    /vbscript:/gi,        // vbscript: protocol
+                    /data:text\/html/gi   // data: protocol with HTML
+                ];
+                
+                for (var i = 0; i < xssPatterns.length; i++) {
+                    if (xssPatterns[i].test(query)) {
+                        return 'Search query contains potentially unsafe content.';
+                    }
+                }
+            }
+
+            // Script tag validation
+            if (this.options.validation.enableScriptValidation) {
+                var scriptPattern = /<script[\s\S]*?>[\s\S]*?<\/script>/gi;
+                if (scriptPattern.test(query)) {
+                    return 'Invalid search query detected.';
+                }
+            }
+
+            // Basic character validation (allow alphanumeric, spaces, and common punctuation)
+            var allowedPattern = /^[a-zA-Z0-9\s\-_.,!?'"()\[\]{}@#$%&*+=<>|\\/:;~`]*$/;
+            if (!allowedPattern.test(query)) {
+                return 'Search contains invalid characters.';
+            }
+
+            return true;
+        },
+
+        /**
+         * Show validation error message
+         * @param {string} message - Error message to display
+         */
+        _showValidationError: function (message) {
+            // Remove any existing error messages
+            this.element.find('.search-validation-error').remove();
+            
+            // Create error message element
+            var errorEl = $('<div class="search-validation-error">')
+                .text(message)
+                .css({
+                    'color': '#e74c3c',
+                    'font-size': '14px',
+                    'margin-top': '8px',
+                    'padding': '8px 12px',
+                    'background-color': '#ffeaa7',
+                    'border': '1px solid #fdcb6e',
+                    'border-radius': '4px'
+                });
+            
+            // Insert error message after search input
+            this.searchInput.closest('.search-input-wrapper').after(errorEl);
+            
+            // Auto-remove error message after 5 seconds
+            setTimeout(function() {
+                errorEl.fadeOut(300, function() {
+                    $(this).remove();
+                });
+            }, 5000);
+        },
+
+        /**
+         * Clear validation error messages
+         */
+        _clearValidationErrors: function () {
+            this.element.find('.search-validation-error').remove();
         },
 
         _loadMore: function () {
