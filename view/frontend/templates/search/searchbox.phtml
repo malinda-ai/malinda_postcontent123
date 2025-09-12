@@ -1,0 +1,132 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ */
+$searchConfig = $block->getSearchConfig() ?: [];
+$ajaxSearchUrl = $this->getUrl('contentposts/ajax/search');
+$suggestionsUrl = $this->getUrl('contentposts/ajax/suggestions');
+$filtersUrl = $this->getUrl('contentposts/ajax/filters');
+?>
+
+<div class="contentposts-search-container" 
+     data-search-url="<?= $block->escapeHtmlAttr($ajaxSearchUrl) ?>"
+     data-suggestions-url="<?= $block->escapeHtmlAttr($suggestionsUrl) ?>"
+     data-filters-url="<?= $block->escapeHtmlAttr($filtersUrl) ?>"
+     data-config="<?= $block->escapeHtmlAttr(json_encode($searchConfig)) ?>">
+     
+    <div class="search-wrapper">
+        <!-- Main Search Input -->
+        <div class="search-input-wrapper">
+            <input type="text" 
+                   id="contentposts-search-input"
+                   class="search-input"
+                   placeholder="<?= $block->escapeHtmlAttr(__('Search posts...')) ?>"
+                   autocomplete="off"
+                   aria-label="<?= $block->escapeHtmlAttr(__('Search posts')) ?>"
+                   maxlength="255">
+            
+            <button type="button" 
+                    class="search-button" 
+                    id="contentposts-search-button"
+                    aria-label="<?= $block->escapeHtmlAttr(__('Search')) ?>">
+                <span class="search-icon">🔍</span>
+            </button>
+            
+            <button type="button" 
+                    class="clear-search-button" 
+                    id="contentposts-clear-search"
+                    aria-label="<?= $block->escapeHtmlAttr(__('Clear search')) ?>"
+                    style="display: none;">
+                <span class="clear-icon">✕</span>
+            </button>
+        </div>
+
+        <!-- Search Filters -->
+        <div class="search-filters" id="contentposts-search-filters" style="display: none;">
+            <div class="filter-group">
+                <label for="search-category-filter"><?= $block->escapeHtml(__('Category:')) ?></label>
+                <select id="search-category-filter" class="filter-select">
+                    <option value=""><?= $block->escapeHtml(__('All Categories')) ?></option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="search-type-filter"><?= $block->escapeHtml(__('Post Type:')) ?></label>
+                <select id="search-type-filter" class="filter-select">
+                    <option value=""><?= $block->escapeHtml(__('All Types')) ?></option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="search-sort-filter"><?= $block->escapeHtml(__('Sort:')) ?></label>
+                <select id="search-sort-filter" class="filter-select">
+                    <option value="relevance"><?= $block->escapeHtml(__('Relevance')) ?></option>
+                    <option value="date_desc"><?= $block->escapeHtml(__('Newest First')) ?></option>
+                    <option value="date_asc"><?= $block->escapeHtml(__('Oldest First')) ?></option>
+                    <option value="title_asc"><?= $block->escapeHtml(__('Title A-Z')) ?></option>
+                    <option value="title_desc"><?= $block->escapeHtml(__('Title Z-A')) ?></option>
+                </select>
+            </div>
+            
+            <button type="button" class="toggle-filters-button" id="contentposts-toggle-filters">
+                <?= $block->escapeHtml(__('Hide Filters')) ?>
+            </button>
+        </div>
+
+        <!-- Search Suggestions -->
+        <div class="search-suggestions" id="contentposts-search-suggestions" style="display: none;">
+            <ul class="suggestions-list" id="contentposts-suggestions-list">
+                <!-- Suggestions will be populated via JavaScript -->
+            </ul>
+        </div>
+
+        <!-- Search Results -->
+        <div class="search-results-container" id="contentposts-search-results" style="display: none;">
+            <div class="search-results-header">
+                <h3 class="results-title" id="search-results-title"><?= $block->escapeHtml(__('Search Results')) ?></h3>
+                <span class="results-count" id="search-results-count"></span>
+                <button type="button" class="toggle-filters-button" id="contentposts-show-filters">
+                    <?= $block->escapeHtml(__('Show Filters')) ?>
+                </button>
+            </div>
+            
+            <div class="search-results-content">
+                <div class="search-loading" id="search-loading" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <span class="loading-text"><?= $block->escapeHtml(__('Searching...')) ?></span>
+                </div>
+                
+                <div class="search-results-list" id="search-results-list">
+                    <!-- Search results will be populated via JavaScript -->
+                </div>
+                
+                <div class="search-pagination" id="search-pagination" style="display: none;">
+                    <button type="button" class="load-more-button" id="search-load-more">
+                        <?= $block->escapeHtml(__('Load More Results')) ?>
+                    </button>
+                </div>
+                
+                <div class="no-results-message" id="no-results-message" style="display: none;">
+                    <h4><?= $block->escapeHtml(__('No Results Found')) ?></h4>
+                    <p><?= $block->escapeHtml(__('Try adjusting your search terms or filters.')) ?></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Search Overlay (for mobile) -->
+    <div class="search-overlay" id="contentposts-search-overlay" style="display: none;"></div>
+</div>
+
+<script type="text/x-magento-init">
+{
+    ".contentposts-search-container": {
+        "Omnyfy_ContentPosts/js/search": {
+            "searchUrl": "<?= $block->escapeJs($ajaxSearchUrl) ?>",
+            "suggestionsUrl": "<?= $block->escapeJs($suggestionsUrl) ?>",
+            "filtersUrl": "<?= $block->escapeJs($filtersUrl) ?>",
+            "config": <?= json_encode($searchConfig) ?>
+        }
+    }
+}
+</script>

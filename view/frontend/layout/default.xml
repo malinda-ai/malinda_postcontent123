@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Omnyfy_ContentPosts::css/search.css"/>
+    </head>
+    <body>
+        <referenceContainer name="header.container">
+            <block class="Magento\Framework\View\Element\Template" 
+                   name="contentposts.search.box" 
+                   template="Omnyfy_ContentPosts::search/searchbox.phtml"
+                   before="-">
+                <arguments>
+                    <argument name="search_config" xsi:type="array">
+                        <item name="enable_ajax" xsi:type="boolean">true</item>
+                        <item name="min_search_length" xsi:type="number">2</item>
+                        <item name="search_delay" xsi:type="number">300</item>
+                        <item name="results_limit" xsi:type="number">10</item>
+                        <item name="enable_suggestions" xsi:type="boolean">true</item>
+                        <item name="enable_filters" xsi:type="boolean">true</item>
+                    </argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>
