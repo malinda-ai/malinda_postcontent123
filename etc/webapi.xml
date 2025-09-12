@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    
+    <!-- Real-time Search API -->
+    <route url="/V1/contentposts/search" method="GET">
+        <service class="Omnyfy\ContentPosts\Api\SearchInterface" method="search"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+    <!-- Search Suggestions API -->
+    <route url="/V1/contentposts/search/suggestions" method="GET">
+        <service class="Omnyfy\ContentPosts\Api\SearchInterface" method="getSuggestions"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+    <!-- Popular Search Terms API -->
+    <route url="/V1/contentposts/search/popular" method="GET">
+        <service class="Omnyfy\ContentPosts\Api\SearchInterface" method="getPopularSearchTerms"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+    <!-- Recent Searches API -->
+    <route url="/V1/contentposts/search/recent/:sessionId" method="GET">
+        <service class="Omnyfy\ContentPosts\Api\SearchInterface" method="getRecentSearches"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+    <!-- Save Search Query API -->
+    <route url="/V1/contentposts/search/save" method="POST">
+        <service class="Omnyfy\ContentPosts\Api\SearchInterface" method="saveSearchQuery"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+</config>
