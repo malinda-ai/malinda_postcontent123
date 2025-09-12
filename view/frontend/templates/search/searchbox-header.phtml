@@ -1,0 +1,94 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ */
+$searchConfig = $block->getSearchConfig() ?: [];
+$ajaxSearchUrl = $this->getUrl('contentposts/ajax/search');
+$suggestionsUrl = $this->getUrl('contentposts/ajax/suggestions');
+$filtersUrl = $this->getUrl('contentposts/ajax/filters');
+?>
+
+<div class="contentposts-search-header" 
+     data-search-url="<?= $block->escapeHtmlAttr($ajaxSearchUrl) ?>"
+     data-suggestions-url="<?= $block->escapeHtmlAttr($suggestionsUrl) ?>"
+     data-filters-url="<?= $block->escapeHtmlAttr($filtersUrl) ?>"
+     data-config="<?= $block->escapeHtmlAttr(json_encode($searchConfig)) ?>">
+     
+    <div class="search-wrapper-header">
+        <!-- Compact Search Input for Header -->
+        <div class="search-input-wrapper-header">
+            <input type="text" 
+                   id="contentposts-search-input-header"
+                   class="search-input-header"
+                   placeholder="<?= $block->escapeHtmlAttr(__('Search posts...')) ?>"
+                   autocomplete="off"
+                   aria-label="<?= $block->escapeHtmlAttr(__('Search posts')) ?>"
+                   maxlength="255">
+            
+            <button type="button" 
+                    class="search-button-header" 
+                    id="contentposts-search-button-header"
+                    aria-label="<?= $block->escapeHtmlAttr(__('Search')) ?>">
+                <span class="search-icon">🔍</span>
+            </button>
+            
+            <button type="button" 
+                    class="clear-search-button-header" 
+                    id="contentposts-clear-search-header"
+                    aria-label="<?= $block->escapeHtmlAttr(__('Clear search')) ?>"
+                    style="display: none;">
+                <span class="clear-icon">✕</span>
+            </button>
+        </div>
+
+        <!-- Search Suggestions for Header -->
+        <div class="search-suggestions-header" id="contentposts-search-suggestions-header" style="display: none;">
+            <ul class="suggestions-list-header" id="contentposts-suggestions-list-header">
+                <!-- Suggestions will be populated via JavaScript -->
+            </ul>
+        </div>
+
+        <!-- Quick Search Results for Header -->
+        <div class="search-results-container-header" id="contentposts-search-results-header" style="display: none;">
+            <div class="search-results-header-compact">
+                <span class="results-count-header" id="search-results-count-header"></span>
+                <button type="button" class="view-all-results-button" id="contentposts-view-all">
+                    <?= $block->escapeHtml(__('View All Results')) ?>
+                </button>
+            </div>
+            
+            <div class="search-results-content-header">
+                <div class="search-loading-header" id="search-loading-header" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <span class="loading-text"><?= $block->escapeHtml(__('Searching...')) ?></span>
+                </div>
+                
+                <div class="search-results-list-header" id="search-results-list-header">
+                    <!-- Search results will be populated via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Search Overlay for Header -->
+    <div class="search-overlay-header" id="contentposts-search-overlay-header" style="display: none;"></div>
+</div>
+
+<script type="text/x-magento-init">
+{
+    ".contentposts-search-header": {
+        "omnyfy-contentposts-search": {
+            "searchUrl": "<?= $block->escapeJs($ajaxSearchUrl) ?>",
+            "suggestionsUrl": "<?= $block->escapeJs($suggestionsUrl) ?>",
+            "filtersUrl": "<?= $block->escapeJs($filtersUrl) ?>",
+            "config": <?= json_encode($searchConfig) ?>,
+            "validation": {
+                "searchQueryLength": {"min": 2, "max": 255},
+                "enableXssProtection": true,
+                "enableScriptValidation": true
+            },
+            "mode": "header"
+        }
+    }
+}
+</script>

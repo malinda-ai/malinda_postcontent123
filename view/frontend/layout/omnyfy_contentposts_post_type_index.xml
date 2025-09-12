@@ -2,10 +2,29 @@
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="2columns-left" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <head>
         <script src="Omnyfy_ContentPosts::js/custom-category.js"/>
+        <css src="Omnyfy_ContentPosts::css/search.css"/>
     </head>
     <body>
         <referenceContainer name="page.top">            
             <block class="Omnyfy\ContentPosts\Block\Post\Filter" name="post.category.breadcrumbs" template="Omnyfy_ContentPosts::category-breadcrumbs.phtml" before="-"/>
+			
+            <!-- Add compact search box to header -->
+            <block class="Magento\Framework\View\Element\Template" 
+                   name="contentposts.search.box.header" 
+                   template="Omnyfy_ContentPosts::search/searchbox-header.phtml"
+                   after="post.category.breadcrumbs">
+                <arguments>
+                    <argument name="search_config" xsi:type="array">
+                        <item name="enable_ajax" xsi:type="boolean">true</item>
+                        <item name="min_search_length" xsi:type="number">2</item>
+                        <item name="search_delay" xsi:type="number">300</item>
+                        <item name="results_limit" xsi:type="number">5</item>
+                        <item name="enable_suggestions" xsi:type="boolean">true</item>
+                        <item name="enable_filters" xsi:type="boolean">false</item>
+                        <item name="header_mode" xsi:type="boolean">true</item>
+                    </argument>
+                </arguments>
+            </block>
 			
 			<block class="Omnyfy\ContentPosts\Block\Post\Filter" name="post.category.header" template="Omnyfy_ContentPosts::category-header.phtml" after="-"/>
         </referenceContainer>
@@ -13,6 +32,24 @@
             <block class="Omnyfy\ContentPosts\Block\Post\Type\View" name="post.category" cacheable="false" template="Omnyfy_ContentPosts::post-category.phtml"/>
         </referenceContainer>
 		<referenceContainer name="sidebar.main">
+            <!-- Add search box to sidebar before filters -->
+            <block class="Magento\Framework\View\Element\Template" 
+                   name="contentposts.search.box.sidebar" 
+                   template="Omnyfy_ContentPosts::search/searchbox.phtml"
+                   before="post.category.filter">
+                <arguments>
+                    <argument name="search_config" xsi:type="array">
+                        <item name="enable_ajax" xsi:type="boolean">true</item>
+                        <item name="min_search_length" xsi:type="number">2</item>
+                        <item name="search_delay" xsi:type="number">300</item>
+                        <item name="results_limit" xsi:type="number">10</item>
+                        <item name="enable_suggestions" xsi:type="boolean">true</item>
+                        <item name="enable_filters" xsi:type="boolean">false</item>
+                        <item name="sidebar_mode" xsi:type="boolean">true</item>
+                    </argument>
+                </arguments>
+            </block>
+            
 			<block class="Omnyfy\ContentPosts\Block\Post\Filter" name="post.category.filter" template="Omnyfy_ContentPosts::post-filter.phtml"/>
 		</referenceContainer>
 		<move element="page.main.title" destination="page.top" after="post.category.breadcrumbs" />

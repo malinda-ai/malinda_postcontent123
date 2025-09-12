@@ -27,7 +27,8 @@ define([
                 searchQueryLength: {min: 2, max: 255},
                 enableXssProtection: true,
                 enableScriptValidation: true
-            }
+            },
+            mode: 'default' // 'default', 'header', 'sidebar'
         },
 =======
 
@@ -45,27 +46,41 @@ define([
         },
 
         _initElements: function () {
-            this.searchInput = this.element.find('#contentposts-search-input');
-            this.searchButton = this.element.find('#contentposts-search-button');
-            this.clearButton = this.element.find('#contentposts-clear-search');
-            this.filtersContainer = this.element.find('#contentposts-search-filters');
-            this.showFiltersButton = this.element.find('#contentposts-show-filters');
-            this.toggleFiltersButton = this.element.find('#contentposts-toggle-filters');
-            this.suggestionsContainer = this.element.find('#contentposts-search-suggestions');
-            this.suggestionsList = this.element.find('#contentposts-suggestions-list');
-            this.resultsContainer = this.element.find('#contentposts-search-results');
-            this.resultsList = this.element.find('#search-results-list');
-            this.resultsCount = this.element.find('#search-results-count');
-            this.loadingIndicator = this.element.find('#search-loading');
-            this.loadMoreButton = this.element.find('#search-load-more');
-            this.noResultsMessage = this.element.find('#no-results-message');
-            this.pagination = this.element.find('#search-pagination');
-            this.overlay = this.element.find('#contentposts-search-overlay');
+            // Detect mode based on container class
+            this.isHeaderMode = this.element.hasClass('contentposts-search-header');
+            this.isSidebarMode = this.element.closest('.sidebar').length > 0;
+            
+            // Set element selectors based on mode
+            var suffix = this.isHeaderMode ? '-header' : '';
+            
+            this.searchInput = this.element.find('#contentposts-search-input' + suffix);
+            this.searchButton = this.element.find('#contentposts-search-button' + suffix);
+            this.clearButton = this.element.find('#contentposts-clear-search' + suffix);
+            this.suggestionsContainer = this.element.find('#contentposts-search-suggestions' + suffix);
+            this.suggestionsList = this.element.find('#contentposts-suggestions-list' + suffix);
+            this.resultsContainer = this.element.find('#contentposts-search-results' + suffix);
+            this.resultsList = this.element.find('#search-results-list' + suffix);
+            this.resultsCount = this.element.find('#search-results-count' + suffix);
+            this.loadingIndicator = this.element.find('#search-loading' + suffix);
+            this.overlay = this.element.find('#contentposts-search-overlay' + suffix);
 
-            // Filter elements
-            this.categoryFilter = this.element.find('#search-category-filter');
-            this.typeFilter = this.element.find('#search-type-filter');
-            this.sortFilter = this.element.find('#search-sort-filter');
+            // Elements that may not exist in header mode
+            if (!this.isHeaderMode) {
+                this.filtersContainer = this.element.find('#contentposts-search-filters');
+                this.showFiltersButton = this.element.find('#contentposts-show-filters');
+                this.toggleFiltersButton = this.element.find('#contentposts-toggle-filters');
+                this.loadMoreButton = this.element.find('#search-load-more');
+                this.noResultsMessage = this.element.find('#no-results-message');
+                this.pagination = this.element.find('#search-pagination');
+                
+                // Filter elements
+                this.categoryFilter = this.element.find('#search-category-filter');
+                this.typeFilter = this.element.find('#search-type-filter');
+                this.sortFilter = this.element.find('#search-sort-filter');
+            } else {
+                // Header mode specific elements
+                this.viewAllButton = this.element.find('#contentposts-view-all');
+            }
         },
 
         _bindEvents: function () {
@@ -80,9 +95,14 @@ define([
             // Button events
             this.searchButton.on('click', $.proxy(this._performSearch, this));
             this.clearButton.on('click', $.proxy(this._clearSearch, this));
-            this.showFiltersButton.on('click', $.proxy(this._showFilters, this));
-            this.toggleFiltersButton.on('click', $.proxy(this._hideFilters, this));
-            this.loadMoreButton.on('click', $.proxy(this._loadMore, this));
+            
+            if (!this.isHeaderMode) {
+                this.showFiltersButton.on('click', $.proxy(this._showFilters, this));
+                this.toggleFiltersButton.on('click', $.proxy(this._hideFilters, this));
+                this.loadMoreButton.on('click', $.proxy(this._loadMore, this));
+            } else {
+                this.viewAllButton.on('click', $.proxy(this._viewAllResults, this));
+            }
 
             // Filter events
             this.categoryFilter.on('change', $.proxy(this._onFilterChange, this));
@@ -430,10 +450,11 @@ define([
         },
 
         _buildResultHtml: function (item) {
-            var html = '<div class="search-result-item" data-post-id="' + item.id + '">';
+            var itemClass = this.isHeaderMode ? 'search-result-item-header' : 'search-result-item';
+            var html = '<div class="' + itemClass + '" data-post-id="' + item.id + '">';
             
-            // Image
-            if (item.image_url) {
+            // Image (only for non-header mode)
+            if (!this.isHeaderMode && item.image_url) {
                 html += '<img src="' + item.image_url + '" alt="" class="result-image" onerror="this.style.display=\'none\'">';
             }
             
@@ -442,31 +463,40 @@ define([
             html += '<a href="' + item.url + '">' + item.title + '</a>';
             html += '</h3>';
             
-            // Meta information
-            html += '<div class="result-meta">';
-            if (item.formatted_date) {
-                html += '<span class="result-date">' + item.formatted_date + '</span>';
+            // Meta information (only for non-header mode)
+            if (!this.isHeaderMode) {
+                html += '<div class="result-meta">';
+                if (item.formatted_date) {
+                    html += '<span class="result-date">' + item.formatted_date + '</span>';
+                }
+                if (item.category && item.category.name) {
+                    html += '<span class="result-category">' + item.category.name + '</span>';
+                }
+                if (item.post_type && item.post_type.name) {
+                    html += '<span class="result-type">' + item.post_type.name + '</span>';
+                }
+                html += '</div>';
             }
-            if (item.category && item.category.name) {
-                html += '<span class="result-category">' + item.category.name + '</span>';
-            }
-            if (item.post_type && item.post_type.name) {
-                html += '<span class="result-type">' + item.post_type.name + '</span>';
-            }
-            html += '</div>';
             
             // Excerpt
             if (item.short_content) {
                 html += '<p class="result-excerpt">' + item.short_content + '</p>';
             }
             
-            // Content preview
-            if (item.content_preview && item.content_preview !== item.short_content) {
+            // Content preview (only for non-header mode)
+            if (!this.isHeaderMode && item.content_preview && item.content_preview !== item.short_content) {
                 html += '<p class="result-content-preview">' + item.content_preview + '</p>';
             }
             
             html += '</div>';
             return html;
+        },
+
+        _viewAllResults: function () {
+            // Navigate to full search results page
+            var query = this.currentQuery;
+            var url = window.location.origin + window.location.pathname + '?search=' + encodeURIComponent(query);
+            window.location.href = url;
         },
 
         _updateResultsCount: function (count, message) {
