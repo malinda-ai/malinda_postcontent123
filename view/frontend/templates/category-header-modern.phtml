@@ -1,0 +1,517 @@
+<?php
+/** @var $block \Omnyfy\ContentPosts\Block\Post\Filter */
+$parentCategories = $block->getRootCategory();
+$subCategories = $block->getChildCategory();
+
+$originalPathInfo = $block->getRequest()->getOriginalPathInfo();
+$pathInfo = explode('/', ltrim($originalPathInfo, '/'));
+$identifier = $pathInfo[0] ?? false;
+
+$defaultImage = $block->getViewFileUrl('Omnyfy_ContentPosts::images/vendor-default.jpg');
+$currentSearchQuery = $block->getRequest()->getParam('search', '');
+?>
+<header class="cp-post-category-header cp-bg-white cp-shadow-sm">
+	<div class="cp-container cp-py-8">
+		<?php if($block->getPostType()->getData('is_search_enable')): ?>
+			<div class="cp-post-search cp-mb-8">
+				<div class="cp-max-w-2xl cp-mx-auto">
+					<form data-role="search-post-form" 
+					      action="<?= $block->getOriginalPathInfo() ?>" 
+					      method="get"
+					      class="cp-modern-search-form"
+					      id="post-search-form">
+						
+						<div class="cp-relative cp-group">
+							<!-- Search Input -->
+							<input type="text" 
+							       name="search" 
+							       id="post-search-input"
+							       placeholder="<?= __('Search posts, categories, topics...')?>" 
+							       value="<?= $block->escapeHtml($currentSearchQuery) ?>"
+							       class="cp-input cp-w-full cp-pl-12 cp-pr-24 cp-py-4 cp-text-lg cp-rounded-xl cp-border-2 cp-border-gray-300 
+							              focus:cp-border-primary focus:cp-ring-4 focus:cp-ring-primary focus:cp-ring-opacity-20 
+							              cp-transition-all cp-duration-300 cp-shadow-sm hover:cp-shadow-md
+							              placeholder:cp-text-gray-400"
+							       autocomplete="off"
+							       autocapitalize="off"
+							       spellcheck="false"
+							       aria-label="<?= __('Search posts') ?>"
+							       aria-describedby="search-help"
+							       role="searchbox">
+							
+							<!-- Search Icon -->
+							<div class="cp-absolute cp-inset-y-0 cp-left-0 cp-flex cp-items-center cp-pl-4 cp-pointer-events-none">
+								<svg class="cp-w-6 cp-h-6 cp-text-gray-400 cp-transition-colors group-focus-within:cp-text-primary" 
+								     fill="none" 
+								     stroke="currentColor" 
+								     viewBox="0 0 24 24"
+								     aria-hidden="true">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+								</svg>
+							</div>
+							
+							<!-- Clear Button (shows when there's text) -->
+							<button type="button" 
+							        class="cp-absolute cp-inset-y-0 cp-right-16 cp-flex cp-items-center cp-pr-2 cp-text-gray-400 
+							               hover:cp-text-gray-600 cp-transition-colors <?= empty($currentSearchQuery) ? 'cp-hidden' : '' ?>"
+							        id="clear-search"
+							        aria-label="<?= __('Clear search') ?>"
+							        title="<?= __('Clear search') ?>">
+								<svg class="cp-w-5 cp-h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+								</svg>
+							</button>
+							
+							<!-- Search Button -->
+							<button type="submit" 
+							        title="<?= __('Search posts') ?>" 
+							        class="cp-absolute cp-inset-y-0 cp-right-0 cp-flex cp-items-center cp-justify-center 
+							               cp-w-16 cp-bg-primary cp-text-white cp-rounded-r-xl cp-transition-all cp-duration-300
+							               hover:cp-bg-primary-hover focus:cp-bg-primary-hover focus:cp-outline-none focus:cp-ring-4 
+							               focus:cp-ring-primary focus:cp-ring-opacity-50 cp-shadow-lg hover:cp-shadow-xl"
+							        aria-label="<?= __('Submit search') ?>">
+								<svg class="cp-w-5 cp-h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+								</svg>
+								<span class="cp-sr-only"><?= __('Search') ?></span>
+							</button>
+							
+							<!-- Loading Spinner (hidden by default) -->
+							<div class="cp-absolute cp-inset-y-0 cp-right-0 cp-flex cp-items-center cp-justify-center cp-w-16 cp-hidden" id="search-loading">
+								<svg class="cp-animate-spin cp-w-5 cp-h-5 cp-text-primary" fill="none" viewBox="0 0 24 24">
+									<circle class="cp-opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+									<path class="cp-opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 0 1 4 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+								</svg>
+							</div>
+						</div>
+						
+						<!-- Search Suggestions Dropdown -->
+						<div class="cp-absolute cp-top-full cp-left-0 cp-right-0 cp-bg-white cp-border cp-border-gray-200 
+						            cp-rounded-b-xl cp-shadow-xl cp-z-50 cp-hidden cp-max-h-96 cp-overflow-y-auto" 
+						     id="search-suggestions"
+						     role="listbox"
+						     aria-label="<?= __('Search suggestions') ?>">
+							<!-- Suggestions will be populated via JavaScript -->
+						</div>
+						
+						<!-- Search Help Text -->
+						<p class="cp-text-sm cp-text-gray-500 cp-mt-3 cp-text-center" id="search-help">
+							<?= __('Search across posts, categories, and topics. Use quotes for exact phrases.') ?>
+						</p>
+						
+						<!-- Recent/Popular Searches (if available) -->
+						<?php if ($block->hasRecentSearches()): ?>
+							<div class="cp-mt-4 cp-text-center">
+								<p class="cp-text-xs cp-text-gray-400 cp-mb-2"><?= __('Recent searches:') ?></p>
+								<div class="cp-flex cp-flex-wrap cp-justify-center cp-gap-2">
+									<?php foreach ($block->getRecentSearches() as $recentSearch): ?>
+										<button type="button" 
+										        class="cp-badge cp-badge-gray cp-text-xs cp-cursor-pointer hover:cp-badge-primary 
+										               cp-transition-colors recent-search-btn"
+										        data-search="<?= $block->escapeHtml($recentSearch) ?>">
+											<?= $block->escapeHtml($recentSearch) ?>
+										</button>
+									<?php endforeach ?>
+								</div>
+							</div>
+						<?php endif ?>
+					</form>
+				</div>
+				
+				<!-- Search Results Summary (shown after search) -->
+				<?php if (!empty($currentSearchQuery)): ?>
+					<div class="cp-search-results-summary cp-mt-4 cp-text-center">
+						<div class="cp-inline-flex cp-items-center cp-bg-blue-50 cp-text-blue-800 cp-px-4 cp-py-2 cp-rounded-full cp-text-sm">
+							<svg class="cp-w-4 cp-h-4 cp-mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+							</svg>
+							<?= __('Searching for: "%1"', $block->escapeHtml($currentSearchQuery)) ?>
+							<a href="<?= $block->getClearSearchUrl() ?>" 
+							   class="cp-ml-3 cp-text-blue-600 hover:cp-text-blue-800 cp-font-medium"
+							   title="<?= __('Clear search') ?>">
+								<svg class="cp-w-4 cp-h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+								</svg>
+							</a>
+						</div>
+					</div>
+				<?php endif ?>
+			</div>
+		<?php endif; ?>
+		
+		<!-- Enhanced Categories Section -->
+		<div class="cp-post-categories">
+			<!-- Parent Categories -->
+			<div class="cp-categories-container cp-mb-6">
+				<div class="cp-flex cp-justify-center cp-overflow-x-auto cp-pb-4">
+					<div class="cp-flex cp-space-x-4 cp-min-w-max">
+						<?php foreach ($parentCategories as $key => $parentCategory) : ?>
+							<a href="#" 
+							   class="cp-category-item cp-group" 
+							   data-id="<?= $key ?>" 
+							   data-identifier-seo="<?= $parentCategory['identifier_seo'] ?>"
+							   role="button"
+							   tabindex="0"
+							   aria-label="<?= __('View %1 category', $parentCategory['title']) ?>">
+								
+								<div class="cp-category-image-wrap cp-w-20 cp-h-20 cp-rounded-full cp-overflow-hidden cp-mb-3 
+								            cp-border-4 cp-border-transparent group-hover:cp-border-primary cp-transition-all
+								            cp-shadow-md group-hover:cp-shadow-lg cp-transform group-hover:cp-scale-105">
+									<?php if ($parentCategory['category_icon']) : ?>
+										<img src="<?= __($parentCategory['category_icon']) ?>" 
+										     alt="<?= __($parentCategory['title']) ?>"
+										     class="cp-w-full cp-h-full cp-object-cover"
+										     loading="lazy">
+									<?php else: ?>
+										<img src="https://placehold.co/80x80?text=<?= urlencode($parentCategory['title']) ?>" 
+										     alt="<?= __($parentCategory['title']) ?>"
+										     class="cp-w-full cp-h-full cp-object-cover"
+										     loading="lazy">
+									<?php endif; ?>
+								</div>
+								
+								<div class="cp-category-item-title cp-text-sm cp-font-medium cp-text-gray-700 
+								           group-hover:cp-text-primary cp-transition-colors cp-text-center cp-max-w-[100px] cp-truncate">
+									<?= __($parentCategory['title']) ?>
+								</div>
+							</a>
+						<?php endforeach; ?>
+					</div>
+				</div>
+			</div>
+			
+			<!-- Sub Categories (Hidden by default) -->
+			<div class="cp-sub-children-categories">
+				<div class="cp-wrapper cp-hidden" id="sub-categories-container">
+					<div class="cp-flex cp-justify-center cp-overflow-x-auto cp-pb-4">
+						<div class="cp-flex cp-space-x-3 cp-min-w-max">
+							<?php foreach ($subCategories as $key => $subCategory) : ?>
+								<?php foreach ($subCategory as $subId => $subTitle): ?>
+									<a href="#" 
+									   class="cp-category-item cp-sub-category cp-group cp-hidden" 
+									   data-parent-id="<?= $key ?>" 
+									   data-id="<?= $subId ?>"
+									   data-identifier-seo="<?= $subTitle['identifier_seo'] ?>"
+									   role="button"
+									   tabindex="0"
+									   aria-label="<?= __('View %1 subcategory', $subTitle['title']) ?>">
+										
+										<div class="cp-category-image-wrap cp-w-16 cp-h-16 cp-rounded-lg cp-overflow-hidden cp-mb-2
+										            cp-border-2 cp-border-transparent group-hover:cp-border-primary cp-transition-all
+										            cp-shadow-sm group-hover:cp-shadow-md">
+											<?php if ($subTitle['category_icon']): ?>
+												<img src="<?=$subTitle['category_icon']?>" 
+												     alt="<?= __($subTitle['title']) ?>"
+												     class="cp-w-full cp-h-full cp-object-cover"
+												     loading="lazy">
+											<?php else: ?>
+												<img src="https://placehold.co/64x64?text=<?= urlencode($subTitle['title']) ?>" 
+												     alt="<?= __($subTitle['title']) ?>"
+												     class="cp-w-full cp-h-full cp-object-cover"
+												     loading="lazy">
+											<?php endif ?>
+										</div>
+										
+										<div class="cp-category-item-title cp-text-xs cp-font-medium cp-text-gray-600 
+										           group-hover:cp-text-primary cp-transition-colors cp-text-center cp-max-w-[80px] cp-truncate">
+											<?= __($subTitle['title']) ?>
+										</div>
+									</a>
+								<?php endforeach; ?>
+							<?php endforeach; ?>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</header>
+
+<style>
+/* Enhanced Search Animations */
+.cp-modern-search-form {
+    position: relative;
+}
+
+.cp-modern-search-form input:focus + .cp-absolute svg {
+    color: var(--cp-primary);
+}
+
+/* Search Suggestions Styling */
+#search-suggestions {
+    animation: slideDown 0.2s ease-out;
+}
+
+#search-suggestions:empty {
+    display: none !important;
+}
+
+.cp-search-suggestion {
+    @apply cp-px-4 cp-py-3 cp-text-sm cp-cursor-pointer cp-border-b cp-border-gray-100 hover:cp-bg-gray-50 cp-transition-colors;
+}
+
+.cp-search-suggestion:last-child {
+    @apply cp-border-b-0;
+}
+
+.cp-search-suggestion.cp-highlighted {
+    @apply cp-bg-blue-50 cp-text-blue-900;
+}
+
+/* Category Item Enhancements */
+.cp-category-item {
+    @apply cp-flex cp-flex-col cp-items-center cp-p-3 cp-rounded-lg cp-transition-all cp-duration-300 cp-cursor-pointer;
+    min-width: 100px;
+}
+
+.cp-category-item:hover {
+    transform: translateY(-2px);
+}
+
+.cp-category-item.cp-active {
+    @apply cp-bg-primary cp-text-white;
+}
+
+.cp-category-item.cp-active .cp-category-image-wrap {
+    @apply cp-border-white;
+}
+
+/* Loading Animation */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Screen Reader Only */
+.cp-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+    .cp-post-search input {
+        font-size: 16px; /* Prevent zoom on iOS */
+    }
+    
+    .cp-categories-container {
+        padding: 0 1rem;
+    }
+    
+    .cp-category-item {
+        min-width: 80px;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchForm = document.getElementById('post-search-form');
+    const searchInput = document.getElementById('post-search-input');
+    const clearButton = document.getElementById('clear-search');
+    const searchSuggestions = document.getElementById('search-suggestions');
+    const searchLoading = document.getElementById('search-loading');
+    
+    let searchTimeout;
+    let currentSuggestionIndex = -1;
+    
+    // Enhanced search functionality
+    if (searchInput) {
+        // Real-time search suggestions
+        searchInput.addEventListener('input', function(e) {
+            const query = e.target.value.trim();
+            
+            // Show/hide clear button
+            if (clearButton) {
+                clearButton.classList.toggle('cp-hidden', query === '');
+            }
+            
+            // Debounced search suggestions
+            clearTimeout(searchTimeout);
+            if (query.length >= 2) {
+                searchTimeout = setTimeout(() => {
+                    fetchSearchSuggestions(query);
+                }, 300);
+            } else {
+                hideSuggestions();
+            }
+        });
+        
+        // Keyboard navigation for suggestions
+        searchInput.addEventListener('keydown', function(e) {
+            const suggestions = searchSuggestions.querySelectorAll('.cp-search-suggestion');
+            
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                currentSuggestionIndex = Math.min(currentSuggestionIndex + 1, suggestions.length - 1);
+                highlightSuggestion(suggestions);
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                currentSuggestionIndex = Math.max(currentSuggestionIndex - 1, -1);
+                highlightSuggestion(suggestions);
+            } else if (e.key === 'Enter' && currentSuggestionIndex >= 0) {
+                e.preventDefault();
+                const selectedSuggestion = suggestions[currentSuggestionIndex];
+                if (selectedSuggestion) {
+                    searchInput.value = selectedSuggestion.textContent.trim();
+                    hideSuggestions();
+                    searchForm.submit();
+                }
+            } else if (e.key === 'Escape') {
+                hideSuggestions();
+                searchInput.blur();
+            }
+        });
+        
+        // Hide suggestions when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!searchForm.contains(e.target)) {
+                hideSuggestions();
+            }
+        });
+    }
+    
+    // Clear search functionality
+    if (clearButton) {
+        clearButton.addEventListener('click', function() {
+            searchInput.value = '';
+            searchInput.focus();
+            clearButton.classList.add('cp-hidden');
+            hideSuggestions();
+        });
+    }
+    
+    // Recent search buttons
+    document.querySelectorAll('.recent-search-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const searchTerm = this.dataset.search;
+            searchInput.value = searchTerm;
+            searchForm.submit();
+        });
+    });
+    
+    // Category interactions
+    document.querySelectorAll('.cp-category-item').forEach(item => {
+        item.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Handle parent category clicks
+            if (!this.classList.contains('cp-sub-category')) {
+                const categoryId = this.dataset.id;
+                showSubCategories(categoryId);
+                
+                // Update active state
+                document.querySelectorAll('.cp-category-item').forEach(cat => cat.classList.remove('cp-active'));
+                this.classList.add('cp-active');
+            } else {
+                // Handle subcategory navigation
+                const identifier = this.dataset.identifierSeo;
+                if (identifier) {
+                    window.location.href = `${window.location.origin}/${identifier}`;
+                }
+            }
+        });
+        
+        // Keyboard support for categories
+        item.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                this.click();
+            }
+        });
+    });
+    
+    // Functions
+    function fetchSearchSuggestions(query) {
+        // Show loading state
+        if (searchLoading) {
+            searchLoading.classList.remove('cp-hidden');
+        }
+        
+        // Mock suggestions - replace with actual API call
+        setTimeout(() => {
+            const mockSuggestions = [
+                `${query} - Recent Posts`,
+                `${query} - Popular Topics`,
+                `${query} - Categories`,
+                `${query} - Related Content`
+            ];
+            
+            showSuggestions(mockSuggestions);
+            
+            if (searchLoading) {
+                searchLoading.classList.add('cp-hidden');
+            }
+        }, 200);
+    }
+    
+    function showSuggestions(suggestions) {
+        if (!searchSuggestions || suggestions.length === 0) return;
+        
+        searchSuggestions.innerHTML = suggestions.map((suggestion, index) => `
+            <div class="cp-search-suggestion" role="option" data-index="${index}">
+                ${suggestion}
+            </div>
+        `).join('');
+        
+        // Add click handlers to suggestions
+        searchSuggestions.querySelectorAll('.cp-search-suggestion').forEach((item, index) => {
+            item.addEventListener('click', function() {
+                searchInput.value = this.textContent.trim();
+                hideSuggestions();
+                searchForm.submit();
+            });
+        });
+        
+        searchSuggestions.classList.remove('cp-hidden');
+        currentSuggestionIndex = -1;
+    }
+    
+    function hideSuggestions() {
+        if (searchSuggestions) {
+            searchSuggestions.classList.add('cp-hidden');
+            currentSuggestionIndex = -1;
+        }
+    }
+    
+    function highlightSuggestion(suggestions) {
+        suggestions.forEach((item, index) => {
+            item.classList.toggle('cp-highlighted', index === currentSuggestionIndex);
+        });
+        
+        if (currentSuggestionIndex >= 0 && suggestions[currentSuggestionIndex]) {
+            searchInput.value = suggestions[currentSuggestionIndex].textContent.trim();
+        }
+    }
+    
+    function showSubCategories(parentId) {
+        const subCategories = document.querySelectorAll('.cp-sub-category');
+        const subContainer = document.getElementById('sub-categories-container');
+        
+        // Hide all subcategories first
+        subCategories.forEach(sub => sub.classList.add('cp-hidden'));
+        
+        // Show relevant subcategories
+        const relevantSubs = document.querySelectorAll(`[data-parent-id="${parentId}"]`);
+        if (relevantSubs.length > 0) {
+            relevantSubs.forEach(sub => sub.classList.remove('cp-hidden'));
+            subContainer.classList.remove('cp-hidden');
+        } else {
+            subContainer.classList.add('cp-hidden');
+        }
+    }
+});
+</script>
