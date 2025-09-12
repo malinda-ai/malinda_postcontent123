@@ -3,6 +3,8 @@
     <head>
         <script src="Omnyfy_ContentPosts::js/custom-category.js"/>
         <css src="Omnyfy_ContentPosts::css/search.css"/>
+        <!-- Ensure autocomplete functionality is available -->
+        <script src="Omnyfy_ContentPosts::js/category-header-autocomplete.js"/>
     </head>
     <body>
         <referenceContainer name="page.top">            

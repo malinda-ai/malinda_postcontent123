@@ -12,12 +12,54 @@ $defaultImage = $block->getViewFileUrl('Omnyfy_ContentPosts::images/vendor-defau
 <div class="post-category-header">
 	<div class="container">
 		<?php if($block->getPostType()->getData('is_search_enable')): ?>
-			<div class="post-search">
-				<form data-role="search-post-form" action="<?= $block->getOriginalPathInfo() ?>" method="get">
-					<input type="text" name="search" placeholder="<?= __('Search')?>" value="">
-					<button type="submit" title="Search" class="action searchpost primary">
-						<span><?= __('Search')?></span>
-					</button>
+			<div class="post-search contentposts-autocomplete-search" 
+			     data-search-url="<?= $block->escapeHtmlAttr($this->getUrl('contentposts/ajax/search')) ?>"
+			     data-suggestions-url="<?= $block->escapeHtmlAttr($this->getUrl('contentposts/ajax/suggestions')) ?>"
+			     data-filters-url="<?= $block->escapeHtmlAttr($this->getUrl('contentposts/ajax/filters')) ?>">
+				
+				<form data-role="search-post-form" action="<?= $block->getOriginalPathInfo() ?>" method="get" class="autocomplete-search-form">
+					<div class="search-input-container">
+						<input type="text" 
+						       name="search" 
+						       id="post-search-autocomplete"
+						       placeholder="<?= $block->escapeHtmlAttr(__('Search posts...')) ?>" 
+						       value="<?= $block->escapeHtmlAttr($block->getRequest()->getParam('search', '')) ?>"
+						       autocomplete="off"
+						       aria-label="<?= $block->escapeHtmlAttr(__('Search posts')) ?>"
+						       class="search-input-autocomplete">
+						
+						<button type="submit" 
+						        title="<?= $block->escapeHtmlAttr(__('Search')) ?>" 
+						        class="action searchpost primary search-submit-btn">
+							<span><?= $block->escapeHtml(__('Search')) ?></span>
+						</button>
+						
+						<button type="button" 
+						        class="clear-search-autocomplete" 
+						        id="clear-search-autocomplete"
+						        aria-label="<?= $block->escapeHtmlAttr(__('Clear search')) ?>"
+						        style="display: none;">
+							<span>✕</span>
+						</button>
+					</div>
+					
+					<!-- Autocomplete Suggestions Dropdown -->
+					<div class="autocomplete-suggestions" id="autocomplete-suggestions" style="display: none;">
+						<ul class="suggestions-list" id="suggestions-list">
+							<!-- Suggestions will be populated via JavaScript -->
+						</ul>
+						<div class="suggestions-footer">
+							<button type="button" class="view-all-suggestions" id="view-all-suggestions">
+								<?= $block->escapeHtml(__('View All Results')) ?> <span class="arrow">→</span>
+							</button>
+						</div>
+					</div>
+					
+					<!-- Loading Indicator -->
+					<div class="autocomplete-loading" id="autocomplete-loading" style="display: none;">
+						<div class="loading-spinner"></div>
+						<span class="loading-text"><?= $block->escapeHtml(__('Searching...')) ?></span>
+					</div>
 				</form>
 			</div>
 		<?php endif; ?>
@@ -59,3 +101,18 @@ $defaultImage = $block->getViewFileUrl('Omnyfy_ContentPosts::images/vendor-defau
 		</div>
 	</div>
 </div>
+
+<?php if($block->getPostType()->getData('is_search_enable')): ?>
+<script type="text/x-magento-init">
+{
+    ".contentposts-autocomplete-search": {
+        "categoryHeaderAutocomplete": {
+            "minSearchLength": 2,
+            "searchDelay": 300,
+            "maxSuggestions": 8,
+            "enableHighlighting": true
+        }
+    }
+}
+</script>
+<?php endif; ?>

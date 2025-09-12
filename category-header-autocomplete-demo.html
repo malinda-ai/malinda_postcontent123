@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category Header Autocomplete Search Demo</title>
+    <link rel="stylesheet" href="view/frontend/web/css/search.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .demo-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .demo-header {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .demo-header h1 {
+            margin: 0 0 10px 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        .demo-header p {
+            margin: 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        /* Simulate the post-category-header styling */
+        .post-category-header {
+            background: #f8f9fa;
+            padding: 40px 20px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .demo-content {
+            padding: 40px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            border-color: #007cba;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 124, 186, 0.1);
+        }
+        
+        .feature-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .feature-card p {
+            color: #6c757d;
+            line-height: 1.5;
+            margin: 0;
+        }
+        
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .implementation-details {
+            background: #e8f4f8;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .implementation-details h3 {
+            color: #0c5460;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        .code-sample {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        
+        .integration-status {
+            background: #d4edda;
+            border: 2px solid #c3e6cb;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+        
+        .status-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .status-icon {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        .demo-instructions {
+            background: #fff3cd;
+            border: 2px solid #ffeaa7;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            color: #856404;
+        }
+        
+        .demo-instructions h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <div class="demo-header">
+            <h1>🔍 Category Header Autocomplete Search</h1>
+            <p>Enhanced search functionality for the existing post-search class</p>
+        </div>
+
+        <!-- Demo of the actual category header with autocomplete search -->
+        <div class="post-category-header">
+            <div class="container">
+                <div class="post-search contentposts-autocomplete-search" 
+                     data-search-url="/contentposts/ajax/search"
+                     data-suggestions-url="/contentposts/ajax/suggestions"
+                     data-filters-url="/contentposts/ajax/filters">
+                    
+                    <form data-role="search-post-form" action="#" method="get" class="autocomplete-search-form">
+                        <div class="search-input-container">
+                            <input type="text" 
+                                   name="search" 
+                                   id="post-search-autocomplete"
+                                   placeholder="Search posts..." 
+                                   value=""
+                                   autocomplete="off"
+                                   aria-label="Search posts"
+                                   class="search-input-autocomplete">
+                            
+                            <button type="submit" 
+                                    title="Search" 
+                                    class="action searchpost primary search-submit-btn">
+                                <span>Search</span>
+                            </button>
+                            
+                            <button type="button" 
+                                    class="clear-search-autocomplete" 
+                                    id="clear-search-autocomplete"
+                                    aria-label="Clear search"
+                                    style="display: none;">
+                                <span>✕</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Demo Autocomplete Suggestions -->
+                        <div class="autocomplete-suggestions" id="autocomplete-suggestions" style="display: none;">
+                            <ul class="suggestions-list" id="suggestions-list">
+                                <li class="suggestion-item">
+                                    <div class="suggestion-text">How to improve your <mark>search</mark> experience</div>
+                                    <div class="suggestion-meta">Blog Post</div>
+                                    <div class="suggestion-excerpt">Learn the best practices for implementing effective search functionality...</div>
+                                </li>
+                                <li class="suggestion-item">
+                                    <div class="suggestion-text">Advanced <mark>search</mark> techniques</div>
+                                    <div class="suggestion-meta">Tutorial</div>
+                                    <div class="suggestion-excerpt">Discover advanced search methods and optimization strategies...</div>
+                                </li>
+                                <li class="suggestion-item">
+                                    <div class="suggestion-text"><mark>Search</mark> Engine Optimization Guide</div>
+                                    <div class="suggestion-meta">Guide</div>
+                                    <div class="suggestion-excerpt">Complete guide to optimizing your content for search engines...</div>
+                                </li>
+                            </ul>
+                            <div class="suggestions-footer">
+                                <button type="button" class="view-all-suggestions" id="view-all-suggestions">
+                                    View All Results <span class="arrow">→</span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-content">
+            <div class="demo-instructions">
+                <h3>🎯 Try the Demo</h3>
+                <p>Type "search" in the search box above to see the autocomplete suggestions in action. Use arrow keys to navigate and Enter to select.</p>
+            </div>
+
+            <div class="integration-status">
+                <h3>✅ Integration Complete</h3>
+                <div class="status-item">
+                    <span class="status-icon">✅</span>
+                    <span>Enhanced existing post-search class with autocomplete functionality</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-icon">✅</span>
+                    <span>Maintains original form submission behavior for compatibility</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-icon">✅</span>
+                    <span>Real-time AJAX suggestions with highlighting and metadata</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-icon">✅</span>
+                    <span>Keyboard navigation support (arrows, enter, escape)</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-icon">✅</span>
+                    <span>Mobile-responsive design with touch-friendly interface</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-icon">✅</span>
+                    <span>Seamless integration with existing ContentPosts architecture</span>
+                </div>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">⚡</span>
+                    <h3>Real-time Suggestions</h3>
+                    <p>As-you-type autocomplete with intelligent debouncing and instant search results</p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">🎯</span>
+                    <h3>Smart Highlighting</h3>
+                    <p>Matching search terms are highlighted in suggestions with contextual metadata</p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">⌨️</span>
+                    <h3>Keyboard Navigation</h3>
+                    <p>Full keyboard support with arrow navigation, enter to select, and escape to close</p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">📱</span>
+                    <h3>Mobile Optimized</h3>
+                    <p>Touch-friendly interface with responsive design for all screen sizes</p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">🔧</span>
+                    <h3>Seamless Integration</h3>
+                    <p>Works with existing category-header.phtml without breaking current functionality</p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">🚀</span>
+                    <h3>Performance Optimized</h3>
+                    <p>Efficient AJAX requests with caching and optimized query handling</p>
+                </div>
+            </div>
+
+            <div class="implementation-details">
+                <h3>📋 Implementation Details</h3>
+                
+                <h4>Template Enhancement</h4>
+                <div class="code-sample">
+&lt;div class="post-search contentposts-autocomplete-search"&gt;
+    &lt;form class="autocomplete-search-form"&gt;
+        &lt;div class="search-input-container"&gt;
+            &lt;input id="post-search-autocomplete" .../&gt;
+            &lt;button class="search-submit-btn"&gt;Search&lt;/button&gt;
+            &lt;button class="clear-search-autocomplete"&gt;✕&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class="autocomplete-suggestions"&gt;...&lt;/div&gt;
+    &lt;/form&gt;
+&lt;/div&gt;</div>
+
+                <h4>JavaScript Initialization</h4>
+                <div class="code-sample">
+{
+    ".contentposts-autocomplete-search": {
+        "categoryHeaderAutocomplete": {
+            "minSearchLength": 2,
+            "searchDelay": 300,
+            "maxSuggestions": 8,
+            "enableHighlighting": true
+        }
+    }
+}</div>
+
+                <h4>RequireJS Configuration</h4>
+                <div class="code-sample">
+map: {
+    '*': {
+        'categoryHeaderAutocomplete': 'Omnyfy_ContentPosts/js/category-header-autocomplete'
+    }
+}</div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 12px; text-align: center;">
+                <h3 style="margin-bottom: 15px;">🎉 Autocomplete Integration Complete!</h3>
+                <p style="margin: 0; font-size: 16px;">The existing post-search class in category-header.phtml now features powerful autocomplete functionality while maintaining full backward compatibility with existing search behavior.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Demo functionality to show autocomplete behavior
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.querySelector('#post-search-autocomplete');
+            const clearBtn = document.querySelector('#clear-search-autocomplete');
+            const suggestions = document.querySelector('#autocomplete-suggestions');
+            const suggestionItems = document.querySelectorAll('.suggestion-item');
+            
+            let selectedIndex = -1;
+            
+            // Show/hide clear button
+            searchInput.addEventListener('input', function() {
+                if (this.value.length > 0) {
+                    clearBtn.style.display = 'flex';
+                    if (this.value.toLowerCase().includes('search')) {
+                        suggestions.style.display = 'block';
+                    }
+                } else {
+                    clearBtn.style.display = 'none';
+                    suggestions.style.display = 'none';
+                }
+            });
+            
+            // Clear button functionality
+            clearBtn.addEventListener('click', function() {
+                searchInput.value = '';
+                clearBtn.style.display = 'none';
+                suggestions.style.display = 'none';
+                searchInput.focus();
+            });
+            
+            // Keyboard navigation demo
+            searchInput.addEventListener('keydown', function(e) {
+                const items = Array.from(suggestionItems);
+                
+                switch(e.keyCode) {
+                    case 40: // Down arrow
+                        e.preventDefault();
+                        selectedIndex = (selectedIndex + 1) % items.length;
+                        updateSelection(items);
+                        break;
+                    case 38: // Up arrow
+                        e.preventDefault();
+                        selectedIndex = selectedIndex <= 0 ? items.length - 1 : selectedIndex - 1;
+                        updateSelection(items);
+                        break;
+                    case 13: // Enter
+                        if (selectedIndex >= 0) {
+                            e.preventDefault();
+                            alert('Selected: ' + items[selectedIndex].querySelector('.suggestion-text').textContent);
+                        }
+                        break;
+                    case 27: // Escape
+                        suggestions.style.display = 'none';
+                        selectedIndex = -1;
+                        break;
+                }
+            });
+            
+            function updateSelection(items) {
+                items.forEach((item, index) => {
+                    if (index === selectedIndex) {
+                        item.classList.add('active');
+                    } else {
+                        item.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Click on suggestions
+            suggestionItems.forEach((item, index) => {
+                item.addEventListener('click', function() {
+                    const text = this.querySelector('.suggestion-text').textContent;
+                    searchInput.value = text.replace(/<[^>]*>/g, ''); // Remove HTML tags
+                    suggestions.style.display = 'none';
+                    alert('Selected: ' + text.replace(/<[^>]*>/g, ''));
+                });
+            });
+            
+            // Hide suggestions when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.post-search')) {
+                    suggestions.style.display = 'none';
+                    selectedIndex = -1;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
