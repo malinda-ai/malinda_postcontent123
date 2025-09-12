@@ -1,0 +1,561 @@
+<?php
+/**
+ * Modern Post Details Template
+ * @var $block \Omnyfy\ContentPosts\Block\Post\View
+ * @var $post \Omnyfy\ContentPosts\Model\Post
+ * @var $postType \Omnyfy\ContentPosts\Model\PostType
+ */
+$post = $block->getPost();
+$nextPost = $post->getNextPost();
+$prePost = $post->getPrePost();
+$relatedProduct = $block->getRelatedProduct();
+$relatedPost = $block->getRelatedPost();
+$relatedVendor = $block->getRelatedVendor();
+$postType = $block->getPostType();
+$postAttributesShownPostHeader = $block->getAttributesShownPostHeader();
+$postAttributesShownPostSummary = $block->getAttributeShowPostSummary();
+$postAttributesShownPostContent = $block->getAttributeShownPostContent();
+$externalDisplay = $post->getData('external_link_button_display');
+?>
+
+<!-- Modern Breadcrumbs -->
+<nav class="cp-breadcrumbs" aria-label="Breadcrumb">
+    <div class="cp-container">
+        <ol class="cp-flex cp-items-center cp-text-sm">
+            <li class="cp-breadcrumb-item">
+                <a href="<?php echo $block->getUrl() ?>" class="cp-text-gray-500 hover:cp-text-primary">
+                    <?= __('Home') ?>
+                </a>
+            </li>
+            <li class="cp-breadcrumb-item">
+                <a href="<?php echo $block->getUrl($postType->getData('page_url')) ?>" class="cp-text-gray-500 hover:cp-text-primary">
+                    <?php echo $postType->getData('type_name'); ?>
+                </a>
+            </li>
+            <li class="cp-breadcrumb-item">
+                <span class="cp-text-gray-900 cp-font-medium"><?= $block->escapeHtml(__($post->getData('title'))) ?></span>
+            </li>
+        </ol>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<article class="cp-post-detail cp-fade-in">
+    <!-- Hero Section -->
+    <section class="cp-hero cp-mb-8">
+        <div class="cp-container">
+            <div class="cp-grid cp-grid-cols-1 lg:cp-grid-cols-2 cp-gap-8 cp-items-center">
+                <!-- Featured Image -->
+                <div class="cp-order-2 lg:cp-order-1">
+                    <div class="cp-aspect-video cp-rounded-xl cp-overflow-hidden cp-shadow-lg">
+                        <img src="<?= $block->getImageUrl($post->getData('feature_image')) ?>" 
+                             alt="<?= $block->escapeHtml(__($post->getData('title'))) ?>"
+                             class="cp-w-full cp-h-full cp-object-cover cp-transition-transform hover:cp-scale-105"
+                             loading="eager">
+                    </div>
+                </div>
+
+                <!-- Post Info -->
+                <div class="cp-order-1 lg:cp-order-2">
+                    <header class="cp-post-header">
+                        <!-- Meta Info -->
+                        <div class="cp-flex cp-items-center cp-justify-between cp-mb-4 cp-text-sm">
+                            <time class="cp-text-gray-500 cp-font-medium" 
+                                  datetime="<?= $block->formatDateTime($post->getPublishDate(), 'c') ?>">
+                                <?= $block->escapeHtml(__($block->formatDateTime($post->getPublishDate(), 'F j, Y'))) ?>
+                            </time>
+                            <?php if ($postType->getData('is_author_display_enable') && $post->getData('author')): ?>
+                                <div class="cp-flex cp-items-center cp-text-gray-500">
+                                    <span class="cp-text-xs cp-mr-2">By</span>
+                                    <span class="cp-font-medium"><?= $block->escapeHtml(__($post->getData('author'))) ?></span>
+                                </div>
+                            <?php endif ?>
+                        </div>
+
+                        <!-- Title -->
+                        <h1 class="cp-text-4xl lg:cp-text-5xl cp-font-bold cp-text-gray-900 cp-mb-4 cp-leading-tight">
+                            <?= $block->escapeHtml(__($post->getData('title'))) ?>
+                        </h1>
+
+                        <!-- Excerpt -->
+                        <?php if ($post->getData('post_type_excerpt')): ?>
+                            <p class="cp-text-lg cp-text-gray-600 cp-mb-6 cp-leading-relaxed">
+                                <?= $block->escapeHtml(__($post->getData('post_type_excerpt'))) ?>
+                            </p>
+                        <?php endif ?>
+
+                        <!-- Location Info -->
+                        <?php if ($postType->getData('is_location_based_product_enable') && $post->getData('address_full')): ?>
+                            <div class="cp-location-info cp-bg-gray-50 cp-rounded-lg cp-p-4 cp-mb-6">
+                                <h3 class="cp-font-semibold cp-text-gray-900 cp-mb-2">📍 Location</h3>
+                                <div class="cp-text-sm cp-text-gray-600 cp-space-y-1">
+                                    <p><?= __($block->getLocationData('address')) ?></p>
+                                    <p><?= __($block->getLocationData('suburb')) ?>, <?= __($block->getLocationData('region')) ?> <?= __($block->getLocationData('postcode')) ?></p>
+                                </div>
+                                <a href="#post-map" class="cp-btn cp-btn-outline cp-btn-sm cp-mt-3">
+                                    <?= __('View on Map') ?>
+                                </a>
+                            </div>
+                        <?php endif ?>
+
+                        <!-- Header Attributes -->
+                        <?php if (!empty($postAttributesShownPostHeader)): ?>
+                            <div class="cp-attributes cp-space-y-3 cp-mb-6">
+                                <?php foreach ($postAttributesShownPostHeader as $postAttribute) : ?>
+                                    <?php $attrCode = $postAttribute->getAttributeCode(); ?>
+                                    <?php if($block->isShowAttribute($post, $attrCode)) : ?>
+                                        <div class="cp-attribute cp-flex cp-items-start">
+                                            <span class="cp-text-xs cp-font-semibold cp-text-gray-500 cp-uppercase cp-tracking-wide cp-min-w-[120px] cp-mr-4">
+                                                <?= $postAttribute->getFrontendLabel()?>
+                                            </span>
+                                            <span class="cp-text-sm cp-text-gray-700 cp-flex-1">
+                                                <?= $block->getAttributeValue($post, $attrCode); ?>
+                                            </span>
+                                        </div>
+                                    <?php endif; ?>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif ?>
+
+                        <!-- External Link Button -->
+                        <?php if ($post->getData('is_external_link_enable') && in_array($externalDisplay, [1, 3, 5])): ?>
+                            <div class="cp-post-actions">
+                                <a href="<?=$post->getData('external_link_button_url')?>" 
+                                   class="cp-btn cp-btn-primary cp-btn-lg"
+                                   target="_blank" 
+                                   rel="noopener noreferrer">
+                                    <?=$block->escapeHtml(__($post->getData('external_link_button_label')))?>
+                                    <svg class="cp-w-4 cp-h-4 cp-ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        <?php endif ?>
+                    </header>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Summary Section -->
+    <?php if (!empty($postAttributesShownPostSummary) && $block->isShownSummary()): ?>
+        <section class="cp-summary cp-mb-8">
+            <div class="cp-container">
+                <div class="cp-bg-gradient-to-br cp-from-gray-50 cp-to-white cp-rounded-xl cp-shadow-sm cp-p-8">
+                    <h2 class="cp-text-2xl cp-font-bold cp-text-gray-900 cp-mb-6">
+                        <?= __('Summary') ?>
+                    </h2>
+                    <div class="cp-grid cp-grid-cols-1 md:cp-grid-cols-2 cp-gap-6">
+                        <?php foreach ($postAttributesShownPostSummary as $postAttribute) : ?>
+                            <?php $attrCode = $postAttribute->getAttributeCode(); ?>
+                            <?php if($block->isShowAttribute($post, $attrCode)) : ?>
+                                <div class="cp-attribute cp-bg-white cp-rounded-lg cp-p-4 cp-shadow-sm">
+                                    <dt class="cp-text-xs cp-font-semibold cp-text-gray-500 cp-uppercase cp-tracking-wide cp-mb-1">
+                                        <?= $postAttribute->getFrontendLabel()?>
+                                    </dt>
+                                    <dd class="cp-text-base cp-text-gray-900 cp-font-medium">
+                                        <?= $block->getAttributeValue($post, $attrCode); ?>
+                                    </dd>
+                                </div>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
+                    </div>
+                    
+                    <?php if ($post->getData('is_external_link_enable') && in_array($externalDisplay, [4, 5])): ?>
+                        <div class="cp-mt-6">
+                            <a href="<?=$post->getData('external_link_button_url')?>" 
+                               class="cp-btn cp-btn-primary"
+                               target="_blank" 
+                               rel="noopener noreferrer">
+                                <?=$block->escapeHtml(__($post->getData('external_link_button_label')))?>
+                            </a>
+                        </div>
+                    <?php endif ?>
+                </div>
+            </div>
+        </section>
+    <?php endif ?>
+
+    <!-- Main Content Section -->
+    <section class="cp-main-content cp-mb-8">
+        <div class="cp-container">
+            <div class="cp-max-w-4xl cp-mx-auto">
+                <div class="cp-prose cp-prose-lg cp-max-w-none">
+                    <?= __($block->getPostContent()); ?>
+                </div>
+
+                <!-- Content Attributes -->
+                <?php if (!empty($postAttributesShownPostContent)): ?>
+                    <div class="cp-content-attributes cp-mt-8 cp-space-y-6">
+                        <?php foreach ($postAttributesShownPostContent as $postAttribute) : ?>
+                            <?php $attrCode = $postAttribute->getAttributeCode(); ?>
+                            <?php if($block->isShowAttribute($post, $attrCode)) : ?>
+                                <div class="cp-attribute">
+                                    <h3 class="cp-text-xl cp-font-semibold cp-text-gray-900 cp-mb-3">
+                                        <?= $postAttribute->getFrontendLabel()?>
+                                    </h3>
+                                    <div class="cp-text-gray-600 cp-leading-relaxed">
+                                        <?= $block->getAttributeValue($post, $attrCode); ?>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif ?>
+
+                <!-- Additional External Link -->
+                <?php if ($post->getData('is_external_link_enable') && in_array($externalDisplay, [2, 3, 5])): ?>
+                    <div class="cp-text-center cp-mt-8">
+                        <a href="<?=$post->getData('external_link_button_url')?>" 
+                           class="cp-btn cp-btn-primary cp-btn-lg"
+                           target="_blank" 
+                           rel="noopener noreferrer">
+                            <?=$post->getData('external_link_button_label')?>
+                        </a>
+                    </div>
+                <?php endif ?>
+
+                <!-- Social Sharing -->
+                <?php if ($postType->getData('is_sharing_enable')): ?>
+                    <div class="cp-social-sharing cp-mt-8 cp-pt-6 cp-border-t cp-border-gray-200">
+                        <h3 class="cp-text-lg cp-font-semibold cp-text-gray-900 cp-mb-4">
+                            <?= __('Share this post') ?>
+                        </h3>
+                        <div class="addthis_inline_share_toolbox"></div>
+                    </div>
+                <?php endif ?>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <?php if ($postType->getData('is_location_based_product_enable') && $post->getData('address_full')): ?>
+        <section class="cp-map-section cp-mb-8" id="post-map">
+            <div class="cp-container">
+                <div class="cp-bg-white cp-rounded-xl cp-shadow-lg cp-overflow-hidden">
+                    <div class="cp-p-6 cp-border-b cp-border-gray-200">
+                        <h2 class="cp-text-xl cp-font-semibold cp-text-gray-900">
+                            📍 <?= __('Location') ?>
+                        </h2>
+                    </div>
+                    <div class="cp-aspect-video lg:cp-aspect-[21/9]">
+                        <iframe
+                            width="100%"
+                            height="100%"
+                            style="border:0"
+                            loading="lazy"
+                            allowfullscreen=""
+                            src="https://www.google.com/maps/embed/v1/place?key=<?= $block->getGoogleMapApiKey(); ?>&q=<?= $block->getLocation(); ?>">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    <?php endif ?>
+
+    <!-- Enquiry Form Section -->
+    <?php if($postType->getData('is_enquiry_enabled') && !empty($post->getData('vendor_id'))) : ?>
+        <section class="cp-enquiry-section cp-mb-8">
+            <div class="cp-container">
+                <div class="cp-max-w-2xl cp-mx-auto">
+                    <div class="cp-bg-white cp-rounded-xl cp-shadow-lg cp-p-8">
+                        <?php echo $block->getChildHtml('post.enquiry.form'); ?>
+                    </div>
+                </div>
+            </div>
+        </section>
+    <?php endif ?>
+
+    <!-- Vendor Section -->
+    <?php if (!empty($post->getData('vendor_id'))): ?>
+        <section class="cp-vendor-section cp-mb-8">
+            <div class="cp-container">
+                <div class="cp-max-w-4xl cp-mx-auto">
+                    <div class="cp-bg-gradient-to-r cp-from-blue-50 cp-to-indigo-50 cp-rounded-xl cp-p-8">
+                        <h2 class="cp-text-xl cp-font-semibold cp-text-gray-900 cp-mb-6">
+                            <?= __('About the Vendor') ?>
+                        </h2>
+                        <div class="cp-flex cp-items-center cp-space-x-6">
+                            <div class="cp-flex-shrink-0">
+                                <img src="<?= $block->getVendorImage($post->getData('vendor_id')) ?>" 
+                                     alt="<?= $block->escapeHtml(__($block->getVendorName($post->getData('vendor_id')))) ?>"
+                                     class="cp-w-20 cp-h-20 cp-rounded-full cp-object-cover cp-shadow-md">
+                            </div>
+                            <div class="cp-flex-1">
+                                <h3 class="cp-text-lg cp-font-semibold cp-text-gray-900 cp-mb-2">
+                                    <?= $block->escapeHtml(__($block->getVendorName($post->getData('vendor_id')))) ?>
+                                </h3>
+                                <a href="<?=$block->getUrl("shop/brands/view/id/" . $post->getData('vendor_id'))?>" 
+                                   class="cp-btn cp-btn-outline cp-btn-sm">
+                                    <?= __('View Profile') ?>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    <?php endif ?>
+
+    <!-- Navigation Section -->
+    <section class="cp-post-navigation cp-mb-8">
+        <div class="cp-container">
+            <div class="cp-grid cp-grid-cols-1 md:cp-grid-cols-2 cp-gap-6">
+                <?php if($prePost): ?>
+                    <div class="cp-nav-item cp-prev">
+                        <a href="<?= $block->getPostUrl($prePost)?>" 
+                           class="cp-card cp-flex cp-items-center cp-p-6 cp-transition-all hover:cp-shadow-lg hover:-cp-translate-y-1">
+                            <div class="cp-flex-shrink-0 cp-mr-4">
+                                <img src="<?= $block->getImageUrl($prePost->getData('feature_image')) ?>" 
+                                     alt="<?= $block->escapeHtml($prePost->getData('title')) ?>"
+                                     class="cp-w-16 cp-h-16 cp-rounded-lg cp-object-cover">
+                            </div>
+                            <div class="cp-flex-1">
+                                <span class="cp-text-xs cp-font-semibold cp-text-primary cp-uppercase cp-tracking-wide">
+                                    ← <?= __('Previous') ?>
+                                </span>
+                                <h3 class="cp-text-sm cp-font-medium cp-text-gray-900 cp-mt-1 cp-leading-tight">
+                                    <?= strlen($prePost->getData('title')) < 50
+                                    ? $block->escapeHtml($prePost->getData('title'))
+                                    : $block->escapeHtml(__(substr($prePost->getData('title'), 0, 50) .  '...'))?>
+                                </h3>
+                            </div>
+                        </a>
+                    </div>
+                <?php endif; ?>
+
+                <?php if($nextPost): ?>
+                    <div class="cp-nav-item cp-next <?= !$prePost ? 'md:cp-col-start-2' : '' ?>">
+                        <a href="<?= $block->getPostUrl($nextPost)?>" 
+                           class="cp-card cp-flex cp-items-center cp-p-6 cp-transition-all hover:cp-shadow-lg hover:-cp-translate-y-1">
+                            <div class="cp-flex-1 cp-text-right">
+                                <span class="cp-text-xs cp-font-semibold cp-text-primary cp-uppercase cp-tracking-wide">
+                                    <?= __('Next') ?> →
+                                </span>
+                                <h3 class="cp-text-sm cp-font-medium cp-text-gray-900 cp-mt-1 cp-leading-tight">
+                                    <?= strlen($nextPost->getData('title')) < 50
+                                    ? $block->escapeHtml($nextPost->getData('title'))
+                                    : $block->escapeHtml(__(substr($nextPost->getData('title'), 0, 50) .  '...'))?>
+                                </h3>
+                            </div>
+                            <div class="cp-flex-shrink-0 cp-ml-4">
+                                <img src="<?= $block->getImageUrl($nextPost->getData('feature_image')) ?>" 
+                                     alt="<?= $block->escapeHtml($nextPost->getData('title')) ?>"
+                                     class="cp-w-16 cp-h-16 cp-rounded-lg cp-object-cover">
+                            </div>
+                        </a>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Content -->
+    <?php if (!empty($relatedPost) || !empty($relatedVendor) || !empty($relatedProduct)): ?>
+        <section class="cp-related-content cp-bg-gray-50 cp-py-12">
+            <div class="cp-container">
+                <!-- Related Posts -->
+                <?php if (!empty($relatedPost) && $postType->getData('is_related_post_enable')): ?>
+                    <div class="cp-related-posts cp-mb-12">
+                        <h2 class="cp-text-2xl cp-font-bold cp-text-gray-900 cp-mb-8 cp-text-center">
+                            <?= __('Related Posts') ?>
+                        </h2>
+                        <div class="cp-grid cp-grid-cols-1 sm:cp-grid-cols-2 lg:cp-grid-cols-3 cp-gap-6">
+                            <?php foreach ($relatedPost as $relatedPostItem): ?>
+                                <article class="cp-card cp-fade-in">
+                                    <div class="cp-card-image">
+                                        <a href="<?= $block->getPostUrl($relatedPostItem)?>">
+                                            <img src="<?= $block->getImageUrl($relatedPostItem->getData('feature_image')) ?>"
+                                                 alt="<?=$block->escapeHtml(__($relatedPostItem->getTitle())) ?>"
+                                                 class="cp-w-full cp-h-48 cp-object-cover">
+                                        </a>
+                                    </div>
+                                    <div class="cp-card-body">
+                                        <h3 class="cp-card-title">
+                                            <a href="<?= $block->getPostUrl($relatedPostItem)?>" 
+                                               class="hover:cp-text-primary cp-transition-colors">
+                                                <?=$block->escapeHtml(__($relatedPostItem->getTitle())) ?>
+                                            </a>
+                                        </h3>
+                                        <p class="cp-card-text">
+                                            <?= strlen($relatedPostItem->getData('post_type_excerpt')) < 100
+                                            ? $block->escapeHtml($relatedPostItem->getData('post_type_excerpt'))
+                                            : $block->escapeHtml(__(substr($relatedPostItem->getData('post_type_excerpt'), 0, 100) .  '...'))?>
+                                        </p>
+                                        <div class="cp-text-xs cp-text-gray-500">
+                                            <?= $block->escapeHtml(__('By ')) . $relatedPostItem->getAuthor() ?>
+                                        </div>
+                                    </div>
+                                </article>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                <?php endif ?>
+
+                <!-- Related Vendors -->
+                <?php if (!empty($relatedVendor)): ?>
+                    <div class="cp-related-vendors cp-mb-12">
+                        <h2 class="cp-text-2xl cp-font-bold cp-text-gray-900 cp-mb-8 cp-text-center">
+                            <?= __('Related Vendors') ?>
+                        </h2>
+                        <div class="cp-grid cp-grid-cols-1 sm:cp-grid-cols-2 lg:cp-grid-cols-4 cp-gap-6">
+                            <?php foreach ($relatedVendor as $vendor) :?>
+                                <div class="cp-card cp-text-center">
+                                    <div class="cp-card-body">
+                                        <div class="cp-mb-4">
+                                            <a href="<?=$block->getUrl("shop/brands/view/id/" . $vendor->getId())?>">
+                                                <?php if ($block->getVendorImage($vendor->getId())) : ?>
+                                                    <img src="<?= $block->getVendorImage($vendor->getId())?>" 
+                                                         alt="<?= $block->escapeHtml(__($vendor->getName()))?>"
+                                                         class="cp-w-16 cp-h-16 cp-rounded-full cp-mx-auto cp-object-cover cp-shadow-md">
+                                                <?php else : ?>
+                                                    <img src="https://placehold.co/64x64?text=Vendor+Logo" 
+                                                         alt="<?= $block->escapeHtml(__($vendor->getName()))?>"
+                                                         class="cp-w-16 cp-h-16 cp-rounded-full cp-mx-auto cp-object-cover cp-shadow-md">
+                                                <?php endif; ?>
+                                            </a>
+                                        </div>
+                                        <h3 class="cp-font-semibold cp-text-gray-900 cp-mb-2">
+                                            <a href="<?=$block->getUrl("shop/brands/view/id/" . $vendor->getId())?>" 
+                                               class="hover:cp-text-primary">
+                                                <?= $block->escapeHtml(__($vendor->getName()))?>
+                                            </a>
+                                        </h3>
+                                        <p class="cp-text-xs cp-text-gray-500 cp-mb-3">
+                                            <?= $block->escapeHtml(__($vendor->getAddress()))?>
+                                        </p>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                <?php endif ?>
+
+                <!-- Related Products -->
+                <?php if (!empty($relatedProduct) && $postType->getData('is_related_product_enable')): ?>
+                    <div class="cp-related-products">
+                        <h2 class="cp-text-2xl cp-font-bold cp-text-gray-900 cp-mb-8 cp-text-center">
+                            <?= __('Related Products') ?>
+                        </h2>
+                        <div class="cp-grid cp-grid-cols-1 sm:cp-grid-cols-2 lg:cp-grid-cols-3 cp-gap-6">
+                            <?php foreach ($relatedProduct as $product): ?>
+                                <div class="cp-card">
+                                    <div class="cp-card-image">
+                                        <a href="<?=$product->getProductUrl()?>" class="cp-block">
+                                            <img src="<?= $block->getProductImageUrl($product)?>" 
+                                                 alt="<?= $block->escapeHtml(__($product->getName()))?>"
+                                                 class="cp-w-full cp-h-48 cp-object-cover">
+                                        </a>
+                                    </div>
+                                    <div class="cp-card-body">
+                                        <h3 class="cp-card-title cp-text-base">
+                                            <a href="<?=$product->getProductUrl()?>" 
+                                               class="hover:cp-text-primary">
+                                                <?= $block->escapeHtml(__($product->getName()))?>
+                                            </a>
+                                        </h3>
+                                        <?php if (!$postType->getData('is_related_product_price_hidden')): ?>
+                                            <p class="cp-text-lg cp-font-semibold cp-text-primary cp-mb-4">
+                                                <?=$block->getCurrencySymbol() . '' . number_format($product->getFinalPrice(), 2) ?>
+                                            </p>
+                                        <?php endif ?>
+                                        <div class="cp-card-actions">
+                                            <button class="cp-btn cp-btn-primary cp-btn-sm cp-w-full">
+                                                <?= __('Add to Cart') ?>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                <?php endif ?>
+            </div>
+        </section>
+    <?php endif ?>
+</article>
+
+<!-- AddThis Configuration -->
+<?= $postType->getData('add_this_configuration') ?>
+
+<style>
+/* Modern Prose Styling for Content */
+.cp-prose {
+    @apply cp-text-gray-700 cp-leading-relaxed;
+}
+
+.cp-prose h1, .cp-prose h2, .cp-prose h3, .cp-prose h4, .cp-prose h5, .cp-prose h6 {
+    @apply cp-font-bold cp-text-gray-900 cp-mb-4 cp-mt-6;
+}
+
+.cp-prose h1 { @apply cp-text-3xl; }
+.cp-prose h2 { @apply cp-text-2xl; }
+.cp-prose h3 { @apply cp-text-xl; }
+.cp-prose h4 { @apply cp-text-lg; }
+
+.cp-prose p {
+    @apply cp-mb-4 cp-leading-relaxed;
+}
+
+.cp-prose ul, .cp-prose ol {
+    @apply cp-mb-4 cp-pl-6;
+}
+
+.cp-prose li {
+    @apply cp-mb-2;
+}
+
+.cp-prose blockquote {
+    @apply cp-border-l-4 cp-border-primary cp-pl-4 cp-italic cp-text-gray-600;
+}
+
+.cp-prose img {
+    @apply cp-rounded-lg cp-shadow-md cp-max-w-full cp-h-auto;
+}
+
+.cp-prose a {
+    @apply cp-text-primary hover:cp-text-primary-hover cp-transition-colors;
+}
+
+.cp-prose code {
+    @apply cp-bg-gray-100 cp-px-2 cp-py-1 cp-rounded cp-text-sm cp-font-mono;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Lazy loading for images
+    if ('IntersectionObserver' in window) {
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.src = img.dataset.src || img.src;
+                    img.classList.remove('cp-opacity-0');
+                    img.classList.add('cp-opacity-100');
+                    observer.unobserve(img);
+                }
+            });
+        });
+
+        document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+            img.classList.add('cp-opacity-0', 'cp-transition-opacity');
+            imageObserver.observe(img);
+        });
+    }
+});
+</script>

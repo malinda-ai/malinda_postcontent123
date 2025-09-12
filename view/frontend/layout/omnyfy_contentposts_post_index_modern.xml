@@ -1,0 +1,120 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <!-- Modern CSS and JS Assets -->
+        <css src="Omnyfy_ContentPosts::css/source/_modern-base.less" />
+        <css src="Omnyfy_ContentPosts::css/source/_modern-components.less" />
+        <script src="Omnyfy_ContentPosts::js/modern-post-interactions.js" />
+        
+        <!-- Enhanced Meta Tags -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <meta name="format-detection" content="telephone=no" />
+        
+        <!-- Preload Critical Resources -->
+        <link rel="preload" href="css/source/_modern-base.less" as="style" />
+        <link rel="preload" href="js/modern-post-interactions.js" as="script" />
+        
+        <!-- DNS Prefetch for Performance -->
+        <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+        <link rel="dns-prefetch" href="//maps.googleapis.com" />
+        
+        <!-- Enhanced SEO -->
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        <meta name="author" content="Omnyfy Content Posts" />
+        <meta name="generator" content="Magento 2 with Omnyfy Content Posts" />
+        
+        <!-- Open Graph for Social Sharing -->
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Content Posts" />
+        <meta name="twitter:card" content="summary_large_image" />
+        
+        <!-- Structured Data Schema -->
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "Content Posts",
+            "description": "Browse our collection of content posts",
+            "url": "<?php echo $block->getUrl(); ?>",
+            "mainEntity": {
+                "@type": "ItemList",
+                "itemListElement": []
+            }
+        }
+        </script>
+    </head>
+    
+    <body>
+        <!-- Add Modern CSS Classes to Body -->
+        <attribute name="class" value="cp-modern-posts cp-font-sans" />
+        
+        <!-- Enhanced Accessibility -->
+        <attribute name="role" value="document" />
+        <attribute name="aria-label" value="Content Posts Listing Page" />
+    </body>
+    
+    <update handle="omnyfy_contentposts_post_index" />
+    
+    <referenceBlock name="page.main.title">
+        <!-- Enhanced Page Title with Modern Styling -->
+        <action method="setTemplate">
+            <argument name="template" xsi:type="string">Omnyfy_ContentPosts::modern-page-title.phtml</argument>
+        </action>
+    </referenceBlock>
+    
+    <referenceContainer name="content">
+        <block class="Omnyfy\ContentPosts\Block\Post\ListPost" 
+               name="modern.post.list" 
+               template="Omnyfy_ContentPosts::modern-post-list.phtml">
+            
+            <!-- Modern Search Block -->
+            <block class="Omnyfy\ContentPosts\Block\Search" 
+                   name="modern.post.search" 
+                   template="Omnyfy_ContentPosts::modern-search.phtml" />
+            
+            <!-- Enhanced Filter Block -->
+            <block class="Omnyfy\ContentPosts\Block\Filter" 
+                   name="modern.post.filter" 
+                   template="Omnyfy_ContentPosts::modern-filter.phtml" />
+            
+            <!-- Category Navigation Block -->
+            <block class="Omnyfy\ContentPosts\Block\Category\Navigation" 
+                   name="modern.category.nav" 
+                   template="Omnyfy_ContentPosts::modern-category-nav.phtml" />
+            
+            <!-- Pagination Block -->
+            <block class="Omnyfy\ContentPosts\Block\Html\Pager" 
+                   name="modern.post.pager" 
+                   template="Omnyfy_ContentPosts::modern-pager.phtml" />
+        </block>
+    </referenceContainer>
+    
+    <!-- Modern Sidebar -->
+    <referenceContainer name="sidebar.main">
+        <block class="Omnyfy\ContentPosts\Block\Sidebar\Filter" 
+               name="modern.sidebar.filter" 
+               template="Omnyfy_ContentPosts::modern-sidebar-filter.phtml" />
+               
+        <block class="Omnyfy\ContentPosts\Block\Sidebar\Categories" 
+               name="modern.sidebar.categories" 
+               template="Omnyfy_ContentPosts::modern-sidebar-categories.phtml" />
+               
+        <block class="Omnyfy\ContentPosts\Block\Sidebar\RecentPosts" 
+               name="modern.sidebar.recent" 
+               template="Omnyfy_ContentPosts::modern-sidebar-recent.phtml" />
+    </referenceContainer>
+    
+    <!-- Enhanced Footer Scripts -->
+    <referenceContainer name="before.body.end">
+        <!-- Performance Monitoring -->
+        <block class="Magento\Framework\View\Element\Template" 
+               name="modern.performance.monitor" 
+               template="Omnyfy_ContentPosts::modern-performance-monitor.phtml" />
+               
+        <!-- Enhanced Analytics -->
+        <block class="Magento\Framework\View\Element\Template" 
+               name="modern.analytics" 
+               template="Omnyfy_ContentPosts::modern-analytics.phtml" />
+    </referenceContainer>
+</page>

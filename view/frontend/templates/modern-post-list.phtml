@@ -1,0 +1,552 @@
+<?php
+/**
+ * Modern Post List Template
+ * @var $block \Omnyfy\ContentPosts\Block\Post\ListPost
+ */
+
+$posts = $block->getLoadedPostCollection();
+$postType = $block->getPostType();
+$viewMode = $block->getMode() ?? 'grid'; // grid, list, table
+$showFilters = $block->showFilters() ?? true;
+?>
+
+<div class="cp-post-list-container">
+    <!-- Header Section -->
+    <div class="cp-container cp-mb-8">
+        <header class="cp-text-center cp-mb-8">
+            <h1 class="cp-text-4xl lg:cp-text-5xl cp-font-bold cp-text-gray-900 cp-mb-4">
+                <?= $block->escapeHtml(__($postType->getData('type_name'))) ?>
+            </h1>
+            <?php if ($postType->getData('description')): ?>
+                <p class="cp-text-lg cp-text-gray-600 cp-max-w-2xl cp-mx-auto">
+                    <?= $block->escapeHtml(__($postType->getData('description'))) ?>
+                </p>
+            <?php endif ?>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="cp-search-section cp-mb-8">
+            <form class="cp-max-w-2xl cp-mx-auto" method="get">
+                <div class="cp-relative">
+                    <input type="text" 
+                           name="q" 
+                           class="cp-input cp-w-full cp-pl-12 cp-pr-4 cp-py-4 cp-text-lg cp-rounded-xl cp-shadow-lg cp-border-2 cp-border-gray-200 focus:cp-border-primary" 
+                           placeholder="<?= __('Search posts...') ?>"
+                           value="<?= $block->escapeHtml($block->getRequest()->getParam('q')) ?>">
+                    <div class="cp-absolute cp-inset-y-0 cp-left-0 cp-flex cp-items-center cp-pl-4">
+                        <svg class="cp-w-6 cp-h-6 cp-text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    <button type="submit" class="cp-absolute cp-inset-y-0 cp-right-0 cp-btn cp-btn-primary cp-rounded-l-none cp-rounded-r-xl cp-px-8">
+                        <?= __('Search') ?>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Category Navigation -->
+        <?php if ($block->hasCategories()): ?>
+            <div class="cp-category-nav cp-mb-8">
+                <div class="cp-flex cp-justify-center cp-overflow-x-auto cp-pb-4">
+                    <div class="cp-flex cp-space-x-2 cp-min-w-max">
+                        <a href="<?= $block->getClearFiltersUrl() ?>" 
+                           class="cp-category-item <?= !$block->hasActiveCategories() ? 'cp-active' : '' ?>">
+                            <span class="cp-category-title"><?= __('All Posts') ?></span>
+                        </a>
+                        <?php foreach ($block->getCategories() as $category): ?>
+                            <a href="<?= $block->getCategoryFilterUrl($category->getId()) ?>" 
+                               class="cp-category-item <?= $block->isCategoryActive($category->getId()) ? 'cp-active' : '' ?>">
+                                <?php if ($category->getImageUrl()): ?>
+                                    <div class="cp-category-image">
+                                        <img src="<?= $category->getImageUrl() ?>" 
+                                             alt="<?= $block->escapeHtml($category->getName()) ?>"
+                                             loading="lazy">
+                                    </div>
+                                <?php endif ?>
+                                <span class="cp-category-title"><?= $block->escapeHtml($category->getName()) ?></span>
+                            </a>
+                        <?php endforeach ?>
+                    </div>
+                </div>
+            </div>
+        <?php endif ?>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="cp-container">
+        <div class="cp-grid cp-grid-cols-1 lg:cp-grid-cols-4 cp-gap-8">
+            <!-- Sidebar Filters -->
+            <?php if ($showFilters && $block->hasFilters()): ?>
+                <aside class="cp-sidebar lg:cp-sticky lg:cp-top-8 lg:cp-self-start">
+                    <!-- Mobile Filter Toggle -->
+                    <div class="cp-block lg:cp-hidden cp-mb-4">
+                        <button class="cp-filter-toggle cp-w-full" id="mobile-filter-toggle">
+                            <svg class="cp-w-5 cp-h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 2v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+                            </svg>
+                            <span><?= __('Filters') ?></span>
+                        </button>
+                    </div>
+
+                    <!-- Filter Panel -->
+                    <div class="cp-filter-panel" id="filter-panel">
+                        <div class="cp-bg-white cp-rounded-xl cp-shadow-lg cp-overflow-hidden">
+                            <!-- Filter Header -->
+                            <div class="cp-px-6 cp-py-4 cp-bg-gray-50 cp-border-b cp-border-gray-200">
+                                <h2 class="cp-text-lg cp-font-semibold cp-text-gray-900"><?= __('Filter Posts') ?></h2>
+                                <button class="cp-hidden lg:cp-hidden cp-absolute cp-top-4 cp-right-4" id="close-filters">
+                                    <svg class="cp-w-6 cp-h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <!-- Active Filters -->
+                            <?php if ($block->hasActiveFilters()): ?>
+                                <div class="cp-px-6 cp-py-4 cp-border-b cp-border-gray-200">
+                                    <h3 class="cp-text-sm cp-font-medium cp-text-gray-700 cp-mb-3"><?= __('Active Filters') ?></h3>
+                                    <div class="cp-flex cp-flex-wrap cp-gap-2">
+                                        <?php foreach ($block->getActiveFilters() as $filter): ?>
+                                            <span class="cp-badge cp-badge-primary cp-flex cp-items-center cp-gap-2">
+                                                <?= $block->escapeHtml($filter['label']) ?>
+                                                <a href="<?= $filter['remove_url'] ?>" class="hover:cp-text-red-200">
+                                                    <svg class="cp-w-3 cp-h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                                    </svg>
+                                                </a>
+                                            </span>
+                                        <?php endforeach ?>
+                                    </div>
+                                    <div class="cp-mt-3">
+                                        <a href="<?= $block->getClearFiltersUrl() ?>" class="cp-text-sm cp-text-primary hover:cp-text-primary-hover">
+                                            <?= __('Clear All') ?>
+                                        </a>
+                                    </div>
+                                </div>
+                            <?php endif ?>
+
+                            <!-- Filter Options -->
+                            <div class="cp-filter-options cp-p-6">
+                                <?php foreach ($block->getFilterGroups() as $group): ?>
+                                    <div class="cp-filter-group cp-mb-6">
+                                        <h3 class="cp-text-sm cp-font-semibold cp-text-gray-900 cp-mb-3 cp-cursor-pointer cp-flex cp-items-center cp-justify-between"
+                                            data-toggle="filter-group-<?= $group['id'] ?>">
+                                            <?= $block->escapeHtml($group['label']) ?>
+                                            <svg class="cp-w-4 cp-h-4 cp-transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                            </svg>
+                                        </h3>
+                                        <div class="cp-filter-options-content" id="filter-group-<?= $group['id'] ?>">
+                                            <?php foreach ($group['options'] as $option): ?>
+                                                <label class="cp-flex cp-items-center cp-mb-2 cp-text-sm cp-text-gray-700 hover:cp-text-gray-900 cp-cursor-pointer">
+                                                    <input type="checkbox" 
+                                                           name="<?= $group['name'] ?>[]" 
+                                                           value="<?= $option['value'] ?>"
+                                                           class="cp-mr-3 cp-rounded cp-text-primary"
+                                                           <?= $option['selected'] ? 'checked' : '' ?>>
+                                                    <span class="cp-flex-1"><?= $block->escapeHtml($option['label']) ?></span>
+                                                    <span class="cp-text-gray-400 cp-text-xs">(<?= $option['count'] ?>)</span>
+                                                </label>
+                                            <?php endforeach ?>
+                                        </div>
+                                    </div>
+                                <?php endforeach ?>
+                            </div>
+
+                            <!-- Filter Actions -->
+                            <div class="cp-px-6 cp-py-4 cp-bg-gray-50 cp-border-t cp-border-gray-200">
+                                <div class="cp-flex cp-gap-3">
+                                    <button type="button" class="cp-btn cp-btn-primary cp-flex-1" id="apply-filters">
+                                        <?= __('Apply Filters') ?>
+                                    </button>
+                                    <button type="button" class="cp-btn cp-btn-ghost" id="reset-filters">
+                                        <?= __('Reset') ?>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            <?php endif ?>
+
+            <!-- Main Content -->
+            <main class="<?= $showFilters && $block->hasFilters() ? 'lg:cp-col-span-3' : 'lg:cp-col-span-4' ?>">
+                <!-- View Mode Toggle & Sort -->
+                <div class="cp-flex cp-justify-between cp-items-center cp-mb-6">
+                    <div class="cp-view-controls cp-flex cp-gap-2">
+                        <button class="cp-view-toggle <?= $viewMode === 'grid' ? 'cp-active' : '' ?>" data-view="grid">
+                            <svg class="cp-w-5 cp-h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                            </svg>
+                        </button>
+                        <button class="cp-view-toggle <?= $viewMode === 'list' ? 'cp-active' : '' ?>" data-view="list">
+                            <svg class="cp-w-5 cp-h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                            </svg>
+                        </button>
+                        <button class="cp-view-toggle <?= $viewMode === 'table' ? 'cp-active' : '' ?>" data-view="table">
+                            <svg class="cp-w-5 cp-h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="cp-sort-controls">
+                        <select class="cp-select cp-text-sm" name="sort" id="sort-select">
+                            <option value="created_at"><?= __('Latest First') ?></option>
+                            <option value="title"><?= __('Title A-Z') ?></option>
+                            <option value="popular"><?= __('Most Popular') ?></option>
+                            <option value="featured"><?= __('Featured') ?></option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Results Summary -->
+                <div class="cp-results-summary cp-mb-6">
+                    <p class="cp-text-sm cp-text-gray-600">
+                        <?= __('Showing %1 of %2 results', $posts->count(), $posts->getSize()) ?>
+                        <?php if ($block->hasActiveFilters()): ?>
+                            <span class="cp-ml-2">
+                                <a href="<?= $block->getClearFiltersUrl() ?>" class="cp-text-primary hover:cp-text-primary-hover">
+                                    <?= __('Clear filters') ?>
+                                </a>
+                            </span>
+                        <?php endif ?>
+                    </p>
+                </div>
+
+                <!-- Posts Grid/List/Table -->
+                <div class="cp-posts-container" id="posts-container">
+                    <?php if ($posts->count() > 0): ?>
+                        <!-- Grid View -->
+                        <div class="cp-posts-grid <?= $viewMode !== 'grid' ? 'cp-hidden' : '' ?>" id="grid-view">
+                            <div class="cp-grid cp-grid-cols-1 md:cp-grid-cols-2 lg:cp-grid-cols-3 cp-gap-6">
+                                <?php foreach ($posts as $post): ?>
+                                    <article class="cp-post-card cp-card cp-fade-in">
+                                        <!-- Image -->
+                                        <div class="cp-card-image cp-aspect-video">
+                                            <a href="<?= $block->getPostUrl($post) ?>">
+                                                <img src="<?= $block->getImageUrl($post->getData('feature_image')) ?>" 
+                                                     alt="<?= $block->escapeHtml($post->getTitle()) ?>"
+                                                     class="cp-w-full cp-h-full cp-object-cover"
+                                                     loading="lazy">
+                                            </a>
+                                        </div>
+
+                                        <!-- Content -->
+                                        <div class="cp-card-body">
+                                            <!-- Meta -->
+                                            <div class="cp-flex cp-items-center cp-justify-between cp-mb-3 cp-text-xs cp-text-gray-500">
+                                                <time datetime="<?= $block->formatDateTime($post->getPublishDate(), 'c') ?>">
+                                                    <?= $block->formatDateTime($post->getPublishDate(), 'M j, Y') ?>
+                                                </time>
+                                                <?php if ($post->getAuthor()): ?>
+                                                    <span><?= $block->escapeHtml($post->getAuthor()) ?></span>
+                                                <?php endif ?>
+                                            </div>
+
+                                            <!-- Title -->
+                                            <h3 class="cp-card-title cp-mb-3">
+                                                <a href="<?= $block->getPostUrl($post) ?>" 
+                                                   class="hover:cp-text-primary cp-transition-colors">
+                                                    <?= $block->escapeHtml($post->getTitle()) ?>
+                                                </a>
+                                            </h3>
+
+                                            <!-- Excerpt -->
+                                            <p class="cp-card-text cp-text-sm cp-mb-4">
+                                                <?= $block->escapeHtml($block->truncate($post->getData('post_type_excerpt'), 120)) ?>
+                                            </p>
+
+                                            <!-- Tags -->
+                                            <?php if ($post->getTags()): ?>
+                                                <div class="cp-flex cp-flex-wrap cp-gap-1 cp-mb-4">
+                                                    <?php foreach (array_slice($post->getTags(), 0, 3) as $tag): ?>
+                                                        <span class="cp-badge cp-badge-gray cp-text-xs">
+                                                            <?= $block->escapeHtml($tag) ?>
+                                                        </span>
+                                                    <?php endforeach ?>
+                                                </div>
+                                            <?php endif ?>
+
+                                            <!-- Actions -->
+                                            <div class="cp-card-footer">
+                                                <a href="<?= $block->getPostUrl($post) ?>" 
+                                                   class="cp-btn cp-btn-outline cp-btn-sm">
+                                                    <?= __('Read More') ?>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </article>
+                                <?php endforeach ?>
+                            </div>
+                        </div>
+
+                        <!-- List View -->
+                        <div class="cp-posts-list <?= $viewMode !== 'list' ? 'cp-hidden' : '' ?>" id="list-view">
+                            <div class="cp-space-y-6">
+                                <?php foreach ($posts as $post): ?>
+                                    <article class="cp-post-list-item cp-card cp-fade-in">
+                                        <div class="cp-flex cp-gap-6 cp-p-6">
+                                            <!-- Image -->
+                                            <div class="cp-flex-none cp-w-48 cp-h-32">
+                                                <a href="<?= $block->getPostUrl($post) ?>">
+                                                    <img src="<?= $block->getImageUrl($post->getData('feature_image')) ?>" 
+                                                         alt="<?= $block->escapeHtml($post->getTitle()) ?>"
+                                                         class="cp-w-full cp-h-full cp-object-cover cp-rounded-lg"
+                                                         loading="lazy">
+                                                </a>
+                                            </div>
+
+                                            <!-- Content -->
+                                            <div class="cp-flex-1">
+                                                <!-- Meta -->
+                                                <div class="cp-flex cp-items-center cp-gap-4 cp-mb-2 cp-text-sm cp-text-gray-500">
+                                                    <time datetime="<?= $block->formatDateTime($post->getPublishDate(), 'c') ?>">
+                                                        <?= $block->formatDateTime($post->getPublishDate(), 'M j, Y') ?>
+                                                    </time>
+                                                    <?php if ($post->getAuthor()): ?>
+                                                        <span>By <?= $block->escapeHtml($post->getAuthor()) ?></span>
+                                                    <?php endif ?>
+                                                </div>
+
+                                                <!-- Title -->
+                                                <h3 class="cp-text-xl cp-font-semibold cp-text-gray-900 cp-mb-3">
+                                                    <a href="<?= $block->getPostUrl($post) ?>" 
+                                                       class="hover:cp-text-primary cp-transition-colors">
+                                                        <?= $block->escapeHtml($post->getTitle()) ?>
+                                                    </a>
+                                                </h3>
+
+                                                <!-- Excerpt -->
+                                                <p class="cp-text-gray-600 cp-mb-4 cp-leading-relaxed">
+                                                    <?= $block->escapeHtml($block->truncate($post->getData('post_type_excerpt'), 200)) ?>
+                                                </p>
+
+                                                <!-- Footer -->
+                                                <div class="cp-flex cp-items-center cp-justify-between">
+                                                    <!-- Tags -->
+                                                    <?php if ($post->getTags()): ?>
+                                                        <div class="cp-flex cp-flex-wrap cp-gap-1">
+                                                            <?php foreach (array_slice($post->getTags(), 0, 3) as $tag): ?>
+                                                                <span class="cp-badge cp-badge-gray cp-text-xs">
+                                                                    <?= $block->escapeHtml($tag) ?>
+                                                                </span>
+                                                            <?php endforeach ?>
+                                                        </div>
+                                                    <?php endif ?>
+
+                                                    <!-- Action -->
+                                                    <a href="<?= $block->getPostUrl($post) ?>" 
+                                                       class="cp-btn cp-btn-outline cp-btn-sm">
+                                                        <?= __('Read More') ?>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </article>
+                                <?php endforeach ?>
+                            </div>
+                        </div>
+
+                        <!-- Table View -->
+                        <div class="cp-posts-table <?= $viewMode !== 'table' ? 'cp-hidden' : '' ?>" id="table-view">
+                            <div class="cp-bg-white cp-rounded-lg cp-shadow-sm cp-overflow-hidden">
+                                <table class="cp-w-full">
+                                    <thead class="cp-bg-gray-50">
+                                        <tr>
+                                            <th class="cp-px-6 cp-py-3 cp-text-left cp-text-xs cp-font-medium cp-text-gray-500 cp-uppercase cp-tracking-wider">
+                                                <?= __('Post') ?>
+                                            </th>
+                                            <th class="cp-px-6 cp-py-3 cp-text-left cp-text-xs cp-font-medium cp-text-gray-500 cp-uppercase cp-tracking-wider">
+                                                <?= __('Author') ?>
+                                            </th>
+                                            <th class="cp-px-6 cp-py-3 cp-text-left cp-text-xs cp-font-medium cp-text-gray-500 cp-uppercase cp-tracking-wider">
+                                                <?= __('Date') ?>
+                                            </th>
+                                            <th class="cp-px-6 cp-py-3 cp-text-right cp-text-xs cp-font-medium cp-text-gray-500 cp-uppercase cp-tracking-wider">
+                                                <?= __('Action') ?>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="cp-bg-white cp-divide-y cp-divide-gray-200">
+                                        <?php foreach ($posts as $post): ?>
+                                            <tr class="hover:cp-bg-gray-50 cp-transition-colors">
+                                                <td class="cp-px-6 cp-py-4">
+                                                    <div class="cp-flex cp-items-center">
+                                                        <div class="cp-flex-shrink-0 cp-h-16 cp-w-16">
+                                                            <img src="<?= $block->getImageUrl($post->getData('feature_image')) ?>" 
+                                                                 alt="<?= $block->escapeHtml($post->getTitle()) ?>"
+                                                                 class="cp-h-16 cp-w-16 cp-rounded-lg cp-object-cover"
+                                                                 loading="lazy">
+                                                        </div>
+                                                        <div class="cp-ml-4">
+                                                            <div class="cp-text-sm cp-font-medium cp-text-gray-900">
+                                                                <a href="<?= $block->getPostUrl($post) ?>" 
+                                                                   class="hover:cp-text-primary cp-transition-colors">
+                                                                    <?= $block->escapeHtml($post->getTitle()) ?>
+                                                                </a>
+                                                            </div>
+                                                            <div class="cp-text-sm cp-text-gray-500">
+                                                                <?= $block->escapeHtml($block->truncate($post->getData('post_type_excerpt'), 80)) ?>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td class="cp-px-6 cp-py-4 cp-text-sm cp-text-gray-500">
+                                                    <?= $block->escapeHtml($post->getAuthor() ?: __('Unknown')) ?>
+                                                </td>
+                                                <td class="cp-px-6 cp-py-4 cp-text-sm cp-text-gray-500">
+                                                    <time datetime="<?= $block->formatDateTime($post->getPublishDate(), 'c') ?>">
+                                                        <?= $block->formatDateTime($post->getPublishDate(), 'M j, Y') ?>
+                                                    </time>
+                                                </td>
+                                                <td class="cp-px-6 cp-py-4 cp-text-right cp-text-sm cp-font-medium">
+                                                    <a href="<?= $block->getPostUrl($post) ?>" 
+                                                       class="cp-btn cp-btn-outline cp-btn-sm">
+                                                        <?= __('View') ?>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        <?php endforeach ?>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    <?php else: ?>
+                        <!-- Empty State -->
+                        <div class="cp-empty-state cp-text-center cp-py-16">
+                            <div class="cp-max-w-md cp-mx-auto">
+                                <svg class="cp-w-16 cp-h-16 cp-mx-auto cp-mb-4 cp-text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                <h3 class="cp-text-lg cp-font-medium cp-text-gray-900 cp-mb-2">
+                                    <?= __('No posts found') ?>
+                                </h3>
+                                <p class="cp-text-gray-500 cp-mb-6">
+                                    <?= __('Try adjusting your search or filter criteria to find what you\'re looking for.') ?>
+                                </p>
+                                <?php if ($block->hasActiveFilters()): ?>
+                                    <a href="<?= $block->getClearFiltersUrl() ?>" class="cp-btn cp-btn-primary">
+                                        <?= __('Clear Filters') ?>
+                                    </a>
+                                <?php endif ?>
+                            </div>
+                        </div>
+                    <?php endif ?>
+                </div>
+
+                <!-- Pagination -->
+                <?php if ($posts->count() > 0 && $block->getPagerHtml()): ?>
+                    <div class="cp-pagination-wrapper cp-mt-12">
+                        <?= $block->getPagerHtml() ?>
+                    </div>
+                <?php endif ?>
+            </main>
+        </div>
+    </div>
+</div>
+
+<style>
+.cp-category-item {
+    @apply cp-flex cp-flex-col cp-items-center cp-p-4 cp-rounded-lg cp-transition-all cp-min-w-[120px] cp-text-center;
+    @apply hover:cp-bg-gray-50 cp-text-gray-600 hover:cp-text-primary cp-border-2 cp-border-transparent;
+}
+
+.cp-category-item.cp-active {
+    @apply cp-bg-primary cp-text-white cp-border-primary;
+}
+
+.cp-category-image {
+    @apply cp-w-12 cp-h-12 cp-rounded-full cp-overflow-hidden cp-mb-2;
+}
+
+.cp-category-title {
+    @apply cp-text-sm cp-font-medium;
+}
+
+.cp-view-toggle {
+    @apply cp-p-2 cp-rounded cp-border cp-border-gray-300 cp-text-gray-500 hover:cp-text-primary hover:cp-border-primary cp-transition-colors;
+}
+
+.cp-view-toggle.cp-active {
+    @apply cp-bg-primary cp-text-white cp-border-primary;
+}
+
+.cp-filter-panel {
+    @apply cp-hidden lg:cp-block;
+}
+
+.cp-filter-panel.cp-active {
+    @apply cp-block cp-fixed cp-inset-0 cp-z-50 cp-bg-white lg:cp-static lg:cp-bg-transparent;
+}
+
+@media (max-width: 1023px) {
+    .cp-filter-panel.cp-active {
+        @apply cp-overflow-y-auto;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // View toggle functionality
+    document.querySelectorAll('.cp-view-toggle').forEach(button => {
+        button.addEventListener('click', () => {
+            const viewMode = button.dataset.view;
+            
+            // Update button states
+            document.querySelectorAll('.cp-view-toggle').forEach(btn => btn.classList.remove('cp-active'));
+            button.classList.add('cp-active');
+            
+            // Show/hide views
+            document.querySelectorAll('[id$="-view"]').forEach(view => view.classList.add('cp-hidden'));
+            document.getElementById(viewMode + '-view').classList.remove('cp-hidden');
+            
+            // Save preference
+            localStorage.setItem('postViewMode', viewMode);
+        });
+    });
+    
+    // Restore saved view mode
+    const savedViewMode = localStorage.getItem('postViewMode');
+    if (savedViewMode) {
+        const button = document.querySelector(`[data-view="${savedViewMode}"]`);
+        if (button) button.click();
+    }
+    
+    // Mobile filter toggle
+    const mobileToggle = document.getElementById('mobile-filter-toggle');
+    const filterPanel = document.getElementById('filter-panel');
+    const closeFilters = document.getElementById('close-filters');
+    
+    if (mobileToggle && filterPanel) {
+        mobileToggle.addEventListener('click', () => {
+            filterPanel.classList.add('cp-active');
+            document.body.classList.add('cp-overflow-hidden');
+        });
+    }
+    
+    if (closeFilters) {
+        closeFilters.addEventListener('click', () => {
+            filterPanel.classList.remove('cp-active');
+            document.body.classList.remove('cp-overflow-hidden');
+        });
+    }
+    
+    // Filter group toggles
+    document.querySelectorAll('[data-toggle^="filter-group-"]').forEach(toggle => {
+        toggle.addEventListener('click', () => {
+            const targetId = toggle.dataset.toggle;
+            const target = document.getElementById(targetId);
+            const icon = toggle.querySelector('svg');
+            
+            if (target && icon) {
+                target.classList.toggle('cp-hidden');
+                icon.style.transform = target.classList.contains('cp-hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+            }
+        });
+    });
+});
+</script>
