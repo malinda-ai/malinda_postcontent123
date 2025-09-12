@@ -1,0 +1,71 @@
+<?php
+
+namespace Omnyfy\ContentPosts\Model\Config\Source;
+
+/**
+ * Used in recent post widget
+ *
+ */
+class CategoryPath extends CategoryTree
+{
+    protected function _getOptions($itemId = 0)
+    {
+        $childs =  $this->_getChilds();
+        $options = [];
+
+        if (isset($childs[$itemId])) {
+            foreach ($childs[$itemId] as $item) {
+                $data = [
+                    'label' => $item->getTitle() .
+                        ($item->getIsActive() ? '' : ' (' . __('Disabled') . ')'),
+                    'value' => ($item->getParentIds() ? $item->getPath() . '/' : '') . $item->getId(),
+                ];
+                if (isset($childs[$item->getId()])) {
+                    $data['optgroup'] = $this->_getOptions($item->getId());
+                }
+                $options[] = $data;
+            }
+        }
+
+        return $options;
+    }
+
+    protected function _getOptionsPostForm($cateId)
+    {
+        $childs =  $this->_getChilds();
+        $options = [];
+        $itemId = 0;
+
+        if (isset($childs[$itemId])) {
+            foreach ($childs[$itemId] as $item) {
+                $data = [];
+                if ($item->getCategoryId() == $cateId) {
+                    $data = [
+                            'label' => $item->getTitle() .
+                                ($item->getIsActive() ? '' : ' (' . __('Disabled') . ')'),
+                            'value' => ($item->getParentIds() ? $item->getPath() . '/' : '') . $item->getId(),
+                        ];
+                    if (isset($childs[$item->getId()])) {
+                        $data['optgroup'] = $this->_getOptions($item->getId());
+                    }
+                }
+
+                $options[] = $data;
+            }
+        }
+
+        foreach ($options as $option) {
+            if (!empty($option)) {
+                if (isset($option['optgroup'])) {
+                    $options = $option['optgroup'];
+                } else {
+                    $options = [];
+                }
+                break;
+            }
+        }
+
+        return $options;
+    }
+
+}
